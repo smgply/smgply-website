@@ -312,7 +312,7 @@ footer .soc a.staff{color:var(--gold)}
 .req .logos img{max-height:42px;max-width:100%;object-fit:contain}
 @media(max-width:760px){.req{grid-template-columns:1fr}}
 /* tools */
-.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,32px);margin-top:36px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr);max-width:720px;gap:clamp(20px,3vw,32px);margin-top:36px}
 @media(max-width:900px){.tools{grid-template-columns:1fr}}
 .tool{background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,30px)}
 .tool h3{font-size:30px;margin-bottom:6px}
@@ -662,7 +662,7 @@ footer .soc a.staff{color:var(--gold)}
  <div class="wrap">
   <p class="kicker">Plan your space</p>
   <h2>Work out what you need, <em>then ask us.</em></h2>
-  <p class="lead muted" style="margin-top:18px">Two quick tools: count the sheets for your walls, and find finishes close to a photo you love.</p>
+  <p class="lead muted" style="margin-top:18px">Count the sheets you need for your walls and furniture, then send us the list for a quote.</p>
   <div class="tools">
    <form class="tool" id="calc" novalidate>
     <h3>How many sheets do I need?</h3>
@@ -682,18 +682,6 @@ footer .soc a.staff{color:var(--gold)}
     <div class="fbtns"><a class="btn" id="c-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Send this to us</a></div>
     <p class="fine">An estimate for planning. Our team will confirm the exact count.</p>
    </form>
-   <div class="tool" id="match">
-    <h3>Find my finish</h3>
-    <p class="sub">Drop a photo from Pinterest or your phone. We read its main colours and point you to the closest finishes and catalogues.</p>
-    <label class="drop" id="m-drop" for="m-file"><span id="m-ph">Drop a photo here, or tap to choose one</span></label>
-    <input id="m-file" type="file" accept="image/*" hidden>
-    <div id="m-out" hidden>
-     <div class="pal" id="m-pal"></div>
-     <div class="fam" id="m-fam"></div>
-     <div class="fbtns"><a class="btn" id="m-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Ask us for matching products</a></div>
-     <p class="fine">This matches colours, not exact designs. Attach the same photo in WhatsApp and our team will pick the exact codes. Your photo stays on your device.</p>
-    </div>
-   </div>
   </div>
  </div>
 </section>
@@ -962,42 +950,6 @@ addEventListener('hashchange', route); route();
  $('c-how').addEventListener('click', () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
  $('howto-x').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-}
-
-// ---- find my finish: colour match against finish families ----
-{
- const FAM = [{"n": "Light oak & ash", "rgb": [214, 184, 143], "d": "Pale, airy woodgrains", "c": [{"b": "CenturyPly", "t": "LookBook", "u": "https://www.centuryply.com/flipbook/lookbook/index.html"}, {"b": "Amulya Mica", "t": "Syncora", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_Syncora.pdf?v=1796816569"}, {"b": "Greenpanel", "t": "Pre-laminated MDF · Classic", "u": "https://www.greenpanel.com/pdf/Shade-card-small-Classic-V2-Web.pdf"}]}, {"n": "Honey & teak", "rgb": [176, 122, 66], "d": "Warm golden woods", "c": [{"b": "CenturyPly", "t": "Natzura Woods", "u": "https://www.centuryply.com/flipbook/natzura-woods/index.html"}, {"b": "Abhiyan Lam", "t": "Classic designer laminates", "u": "https://www.abhiyanlam.in/images/Classic-Designer-Laminates.pdf"}, {"b": "Saket Mica", "t": "1mm laminates", "u": "https://cdn.shopify.com/s/files/1/0863/5534/5723/files/saket-1mm-2024_11zon.pdf?v=1716623226"}]}, {"n": "Walnut", "rgb": [112, 74, 48], "d": "Rich mid-brown woods", "c": [{"b": "CenturyPly", "t": "Natzura Woods", "u": "https://www.centuryply.com/flipbook/natzura-woods/index.html"}, {"b": "CenturyPly", "t": "Senzura Styles", "u": "https://www.centuryply.com/flipbook/Senzura-Styles/index.html"}, {"b": "Amulya Mica", "t": "Premium 1.25mm Imperial", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/AMULYAMICA_1.25_mm_Imperial.pdf?v=1758697919"}]}, {"n": "Espresso & wenge", "rgb": [58, 42, 33], "d": "Deep, dark woods", "c": [{"b": "CenturyPly", "t": "Dark Forest", "u": "https://www.centuryply.com/flipbook/darkforest/index.html"}, {"b": "Abhiyan Lam", "t": "Eminence", "u": "https://www.abhiyanlam.in/images/Eminence.pdf"}, {"b": "Euro Shiv Shakti", "t": "ESS collection", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/ESS_Final.pdf"}]}, {"n": "White & ivory", "rgb": [238, 234, 224], "d": "Clean solids and marble-whites", "c": [{"b": "Saket Mica", "t": "1mm solid colour laminates", "u": "https://cdn.shopify.com/s/files/1/0863/5534/5723/files/saket-1-mm-solid_11zon.pdf?v=1716623224"}, {"b": "Amulya Mica", "t": "1mm solid colour (Cyano)", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_-_Cyano_31-03_compressed.pdf?v=1775713708"}, {"b": "AICA Sunmica", "t": "AICA Sunmica e-catalogue", "u": "https://aicasunmica.com/e-catalouge"}]}, {"n": "Greige & beige", "rgb": [196, 184, 166], "d": "Soft neutrals and linen looks", "c": [{"b": "Euro Shiv Shakti", "t": "Colordesk premium plain colours", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Colordesk-Premium-Plain-colour.pdf"}, {"b": "Euro Shiv Shakti", "t": "Elespe Thermolam", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Elespe-Thermolam.pdf"}, {"b": "CenturyPly", "t": "Symphony", "u": "https://www.centuryply.com/flipbook/Century-Laminates-Symphony/index.html"}]}, {"n": "Grey & concrete", "rgb": [138, 138, 136], "d": "Stone, cement and cool greys", "c": [{"b": "Euro Shiv Shakti", "t": "Elespe Thermolam", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Elespe-Thermolam.pdf"}, {"b": "AICA Sunmica", "t": "AICA Celsus anti-fingerprint (e-catalogue)", "u": "https://aicasunmica.com/e-catalouge"}, {"b": "Delta Laminates", "t": "E-catalogue 2026", "u": "https://www.deltalaminates.in/wp-content/themes/delta/delta-flip-book-2026/index.html"}]}, {"n": "Charcoal & black", "rgb": [42, 42, 44], "d": "Matt black and dark solids", "c": [{"b": "Euro Shiv Shakti", "t": "Elespe acrylics", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Elespe-Acrylics.pdf"}, {"b": "Amulya Mica", "t": "PVC laminate 1.25mm", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_PVC_Scarlet_1.25_mm_collection.pdf?v=1758697341"}, {"b": "CenturyPly", "t": "Louvers booklet", "u": "https://www.centuryply.com/uploads/Century_Louvers_A4_Booklet_53a58a4cae.pdf"}]}, {"n": "Sage & olive", "rgb": [132, 146, 108], "d": "Muted greens", "c": [{"b": "Euro Shiv Shakti", "t": "Colordesk premium plain colours", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Colordesk-Premium-Plain-colour.pdf"}, {"b": "Amulya Mica", "t": "1mm solid colour (Cyano)", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_-_Cyano_31-03_compressed.pdf?v=1775713708"}, {"b": "Euro Shiv Shakti", "t": "Elespe acrylics", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Elespe-Acrylics.pdf"}]}, {"n": "Blue & teal", "rgb": [48, 92, 112], "d": "Navy, petrol and teal", "c": [{"b": "Euro Shiv Shakti", "t": "Colordesk premium plain colours", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Colordesk-Premium-Plain-colour.pdf"}, {"b": "Saket Mica", "t": "1mm solid colour laminates", "u": "https://cdn.shopify.com/s/files/1/0863/5534/5723/files/saket-1-mm-solid_11zon.pdf?v=1716623224"}, {"b": "CenturyPly", "t": "Dyed", "u": "https://www.centuryply.com/flipbook/Century-Veneers-Dyed/index.html"}]}, {"n": "Terracotta & rust", "rgb": [172, 94, 62], "d": "Earthy reds and clay", "c": [{"b": "Euro Shiv Shakti", "t": "Colordesk premium plain colours", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Colordesk-Premium-Plain-colour.pdf"}, {"b": "CenturyPly", "t": "Dyed", "u": "https://www.centuryply.com/flipbook/Century-Veneers-Dyed/index.html"}, {"b": "Delta Laminates", "t": "E-catalogue 2026", "u": "https://www.deltalaminates.in/wp-content/themes/delta/delta-flip-book-2026/index.html"}]}];
- const $ = id => document.getElementById(id);
- const lab = ([r, g, b]) => { const f = c => { c /= 255; return c > .04045 ? ((c + .055) / 1.055) ** 2.4 : c / 12.92; }; const [R, G, B] = [f(r), f(g), f(b)];
-  let x = (R*.4124 + G*.3576 + B*.1805) / .95047, y = R*.2126 + G*.7152 + B*.0722, z = (R*.0193 + G*.1192 + B*.9505) / 1.08883;
-  const t = v => v > .008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116; [x, y, z] = [t(x), t(y), t(z)]; return [116*y - 16, 500*(x - y), 200*(y - z)]; };
- const dist = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]);
- FAM.forEach(f => f.lab = lab(f.rgb));
- const hex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
- const analyse = async file => {
-  if (!file || !file.type.startsWith('image/')) return;
-  const url = URL.createObjectURL(file); $('m-drop').innerHTML = `<img src="${url}" alt="Your reference photo">`;
-  const bm = await createImageBitmap(file); const k = 80 / Math.max(bm.width, bm.height);
-  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(bm.width*k)); c.height = Math.max(1, Math.round(bm.height*k));
-  const g = c.getContext('2d'); g.drawImage(bm, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height).data;
-  const px = []; for (let i = 0; i < d.length; i += 4) px.push([d[i], d[i+1], d[i+2]]);
-  let cen = Array.from({length: 5}, (_, i) => px[Math.floor((i + .5) * px.length / 5)].slice()), cnt = [];
-  for (let it = 0; it < 12; it++) { const sum = cen.map(() => [0, 0, 0]); cnt = cen.map(() => 0);
-   for (const p of px) { let bi = 0, bd = 1e9; cen.forEach((q, j) => { const dd = (p[0]-q[0])**2 + (p[1]-q[1])**2 + (p[2]-q[2])**2; if (dd < bd) { bd = dd; bi = j; } }); sum[bi][0] += p[0]; sum[bi][1] += p[1]; sum[bi][2] += p[2]; cnt[bi]++; }
-   cen = cen.map((q, j) => cnt[j] ? sum[j].map(v => v / cnt[j]) : q); }
-  const cl = cen.map((q, j) => ({c: q, s: cnt[j] / px.length})).filter(x => x.s > .02).sort((a, b) => b.s - a.s);
-  $('m-pal').innerHTML = cl.map(x => `<span style="background:${hex(x.c)}"><em>${Math.round(x.s*100)}%</em></span>`).join('');
-  const score = new Map(); cl.slice(0, 4).forEach(x => { const L = lab(x.c); const best = FAM.map(f => [f, dist(L, f.lab)]).sort((a, b) => a[1] - b[1])[0]; score.set(best[0], (score.get(best[0]) || 0) + x.s); });
-  const top = [...score.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(e => e[0]);
-  $('m-fam').innerHTML = top.map(f => `<article><span class="sw" style="background:${hex(f.rgb)}"></span><div><h4>${esc(f.n)}</h4><p>${esc(f.d)}. Closest catalogues:</p>${f.c.map(r => `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.b)} · ${esc(r.t)} ↗</a>`).join('')}</div></article>`).join('');
-  $('m-wa').href = waLink(['Hello SMG Ply & Decor, I am looking for finishes like my reference photo (I will attach it here).', 'Main colours: ' + cl.slice(0, 4).map(x => hex(x.c) + ' (' + Math.round(x.s*100) + '%)').join(', '), 'Closest finishes: ' + top.map(f => f.n).join(', '), 'Please suggest matching products and prices.'].join('\n'));
-  $('m-out').hidden = false;
- };
- $('m-file').addEventListener('change', e => analyse(e.target.files[0]));
- const dz = $('m-drop');
- ['dragenter', 'dragover'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add('over'); }));
- ['dragleave', 'drop'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.remove('over'); }));
- dz.addEventListener('drop', e => analyse(e.dataTransfer.files[0]));
 }
 
 // ---- live feeds: paste each widget's embed code between the backticks ----
