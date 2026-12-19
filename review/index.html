@@ -15,11 +15,11 @@
 <link rel="icon" href="/img/favicon.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="theme-color" content="#141210">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&family=Pinyon+Script&family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#141210;--bg2:#1d1a17;--line:#3a332a;--cream:#f3ede3;--muted:#bdb2a3;--gold:#c49a2e;--gold2:#e0bd62}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--cream);font:400 16px/1.5 Jost,"Segoe UI",system-ui,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--cream);font:400 16px/1.5 Jost,"Noto Sans Bengali","Segoe UI",system-ui,sans-serif}
 .wrap{max-width:520px;margin:0 auto;padding:22px 18px calc(110px + env(safe-area-inset-bottom))}
 header{text-align:center;padding:10px 0 6px}
 header img{width:min(300px,78%);height:auto}
@@ -67,6 +67,7 @@ textarea:focus,button:focus-visible{outline:2px solid var(--gold2);outline-offse
 <div class="lang" role="group" aria-label="Language">
 <button type="button" data-lang="en" aria-pressed="true">English</button>
 <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
+<button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
 </div>
 
 <section>
@@ -166,38 +167,42 @@ var BETTER_S={
 };
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function list(arr,l){if(!arr.length)return'';if(arr.length===1)return arr[0];var and=l==='hi'?' aur ':' and ';return arr.slice(0,-1).join(', ')+and+arr[arr.length-1]}
-function whoPhrase(l){var w=sel.who[0];if(!w)return'';
- var en={home:'We are doing up our home',designer:'As an interior designer I source here regularly',architect:'As an architect I recommend them to clients',carpenter:'I am a carpenter and buy material here',contractor:'As a contractor I buy here for site work',hotel:'We sourced material here for our hotel project',hospital:'We sourced interiors material here for our hospital project',office:'We used them for our office fit-out',institution:'We sourced material here for our institution\'s project',developer:'As a developer we buy here for our projects'};
- var hi={home:'Ghar ke interior ke liye aaye the',designer:'Interior designer hoon, yahan se regularly material lete hain',architect:'Architect hoon, clients ko yahan bhejte hain',carpenter:'Carpenter hoon, material yahin se leta hoon',contractor:'Contractor hoon, site ka material yahan se lete hain',hotel:'Hotel project ke liye material yahan se liya',hospital:'Hospital project ke liye interior material yahan se liya',office:'Office fit-out ke liye yahan se material liya',institution:'Institution ke project ke liye material yahan se liya',developer:'Developer hain, apne projects ke liye yahan se lete hain'};
- return (l==='hi'?hi:en)[w]}
+T.bn={script:'আসার জন্য ধন্যবাদ',h1:'আপনার অভিজ্ঞতা জানান',lead:'কয়েকটি অপশনে টিক দিন, রিভিউ লিখতে আমরা সাহায্য করব। Google-এ আপনি নিজেই পোস্ট করবেন।',q_stars:'আপনার রেটিং',q_who:'আমি একজন',q_what:'আমি এসেছিলাম',q_like:'যা ভালো লেগেছে',q_better:'যা আরও ভালো হতে পারত',own:'নিজের ভাষায় কিছু বলবেন? (ঐচ্ছিক)',q_draft:'আপনার রিভিউ',again:'অন্যভাবে লিখুন',edit:'আপনি এটা বদলাতে পারেন',s1:'নিচের বাটনে চাপুন। রিভিউ কপি হয়ে যাবে।',s2:'Google খুলবে। স্টার বেছে নিন।',s3:'বক্সে পেস্ট করে পোস্ট করুন।',s4:'ক্যামেরা আইকনে চাপ দিয়ে ছবি যোগ করুন।',go:'কপি করে Google খুলুন',q_photo:'ছবি',photo:'আমি জায়গার ছবিও দেব',photohint:'ছবি সহ রিভিউ অনেক বেশি মানুষ দেখে। Google-এ ক্যামেরা আইকনে চাপ দিয়ে ছবি দিন।',copied:'কপি হয়েছে। Google-এ পেস্ট করুন।',pick:'আগে স্টার রেটিং দিন',ownph:'যেমন রান্নাঘরের জন্য যে শেড নিয়েছি'};
+OPT.who.bn=[['home','বাড়ির মালিক'],['designer','ইন্টেরিয়র ডিজাইনার'],['architect','আর্কিটেক্ট'],['carpenter','কাঠমিস্ত্রি'],['contractor','কন্ট্রাক্টর / বিল্ডার'],['hotel','হোটেল / রিসর্ট'],['hospital','হাসপাতাল / ক্লিনিক'],['office','অফিস / কমার্শিয়াল'],['institution','স্কুল / প্রতিষ্ঠান'],['developer','রিয়েল এস্টেট ডেভেলপার']];
+OPT.what.bn=[['lam','ল্যামিনেট / সানমাইকা'],['ply','প্লাইউড'],['ven','ভিনিয়ার'],['doors','দরজা'],['decor','লুভার ও ডেকর'],['boards','MDF / HDHMR / WPC'],['floor','ফ্লোরিং'],['hw','হার্ডওয়্যার'],['bulk','বাল্ক / প্রজেক্ট সাপ্লাই']];
+OPT.like.bn=[['variety','প্রচুর ভ্যারাইটি'],['staff','স্টাফ খুব সাহায্য করেছে'],['price','ন্যায্য দাম'],['delivery','তাড়াতাড়ি ডেলিভারি'],['brands','ভালো ব্র্যান্ড'],['showroom','সুন্দর শোরুম'],['guidance','সঠিক পরামর্শ'],['service','বিক্রির পরেও সাপোর্ট']];
+OPT.better.bn=[['wait','অপেক্ষার সময়'],['stock','স্টক পাওয়া'],['price','দাম'],['delivery','ডেলিভারির সময়'],['reply','ফোন/WhatsApp-এ উত্তর'],['parking','পার্কিং']];
+NOUN.bn={lam:'ল্যামিনেট',ply:'প্লাইউড',ven:'ভিনিয়ার',doors:'দরজা',decor:'লুভার ও ডেকর',boards:'বোর্ড',floor:'ফ্লোরিং',hw:'হার্ডওয়্যার',bulk:'প্রজেক্টের বাল্ক সাপ্লাই'};
+LIKE_S.bn={variety:['প্রচুর ভ্যারাইটি, শেড আর টেক্সচারের কোনো অভাব নেই।','এক ছাদের নিচে এত কিছু, বেছে নেওয়া সহজ হয়েছে।','অন্য দোকানের তুলনায় কালেকশন অনেক বড়।'],staff:['স্টাফরা খুব ধৈর্য ধরে সাহায্য করেছেন।','কোনো চাপ না দিয়ে সব অপশন বুঝিয়ে দিয়েছেন।','স্টাফরা যত্ন নিয়ে আমার প্রয়োজন বুঝেছেন।'],price:['কোয়ালিটির তুলনায় দাম ন্যায্য।','টাকার পুরো মূল্য পেয়েছি।','বাজারের তুলনায় রেট ঠিকঠাক।'],delivery:['ডেলিভারি সময়মতো এবং তাড়াতাড়ি হয়েছে।','মাল সময়মতো সাইটে পৌঁছে গেছে।','আশার চেয়েও তাড়াতাড়ি ডেলিভারি পেয়েছি।'],brands:['সব ভালো ব্র্যান্ড এখানে পাওয়া যায়।','ভরসাযোগ্য ব্র্যান্ডের আসল জিনিস।','ভালো ব্র্যান্ড সব এক জায়গায়।'],showroom:['শোরুম সুন্দর আর গোছানো।','বড় শোরুম, সব কিছু ভালো করে দেখা যায়।','স্যাম্পল পাশাপাশি দেখে সিদ্ধান্ত নেওয়া সহজ হয়েছে।'],guidance:['কাজের জন্য সঠিক গ্রেড আর থিকনেসের পরামর্শ পেয়েছি।','কোথায় কী লাগাতে হবে, সৎভাবে বলেছেন।','ওনাদের পরামর্শে ভুল মেটেরিয়াল কেনা থেকে বেঁচেছি।'],service:['কেনার পরেও দরকারে সাহায্য করেছেন।','বিলের পরেও ভালো সাপোর্ট পেয়েছি।','পরে সমস্যা হলে তাড়াতাড়ি মিটিয়ে দিয়েছেন।']};
+BETTER_S.bn={wait:'আমাকে দেখার জন্য কিছুক্ষণ অপেক্ষা করতে হয়েছে।',stock:'কয়েকটা জিনিস স্টকে ছিল না।',price:'দাম আরেকটু প্রতিযোগিতামূলক হতে পারত।',delivery:'ডেলিভারি কথার চেয়ে দেরিতে হয়েছে।',reply:'ফোন আর WhatsApp-এ উত্তর আরও তাড়াতাড়ি আসা উচিত।',parking:'শোরুমের কাছে পার্কিং করা কঠিন।'};
+PLIKE.bn=[['bulkok','বড় অর্ডার ভালোভাবে সামলেছে'],['consistent','সব ব্যাচে একই শেড'],['schedule','সাইটের সময় মেনে সাপ্লাই'],['pprice','প্রজেক্টের জন্য ভালো রেট'],['samples','স্যাম্পল ও অ্যাপ্রুভাল সময়মতো'],['docs','সঠিক বিল ও GST কাগজ']];
+PLIKE_S.bn={bulkok:['আমাদের বড় অর্ডার কোনো ঝামেলা ছাড়াই সামলেছেন।','কোটেশন থেকে ডেলিভারি পর্যন্ত সব মসৃণভাবে হয়েছে।'],consistent:['প্রতিটা ব্যাচে শেড আর ফিনিশ এক ছিল, বড় সাইটে এটা খুব জরুরি।','সব লটে মেটেরিয়াল একই রকম ছিল।'],schedule:['আমাদের সাইটের সময়সূচি মেনে সাপ্লাই এসেছে।','কাজের সময় বুঝে ডেলিভারি প্ল্যান করেছেন।'],pprice:['প্রজেক্টের রেট ন্যায্য আর পরিষ্কারভাবে দেওয়া।','এত বড় প্রজেক্টের জন্য ভালো রেট পেয়েছি।'],samples:['স্যাম্পল আর অ্যাপ্রুভাল তাড়াতাড়ি হয়ে গেছে।','ক্লায়েন্টের অ্যাপ্রুভালের জন্য স্যাম্পল সময়মতো পেয়েছি।'],docs:['বিল আর GST কাগজপত্র ঠিকঠাক আর সময়মতো।','অ্যাকাউন্টসের জন্য কাগজপত্র পরিষ্কার।']};
+var WHO={
+ en:{home:'We are doing up our home',designer:'As an interior designer I source here regularly',architect:'As an architect I recommend them to clients',carpenter:'I am a carpenter and buy material here',contractor:'As a contractor I buy here for site work',hotel:'We sourced material here for our hotel project',hospital:'We sourced interiors material here for our hospital project',office:'We used them for our office fit-out',institution:"We sourced material here for our institution's project",developer:'As a developer we buy here for our projects'},
+ hi:{home:'Ghar ke interior ke liye aaye the',designer:'Interior designer hoon, yahan se regularly material lete hain',architect:'Architect hoon, clients ko yahan bhejte hain',carpenter:'Carpenter hoon, material yahin se leta hoon',contractor:'Contractor hoon, site ka material yahan se lete hain',hotel:'Hotel project ke liye material yahan se liya',hospital:'Hospital project ke liye interior material yahan se liya',office:'Office fit-out ke liye yahan se material liya',institution:'Institution ke project ke liye material yahan se liya',developer:'Developer hain, apne projects ke liye yahan se lete hain'},
+ bn:{home:'বাড়ির ইন্টেরিয়রের জন্য এসেছিলাম',designer:'আমি ইন্টেরিয়র ডিজাইনার, নিয়মিত এখান থেকে মেটেরিয়াল নিই',architect:'আমি আর্কিটেক্ট, ক্লায়েন্টদের এখানে পাঠাই',carpenter:'আমি কাঠমিস্ত্রি, এখান থেকেই মেটেরিয়াল নিই',contractor:'আমি কন্ট্রাক্টর, সাইটের মেটেরিয়াল এখান থেকে নিই',hotel:'হোটেল প্রজেক্টের জন্য এখান থেকে মেটেরিয়াল নিয়েছি',hospital:'হাসপাতাল প্রজেক্টের জন্য এখান থেকে ইন্টেরিয়র মেটেরিয়াল নিয়েছি',office:'অফিসের কাজের জন্য এখান থেকে মেটেরিয়াল নিয়েছি',institution:'প্রতিষ্ঠানের প্রজেক্টের জন্য এখান থেকে মেটেরিয়াল নিয়েছি',developer:'আমরা ডেভেলপার, আমাদের প্রজেক্টের জন্য এখান থেকে নিই'}};
+var C={
+ en:{and:' and ',hi:['Good experience at SMG Ply & Decor on Sevoke Road.','Had a great visit to SMG Ply & Decor in Siliguri.','SMG Ply & Decor is a good place for interior materials in Siliguri.'],mid:['Decent experience at SMG Ply & Decor overall.','An okay visit to SMG Ply & Decor.'],low:['My experience at SMG Ply & Decor was not great this time.','The visit to SMG Ply & Decor was disappointing.'],close:['Would recommend.','Recommended.','Will come back for my next project.',''],
+  withWho:function(w,x){return w+' and this time I came for '+x},noWho:function(x){return 'I came for '+x},proj:function(w,x){return w+', mainly '+x}},
+ hi:{and:' aur ',hi:['SMG Ply & Decor, Sevoke Road ka experience accha raha.','SMG Ply & Decor mein achha experience raha.','Siliguri mein interior material ke liye SMG Ply & Decor achhi jagah hai.'],mid:['SMG Ply & Decor mein theek-thaak experience raha.','Overall experience average raha.'],low:['SMG Ply & Decor mein experience utna accha nahi raha.','Is baar experience thoda disappointing tha.'],close:['Sabko recommend karenge.','Zaroor recommend karte hain.',''],
+  withWho:function(w,x){return w+', is baar '+x+' ke liye aaye the'},noWho:function(x){return 'Is baar '+x+' ke liye aaye the'},proj:function(w,x){return w+', khaaskar '+x}},
+ bn:{and:' ও ',hi:['সেবক রোডের SMG Ply & Decor-এ খুব ভালো অভিজ্ঞতা হয়েছে।','SMG Ply & Decor-এ গিয়ে দারুণ লেগেছে।','শিলিগুড়িতে ইন্টেরিয়র মেটেরিয়ালের জন্য SMG Ply & Decor খুব ভালো জায়গা।'],mid:['SMG Ply & Decor-এ মোটামুটি অভিজ্ঞতা হয়েছে।','সব মিলিয়ে অভিজ্ঞতা চলনসই।'],low:['এবার SMG Ply & Decor-এ অভিজ্ঞতা খুব একটা ভালো হয়নি।','এবারের অভিজ্ঞতা একটু হতাশাজনক।'],close:['সবাইকে রেকমেন্ড করব।','অবশ্যই রেকমেন্ড করি।','পরের প্রজেক্টেও আবার আসব।',''],
+  withWho:function(w,x){return w+'; এবার এসেছিলাম '+x+'-এর জন্য'},noWho:function(x){return 'এবার '+x+'-এর জন্য এসেছিলাম'},proj:function(w,x){return w+', বিশেষ করে '+x}}};
+function list(arr,l){if(!arr.length)return'';if(arr.length===1)return arr[0];return arr.slice(0,-1).join(', ')+C[l].and+arr[arr.length-1]}
+function whoPhrase(l){var w=sel.who[0];return w?WHO[l][w]:''}
 function compose(){
- var l=lang,out=[];var items=sel.what.map(function(k){return NOUN[l][k]});
- var wp=whoPhrase(l);
- if(stars>=4){
-  var open=l==='hi'?
-   [ 'SMG Ply & Decor, Sevoke Road ka experience accha raha.','SMG Ply & Decor mein achha experience raha.','Siliguri mein interior material ke liye SMG Ply & Decor achhi jagah hai.']:
-   [ 'Good experience at SMG Ply & Decor on Sevoke Road.','Had a great visit to SMG Ply & Decor in Siliguri.','SMG Ply & Decor is a good place for interior materials in Siliguri.'];
-  out.push(pick(open));
- } else if(stars===3){
-  out.push(l==='hi'?pick(['SMG Ply & Decor mein theek-thaak experience raha.','Overall experience average raha.']):pick(['Decent experience at SMG Ply & Decor overall.','An okay visit to SMG Ply & Decor.']));
- } else {
-  out.push(l==='hi'?pick(['SMG Ply & Decor mein experience utna accha nahi raha.','Is baar experience thoda disappointing tha.']):pick(['My experience at SMG Ply & Decor was not great this time.','The visit to SMG Ply & Decor was disappointing.']));
- }
- if(wp||items.length){
-  var s=wp;
-  var projWho=sel.who.length&&['hotel','hospital','office','institution','developer'].indexOf(sel.who[0])>=0;
-  if(projWho){items=sel.what.filter(function(k){return k!=='bulk'}).map(function(k){return NOUN[l][k]})}
-  if(items.length){
-   if(projWho){s=s+(l==='hi'?', khaaskar ':', mainly ')+list(items,l)}
-   else{s=(s?s+(l==='hi'?', is baar ':' and this time I came for '):(l==='hi'?'Is baar ':'I came for '))+list(items,l)+(l==='hi'?' ke liye aaye the':'')}
-  }
-  out.push(s+'.');
- }
+ var l=lang,c=C[l],out=[];var items=sel.what.map(function(k){return NOUN[l][k]});
+ var wp=whoPhrase(l);var end=l==='bn'?'।':'.';
+ out.push(pick(stars>=4?c.hi:stars===3?c.mid:c.low));
+ var projWho=sel.who.length&&['hotel','hospital','office','institution','developer'].indexOf(sel.who[0])>=0;
+ if(projWho){items=sel.what.filter(function(k){return k!=='bulk'}).map(function(k){return NOUN[l][k]})}
+ if(wp||items.length){var s;
+  if(!items.length)s=wp;else if(projWho)s=c.proj(wp,list(items,l));else if(wp)s=c.withWho(wp,list(items,l));else s=c.noWho(list(items,l));
+  out.push(s+end)}
  if(stars>=3){shuffle(sel.like).slice(0,3).forEach(function(k){out.push(pick((LIKE_S[l][k]||PLIKE_S[l][k])))})}
  if(stars<=3){sel.better.forEach(function(k){out.push(BETTER_S[l][k])})}
- var own=document.getElementById('own').value.trim();if(own)out.push(own.replace(/([^.!?])$/,'$1.'));
- if(stars>=4)out.push(l==='hi'?pick(['Sabko recommend karenge.','Zaroor recommend karte hain.','']):pick(['Would recommend.','Recommended.','Will come back for my next project.','']));
+ var own=document.getElementById('own').value.trim();if(own)out.push(/[.!?।]$/.test(own)?own:own+end);
+ if(stars>=4)out.push(pick(c.close));
  return out.filter(Boolean).join(' ');
 }
 sel.better=[];
@@ -216,7 +221,7 @@ function drawStars(){var el=document.getElementById('stars');el.innerHTML='';
   b.onclick=function(){var wasLow=stars>0&&stars<=3;stars=n;var low=stars<=3;if(wasLow!==low&&stars){sel.like=[];sel.better=[]}drawStars();likeBlock();update()};el.appendChild(b)})(i)}}
 var edited=false;
 function update(){if(!edited){document.getElementById('draft').value=stars?compose():''}document.getElementById('go').disabled=false}
-function texts(){document.documentElement.lang=lang==='hi'?'hi-Latn':'en';
+function texts(){document.documentElement.lang={en:'en',hi:'hi-Latn',bn:'bn'}[lang];
  document.querySelectorAll('[data-t]').forEach(function(e){var k=e.getAttribute('data-t');if(T[lang][k])e.textContent=T[lang][k]});
  document.getElementById('own').placeholder=T[lang].ownph;
  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false')})}
