@@ -336,7 +336,7 @@ html{scroll-padding-top:80px}
 @media(max-width:700px){
   .ig-grid,.rv-grid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(-1 * clamp(16px,4vw,40px));padding:0 clamp(16px,4vw,40px) 6px;scroll-padding-inline:clamp(16px,4vw,40px);scrollbar-width:none;columns:auto}
   .ig-grid::-webkit-scrollbar,.rv-grid::-webkit-scrollbar{display:none}
-  .ig-card{flex:0 0 80%;aspect-ratio:4/5;scroll-snap-align:start}
+  .ig-card{flex:0 0 84%;aspect-ratio:1;scroll-snap-align:start}
   .ig-card:first-child{grid-column:auto;grid-row:auto}
   .ig-card .ig-cap,.ig-card:first-child .ig-cap{font:400 15px/1.45 var(--sans);-webkit-line-clamp:3;opacity:1;transform:none}
   .ig-card::after{opacity:1}

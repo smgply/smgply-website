@@ -1035,7 +1035,7 @@ addEventListener('hashchange', route); route();
    a.setAttribute('aria-label', (LABEL[p.type] || 'Post') + ' on Instagram: ' + (p.caption || 'SMG Ply & Decor'));
    const img = new Image(); const s = p.images['1000'] || p.images['700'];
    img.src = i ? (p.images['700'] || s) : s; img.alt = ''; img.width = 1000; img.height = 1000; img.decoding = 'async';
-   if (p.images['700'] && p.images['1000']) { img.srcset = p.images['700'] + ' 700w, ' + p.images['1000'] + ' 1000w'; img.sizes = i ? '(max-width:700px) 78vw, 33vw' : '(max-width:700px) 78vw, 66vw'; }
+   if (p.images['700'] && p.images['1000']) { img.srcset = p.images['700'] + ' 700w, ' + p.images['1000'] + ' 1000w'; img.sizes = i ? '(max-width:700px) 84vw, 33vw' : '(max-width:700px) 84vw, 66vw'; }
    if (i > 1) img.loading = 'lazy';
    img.addEventListener('load', () => a.classList.add('ok')); if (img.complete) a.classList.add('ok');
    a.append(img);
