@@ -39,7 +39,7 @@
     '@media(max-width:940px){.m-on header nav.open{animation:m-drop .25s ease-out}}',
     /* Small lifts on hover (mouse only) */
     '@media(hover:hover){',
-    ' .m-on .btn{transition:background .2s,color .2s,transform .25s}.m-on .btn:hover{transform:translateY(-2px)}',
+    ' .m-on .btn{transition:background-color .35s,color .35s,border-color .35s,transform .25s}.m-on .btn:hover{transform:translateY(-2px)}',
     ' .m-on .pics figure,.m-on #vens>div,.m-on .swatches>div{transition:transform .35s ' + EASE + '}',
     ' .m-on .pics figure:hover,.m-on #vens>div:hover,.m-on .swatches>div:hover{transform:translateY(-4px)}',
     '}',
@@ -140,6 +140,18 @@
     if (stats) watch(stats);
     tag();
 
+    // Big product-name band: drifts sideways with the scroll (moves only when the visitor scrolls).
+    var marqs = [].slice.call(d.querySelectorAll('.marq-track'));
+    function drift() {
+      marqs.forEach(function (t) {
+        var r = t.parentNode.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        var p = (innerHeight - r.top) / (innerHeight + r.height);
+        var range = Math.min(t.scrollWidth / 2, 1400) * 0.55;
+        t.style.transform = 'translate3d(' + (-p * range).toFixed(1) + 'px,0,0)';
+      });
+    }
+
     var bar = d.createElement('div'), ticking = false;
     bar.className = 'm-bar';
     bar.setAttribute('aria-hidden', 'true');
@@ -147,6 +159,7 @@
     function draw() {
       var h = root.scrollHeight - innerHeight;
       bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(scrollY / h, 1) : 0) + ')';
+      if (marqs.length) drift();
       // At the very bottom, bring in anything still waiting in view.
       if (h > 0 && scrollY >= h - 4) pending.forEach(function (el) {
         var r = el.getBoundingClientRect();
