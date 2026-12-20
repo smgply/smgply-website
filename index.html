@@ -956,7 +956,8 @@ addEventListener('hashchange', route); route();
 
 // ---- live feeds: paste each widget's embed code between the backticks ----
 // Instagram feed (for example a free SociableKIT or Behold widget for @smgply):
-const INSTAGRAM_WIDGET = ``;
+const INSTAGRAM_WIDGET = `<behold-widget feed-id="EupiLfd3qY3PwB6MU2yX"></behold-widget>`;
+if (INSTAGRAM_WIDGET) { const bs = document.createElement("script"); bs.type = "module"; bs.src = "https://w.behold.so/widget.js"; document.head.append(bs); }
 // Google reviews (for example a free Jotform Google Reviews widget for your Business Profile):
 const GOOGLE_REVIEWS_WIDGET = ``;
 const mount = (id, code) => { if (!code.trim()) return; const slot = document.getElementById(id); slot.innerHTML = code;
