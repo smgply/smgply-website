@@ -61,7 +61,8 @@
     'section:not(.hero) > .wrap > p', '.prod-head .btn', '.label', '.hint', 'table.stack', '.split > div',
     '.callout', '.more-links', '.port > a', '.brands > *', '.swatches > *', '.steps > *', '.values > *',
     '.vl > li', '.apps > *', '.stats > div', '.pics figure', 'details', '.visit .wrap > *', '.two > div',
-    '.vg > *', '.tools > *', '.contact > *', '.sign', '.owners .wrap > *', 'section:not(.hero) > .wrap > div:not([class])'
+    '.vg > *', '.tools > *', '.contact > *', '.sign', '.owners .wrap > *', 'section:not(.hero) > .wrap > div:not([class])',
+    '.rv-sum', '.rv-grid'
   ].join(',');
 
   var seen = new WeakSet(), pending = new Set(), fired = false;

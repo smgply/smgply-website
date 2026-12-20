@@ -293,3 +293,57 @@ html{scroll-padding-top:80px}
   .kicker::before{width:22px}
   .home .port .ph,.home .port h3{aspect-ratio:4/5}
 }
+
+/* ---------- Instagram gallery (rendered from /ig/feed.json) ---------- */
+.ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.ig-card{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:var(--r);background:var(--cream);isolation:isolate;color:#f6f0e6;text-decoration:none}
+.ig-card:first-child{grid-column:span 2;grid-row:span 2}
+.ig-card img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease),transform 1.4s var(--ease)}
+.ig-card.ok img{opacity:1}
+.ig-card:hover img{transform:scale(1.05)}
+.ig-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,11,9,.88) 0%,rgba(12,11,9,.55) 32%,rgba(12,11,9,0) 62%);opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
+.ig-card:first-child::after,.ig-card:hover::after,.ig-card:focus-visible::after{opacity:1}
+.ig-badge{position:absolute;top:14px;right:14px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 9px;border-radius:var(--pill);background:rgba(16,15,13,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.ig-badge svg{width:14px;height:14px}
+.ig-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(16px,2vw,26px);font:400 15px/1.45 var(--sans);text-shadow:0 1px 14px rgba(8,7,6,.5);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.ig-card:first-child .ig-cap{font:italic 400 clamp(22px,2.2vw,30px)/1.2 var(--serif);opacity:1;transform:none;-webkit-line-clamp:3;max-width:30ch}
+.ig-card:hover .ig-cap,.ig-card:focus-visible .ig-cap{opacity:1;transform:none}
+.swipe-hint{display:none}
+@media(hover:none){.ig-card::after{opacity:1}.ig-cap{opacity:1;transform:none}}
+
+/* ---------- Google reviews (hand-picked 5-star) ---------- */
+.rv-stars{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpath d='M10 1l2.7 5.6 6.1.8-4.4 4.3 1 6.1L10 15l-5.4 2.8 1-6.1L1.2 7.4l6.1-.8z'/%3E%3C/svg%3E");display:block;flex:none;width:108px;height:20px;background:#a87f36;-webkit-mask:var(--star) 0 0/22px 20px repeat-x;mask:var(--star) 0 0/22px 20px repeat-x}
+.rv-sum{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 clamp(26px,3vw,40px);color:var(--muted);font-size:16px;line-height:1.6;max-width:none}
+.rv-sum b{color:var(--ink);font-weight:500}
+.rv-grid{columns:3 300px;column-gap:clamp(16px,2vw,26px)}
+.rv-grid:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:var(--r)}
+.rv{break-inside:avoid;display:flex;flex-direction:column;gap:18px;margin:0 0 clamp(16px,2vw,26px);padding:clamp(24px,2.4vw,34px);background:#fff;border:1px solid var(--hair);border-radius:var(--r)}
+.rv blockquote{margin:0;padding:0;border:0}
+.rv blockquote p{margin:0;font:italic 400 clamp(19px,1.45vw,22px)/1.45 var(--serif);color:var(--ink);text-wrap:pretty}
+.rv figcaption{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--hair)}
+.rv-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--cream2);color:var(--gold2);font:500 19px/1 var(--serif)}
+.rv figcaption b{display:block;font:500 15px/1.3 var(--sans);color:var(--ink)}
+.rv figcaption small{display:block;margin-top:2px;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.rv.rv-top{background-color:var(--black);background-image:var(--grain);border-color:transparent}
+.rv.rv-top .rv-stars{background:var(--gold)}
+.rv.rv-top blockquote p{color:#efe7da;font-size:clamp(22px,1.8vw,27px)}
+.rv.rv-top figcaption{border-color:var(--hair-d)}
+.rv.rv-top figcaption b{color:#f3ece0}
+.rv.rv-top figcaption small{color:#b9ae9c}
+.rv.rv-top .rv-av{background:rgba(197,162,94,.16);color:var(--gold)}
+
+/* Phones: both become swipeable rows instead of long stacks */
+@media(max-width:700px){
+  .ig-grid,.rv-grid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(-1 * clamp(16px,4vw,40px));padding:0 clamp(16px,4vw,40px) 6px;scroll-padding-inline:clamp(16px,4vw,40px);scrollbar-width:none;columns:auto}
+  .ig-grid::-webkit-scrollbar,.rv-grid::-webkit-scrollbar{display:none}
+  .ig-card{flex:0 0 80%;aspect-ratio:4/5;scroll-snap-align:start}
+  .ig-card:first-child{grid-column:auto;grid-row:auto}
+  .ig-card .ig-cap,.ig-card:first-child .ig-cap{font:400 15px/1.45 var(--sans);-webkit-line-clamp:3;opacity:1;transform:none}
+  .ig-card::after{opacity:1}
+  .rv{flex:0 0 84%;margin:0;scroll-snap-align:start}
+  .rv.rv-top blockquote p{font-size:22px}
+  .swipe-hint{display:flex;align-items:center;gap:10px;margin:16px 0 0;font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+  .swipe-hint::after{content:"";width:34px;height:1px;background:currentColor}
+}
+#ig-slot.ig-loading{min-height:min(calc(100vw - 32px),1160px)}
+#ig-slot.ig-loading .empty{visibility:hidden}
