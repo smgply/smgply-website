@@ -386,8 +386,15 @@ footer .soc a.staff{color:#8f8578}
 .cend .btn{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 @media(max-width:760px){.cend{grid-template-columns:1fr}}
 /* hero: auto-flipping catalogue */
-.ctop{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.fstage{position:relative;padding:clamp(30px,4vw,56px) 0 0}
+.ctop{display:grid;grid-template-columns:1fr;gap:clamp(18px,3vw,36px);justify-items:center;text-align:center}
+.ctop .cintro{max-width:760px;display:flex;flex-direction:column;align-items:center}
+.ctop .lead{margin:0 auto}.ctop .kicker{justify-content:center}.ctop .kicker::after{content:"";flex:none;width:34px;height:1px;background:currentColor;opacity:.75}.ctop .csearch{width:100%;margin-left:auto;margin-right:auto}
+#cats-view .ctop h1{font-size:clamp(40px,5.6vw,74px);white-space:nowrap;margin:4px 0 14px}
+@media(max-width:640px){#cats-view .ctop h1{white-space:normal;font-size:44px}}
+#cats-view .chero:has(.ctop){padding-top:clamp(40px,5vw,64px)}
+.ctop .cintro .lead{max-width:720px}
+.ctop .fbook{max-width:640px}
+.fstage{position:relative;width:100%;max-width:900px;margin:0 auto;padding:clamp(30px,4vw,56px) 0 0}
 .fbook{position:relative;z-index:2;display:block;width:100%;max-width:560px;margin:0 auto;aspect-ratio:840/499;perspective:2200px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
 .fbook .pg,.fbook .leaf{position:absolute;top:0;height:100%;width:50%;overflow:hidden}
 .fbook .pg.l{left:0;border-radius:6px 0 0 6px}
@@ -414,7 +421,7 @@ footer .soc a.staff{color:#8f8578}
 .orbit img{width:100%;height:100%;object-fit:cover;object-position:right center}
 @keyframes fl-float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-12px) rotate(calc(var(--r) * -1))}}
 @media(prefers-reduced-motion:reduce){.orbit a{animation:none}.fbook .leaf.go{transition:none}}
-@media(max-width:900px){.ctop{grid-template-columns:1fr}.fstage{max-width:520px;margin:18px auto 0;width:100%;padding:70px 0 10px}.orbit a{width:50px}.orbit a:nth-child(n+5){display:none}}
+@media(max-width:900px){.ctop{grid-template-columns:1fr}.fstage{max-width:520px;margin:18px auto 0;width:100%;padding:70px 0 10px}.orbit a{width:50px}.orbit a:nth-child(n+3){display:none}.fstage .fbook .smg-st{font-size:6.5px}}
 /* reader */
 html.pv-on,html.pv-on body{overflow:hidden}
 .pv{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:#1a1815}
@@ -1220,7 +1227,7 @@ const reader = (() => {
  const stage = document.getElementById('fstage'), book = stage.querySelector('.fbook'), leaf = book.querySelector('.leaf');
  const [imL, imR] = book.querySelectorAll('.pg img'), [imF, imB] = leaf.querySelectorAll('img');
  const N = 8, src = (n, s) => `img/flip/rz-${(n + N) % N}${s}.jpg`;
- const spots = [['8%','0%','-9deg'],['84%','2%','8deg'],['-2%','58%','6deg'],['90%','60%','-7deg'],['22%','90%','-4deg'],['70%','92%','5deg'],['46%','-6%','3deg']];
+ const spots = [['3%','8%','-9deg'],['95%','6%','8deg'],['-3%','52%','6deg'],['99%','55%','-7deg'],['13%','92%','-4deg'],['85%','94%','5deg']];
  document.getElementById('orbit').innerHTML = SHELF.filter(r => r !== 'bp-rangrez').slice(0, spots.length).map((r, k) => { const [x, y, rot] = spots[k]; return `<a href="#read/${r}" style="left:calc(${x} - 30px);top:calc(${y} - 20px);--r:${rot};--d:-${k * 1.1}s" aria-label="Open the ${esc(BYR[r].b)} ${esc(BYR[r].t)} catalogue"><img src="img/cat/${r}.jpg" alt="" loading="lazy"></a>`; }).join('');
  let i = 0, timer = 0, busy = false;
  const set = () => { imL.src = src(i, 'l'); imF.src = src(i, 'r'); imB.src = src(i + 1, 'l'); imR.src = src(i + 1, 'r'); new Image().src = src(i + 2, 'l'); new Image().src = src(i + 2, 'r'); };
