@@ -435,6 +435,15 @@ html.pv-on,html.pv-on body{overflow:hidden}
 .pv-p{display:grid;place-items:center}
 .pv-p:empty::after{content:"Loading page " attr(data-n) "…";font-size:13px;letter-spacing:.08em;color:#8c8273}
 .pv-p canvas{display:block;width:100%;height:auto;border-radius:3px}
+.pv-p{position:relative}
+/* SMG stamp on catalogue pages and covers */
+.smg-st{position:absolute;right:2.2%;bottom:2.6%;z-index:3;display:flex;align-items:center;padding:.5em .9em;border-radius:999px;background:rgba(16,15,13,.82);box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;font-size:clamp(9px,1.1vw,14px)}
+.smg-st img,.book .cv .smg-st img,.fbook .smg-st img{display:block;height:2.4em;width:auto;object-fit:contain;background:none}
+.book .smg-st{font-size:7px;left:6%;right:auto;top:5%;bottom:auto;padding:.6em .9em}
+.fbook .smg-st{font-size:10px;right:1.5%;bottom:3%;z-index:6;transform:translateZ(40px)}
+.pv-logo{height:34px;width:auto;flex:none}
+.pv-ttl i span#pv-b{opacity:.55;font-size:11px}
+@media(max-width:760px){.pv-logo{height:26px}}
 .pv .pv-ask .s{display:none}
 .pv-msg{margin:auto;color:#cfc4b2;font-size:16px;text-align:center;padding:0 20px}
 .pv-msg a{color:var(--gold)}
@@ -975,11 +984,12 @@ html.pv-on,html.pv-on body{overflow:hidden}
   </div>
   <div class="fstage" id="fstage">
    <div class="orbit" id="orbit"></div>
-   <a class="fbook" href="#read/bp-rangrez" aria-label="Open the Brown Paper Rangrez catalogue">
+   <a class="fbook" href="#read/bp-rangrez" aria-label="Open the Rangrez catalogue">
     <span class="pg l"><img alt="" decoding="async"></span><span class="pg r"><img alt="" decoding="async"></span>
     <span class="leaf"><span class="f"><img alt="" decoding="async"></span><span class="b"><img alt="" decoding="async"></span></span>
+    <span class="smg-st"><img src="img/logo-lockup.png" alt="SMG Ply &amp; Decor"></span>
    </a>
-   <p class="fcap"><span>Now flipping</span> Brown Paper · Rangrez <a href="#read/bp-rangrez">Read it ↗</a></p>
+   <p class="fcap"><span>Now flipping</span> Rangrez <a href="#read/bp-rangrez">Read it ↗</a></p>
   </div>
   </div>
  </section>
@@ -999,7 +1009,7 @@ html.pv-on,html.pv-on body{overflow:hidden}
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pv-t" hidden>
  <div class="pv-bar">
   <button type="button" class="pv-btn" id="pv-x" aria-label="Close the catalogue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
-  <div class="pv-ttl"><b id="pv-t"></b><i><span id="pv-b"></span> · page <span id="pv-n">1</span> of <span id="pv-of"></span></i></div>
+  <img class="pv-logo" src="img/logo-lockup.png" alt="SMG Ply &amp; Decor"><div class="pv-ttl"><b id="pv-t"></b><i>page <span id="pv-n">1</span> of <span id="pv-of"></span> · <span id="pv-b"></span></i></div>
   <div class="pv-tools">
    <button type="button" class="pv-btn sq" id="pv-out" aria-label="Zoom out">−</button><span id="pv-z" class="pv-z">100%</span><button type="button" class="pv-btn sq" id="pv-in" aria-label="Zoom in">+</button>
    <a class="btn wa pv-ask" id="pv-ask" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span class="l">Ask price for this page</span><span class="s">Ask price</span></a>
@@ -1117,7 +1127,8 @@ const kindLabel = k => ({PDF: 'PDF', Flipbook: 'Flipbook', Page: 'Website', What
 const gItem = i => i.r
  ? `<a class="gi rd" href="#read/${i.r}" data-q="${esc((i.t + ' ' + i.b + ' ' + i.h).toLowerCase())}"><span class="cv"><img src="img/cat/${i.r}.jpg" alt="" loading="lazy"></span><span class="tx"><b>${esc(i.t)}</b><i>${esc(i.b)}${i.h ? ' · ' + esc(i.h) : ''}</i><em class="go">Read here · ${READ[i.r]} pages</em></span></a>`
  : `<a class="gi" href="${esc(i.u)}" target="_blank" rel="noopener" data-q="${esc((i.t + ' ' + i.b + ' ' + i.h).toLowerCase())}"><span class="lg">${logoTile(i.logo, i.b)}</span><span class="tx"><b>${esc(i.t)}</b><i>${esc(i.b)}${i.h ? ' · ' + esc(i.h) : ''}</i></span><small>${kindLabel(i.kd)} ↗</small></a>`;
-document.getElementById('cshelf').innerHTML = SHELF.map(r => { const i = BYR[r]; return `<a class="book" href="#read/${r}" data-q="${esc((i.t + ' ' + i.b + ' ' + i.sec).toLowerCase())}"><span class="cv"><img src="img/cat/${r}.jpg" alt="${esc(i.t)} catalogue cover" loading="lazy"><span class="pg">${READ[r]} pages</span></span><b>${esc(i.t)}</b><i>${esc(i.b)} · ${esc(i.sec)}</i></a>`; }).join('');
+const STAMP = '<span class="smg-st"><img src="img/logo-lockup.png" alt="SMG Ply &amp; Decor"></span>';
+document.getElementById('cshelf').innerHTML = SHELF.map(r => { const i = BYR[r]; return `<a class="book" href="#read/${r}" data-q="${esc((i.t + ' ' + i.b + ' ' + i.sec).toLowerCase())}"><span class="cv"><img src="img/cat/${r}.jpg" alt="${esc(i.t)} catalogue cover" loading="lazy"><span class="pg">${READ[r]} pages</span>${STAMP}</span><b>${esc(i.t)}</b><i>${esc(i.sec)}</i></a>`; }).join('');
 document.getElementById('cguide').innerHTML = GUIDE.map(g => `<section class="gsec" id="${g.id}" data-tab="${g.id}"><div class="ghead"><h2>${esc(g.t)}</h2><p class="when">${esc(g.w)}</p></div>
  ${g.items.length ? `<div class="glist">${g.items.map(gItem).join('')}</div>` : ''}${g.ask ? askBox(g.ask) : ''}</section>`).join('');
 document.getElementById('cgrid').innerHTML = CATS.filter(b => !REQ.includes(b.k)).map(b => `<article class="ccard" id="cat-${b.k}" data-q="${esc((b.n + ' ' + b.c.join(' ') + ' ' + b.items.map(x => x[0]).join(' ')).toLowerCase())}">
@@ -1168,7 +1179,7 @@ const reader = (() => {
   const vp = p.getViewport({scale: w / v0.width * dpr});
   const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; c.style.width = w + 'px';
   await p.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
-  wrap.style.width = w + 'px'; wrap.style.aspectRatio = v0.width + '/' + v0.height; wrap.replaceChildren(c);
+  wrap.style.width = w + 'px'; wrap.style.aspectRatio = v0.width + '/' + v0.height; wrap.replaceChildren(c); wrap.insertAdjacentHTML('beforeend', STAMP);
  };
  const layout = async () => {
   const p1 = await doc.getPage(1), v = p1.getViewport({scale: 1});
