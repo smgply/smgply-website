@@ -386,8 +386,15 @@ footer .soc a.staff{color:#8f8578}
 .cend .btn{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 @media(max-width:760px){.cend{grid-template-columns:1fr}}
 /* hero: auto-flipping catalogue */
-.ctop{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.fstage{position:relative;padding:clamp(30px,4vw,56px) 0 0}
+.ctop{display:grid;grid-template-columns:1fr;gap:clamp(18px,3vw,36px);justify-items:center;text-align:center}
+.ctop .cintro{max-width:760px;display:flex;flex-direction:column;align-items:center}
+.ctop .lead{margin:0 auto}.ctop .kicker{justify-content:center}.ctop .kicker::after{content:"";flex:none;width:34px;height:1px;background:currentColor;opacity:.75}.ctop .csearch{width:100%;margin-left:auto;margin-right:auto}
+#cats-view .ctop h1{font-size:clamp(40px,5.6vw,74px);white-space:nowrap;margin:4px 0 14px}
+@media(max-width:640px){#cats-view .ctop h1{white-space:normal;font-size:44px}}
+#cats-view .chero:has(.ctop){padding-top:clamp(40px,5vw,64px)}
+.ctop .cintro .lead{max-width:720px}
+.ctop .fbook{max-width:640px}
+.fstage{position:relative;width:100%;max-width:900px;margin:0 auto;padding:clamp(30px,4vw,56px) 0 0}
 .fbook{position:relative;z-index:2;display:block;width:100%;max-width:560px;margin:0 auto;aspect-ratio:840/499;perspective:2200px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
 .fbook .pg,.fbook .leaf{position:absolute;top:0;height:100%;width:50%;overflow:hidden}
 .fbook .pg.l{left:0;border-radius:6px 0 0 6px}
@@ -414,7 +421,7 @@ footer .soc a.staff{color:#8f8578}
 .orbit img{width:100%;height:100%;object-fit:cover;object-position:right center}
 @keyframes fl-float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-12px) rotate(calc(var(--r) * -1))}}
 @media(prefers-reduced-motion:reduce){.orbit a{animation:none}.fbook .leaf.go{transition:none}}
-@media(max-width:900px){.ctop{grid-template-columns:1fr}.fstage{max-width:520px;margin:18px auto 0;width:100%;padding:70px 0 10px}.orbit a{width:50px}.orbit a:nth-child(n+5){display:none}}
+@media(max-width:900px){.ctop{grid-template-columns:1fr}.fstage{max-width:520px;margin:18px auto 0;width:100%;padding:70px 0 10px}.orbit a{width:50px}.orbit a:nth-child(n+3){display:none}.fstage .fbook .smg-st{font-size:6.5px}}
 /* reader */
 html.pv-on,html.pv-on body{overflow:hidden}
 .pv{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:#1a1815}
@@ -435,6 +442,15 @@ html.pv-on,html.pv-on body{overflow:hidden}
 .pv-p{display:grid;place-items:center}
 .pv-p:empty::after{content:"Loading page " attr(data-n) "…";font-size:13px;letter-spacing:.08em;color:#8c8273}
 .pv-p canvas{display:block;width:100%;height:auto;border-radius:3px}
+.pv-p{position:relative}
+/* SMG stamp on catalogue pages and covers */
+.smg-st{position:absolute;right:2.2%;bottom:2.6%;z-index:3;display:flex;align-items:center;padding:.5em .9em;border-radius:999px;background:rgba(16,15,13,.82);box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;font-size:clamp(9px,1.1vw,14px)}
+.smg-st img,.book .cv .smg-st img,.fbook .smg-st img{display:block;height:2.4em;width:auto;object-fit:contain;background:none}
+.book .smg-st{font-size:7px;left:6%;right:auto;top:5%;bottom:auto;padding:.6em .9em}
+.fbook .smg-st{font-size:10px;right:1.5%;bottom:3%;z-index:6;transform:translateZ(40px)}
+.pv-logo{height:34px;width:auto;flex:none}
+.pv-ttl i span#pv-b{opacity:.55;font-size:11px}
+@media(max-width:760px){.pv-logo{height:26px}}
 .pv .pv-ask .s{display:none}
 .pv-msg{margin:auto;color:#cfc4b2;font-size:16px;text-align:center;padding:0 20px}
 .pv-msg a{color:var(--gold)}
@@ -975,11 +991,12 @@ html.pv-on,html.pv-on body{overflow:hidden}
   </div>
   <div class="fstage" id="fstage">
    <div class="orbit" id="orbit"></div>
-   <a class="fbook" href="#read/bp-rangrez" aria-label="Open the Brown Paper Rangrez catalogue">
+   <a class="fbook" href="#read/bp-rangrez" aria-label="Open the Rangrez catalogue">
     <span class="pg l"><img alt="" decoding="async"></span><span class="pg r"><img alt="" decoding="async"></span>
     <span class="leaf"><span class="f"><img alt="" decoding="async"></span><span class="b"><img alt="" decoding="async"></span></span>
+    <span class="smg-st"><img src="img/logo-lockup.png" alt="SMG Ply &amp; Decor"></span>
    </a>
-   <p class="fcap"><span>Now flipping</span> Brown Paper · Rangrez <a href="#read/bp-rangrez">Read it ↗</a></p>
+   <p class="fcap"><span>Now flipping</span> Rangrez <a href="#read/bp-rangrez">Read it ↗</a></p>
   </div>
   </div>
  </section>
@@ -999,7 +1016,7 @@ html.pv-on,html.pv-on body{overflow:hidden}
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pv-t" hidden>
  <div class="pv-bar">
   <button type="button" class="pv-btn" id="pv-x" aria-label="Close the catalogue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
-  <div class="pv-ttl"><b id="pv-t"></b><i><span id="pv-b"></span> · page <span id="pv-n">1</span> of <span id="pv-of"></span></i></div>
+  <img class="pv-logo" src="img/logo-lockup.png" alt="SMG Ply &amp; Decor"><div class="pv-ttl"><b id="pv-t"></b><i>page <span id="pv-n">1</span> of <span id="pv-of"></span> · <span id="pv-b"></span></i></div>
   <div class="pv-tools">
    <button type="button" class="pv-btn sq" id="pv-out" aria-label="Zoom out">−</button><span id="pv-z" class="pv-z">100%</span><button type="button" class="pv-btn sq" id="pv-in" aria-label="Zoom in">+</button>
    <a class="btn wa pv-ask" id="pv-ask" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span class="l">Ask price for this page</span><span class="s">Ask price</span></a>
@@ -1117,7 +1134,8 @@ const kindLabel = k => ({PDF: 'PDF', Flipbook: 'Flipbook', Page: 'Website', What
 const gItem = i => i.r
  ? `<a class="gi rd" href="#read/${i.r}" data-q="${esc((i.t + ' ' + i.b + ' ' + i.h).toLowerCase())}"><span class="cv"><img src="img/cat/${i.r}.jpg" alt="" loading="lazy"></span><span class="tx"><b>${esc(i.t)}</b><i>${esc(i.b)}${i.h ? ' · ' + esc(i.h) : ''}</i><em class="go">Read here · ${READ[i.r]} pages</em></span></a>`
  : `<a class="gi" href="${esc(i.u)}" target="_blank" rel="noopener" data-q="${esc((i.t + ' ' + i.b + ' ' + i.h).toLowerCase())}"><span class="lg">${logoTile(i.logo, i.b)}</span><span class="tx"><b>${esc(i.t)}</b><i>${esc(i.b)}${i.h ? ' · ' + esc(i.h) : ''}</i></span><small>${kindLabel(i.kd)} ↗</small></a>`;
-document.getElementById('cshelf').innerHTML = SHELF.map(r => { const i = BYR[r]; return `<a class="book" href="#read/${r}" data-q="${esc((i.t + ' ' + i.b + ' ' + i.sec).toLowerCase())}"><span class="cv"><img src="img/cat/${r}.jpg" alt="${esc(i.t)} catalogue cover" loading="lazy"><span class="pg">${READ[r]} pages</span></span><b>${esc(i.t)}</b><i>${esc(i.b)} · ${esc(i.sec)}</i></a>`; }).join('');
+const STAMP = '<span class="smg-st"><img src="img/logo-lockup.png" alt="SMG Ply &amp; Decor"></span>';
+document.getElementById('cshelf').innerHTML = SHELF.map(r => { const i = BYR[r]; return `<a class="book" href="#read/${r}" data-q="${esc((i.t + ' ' + i.b + ' ' + i.sec).toLowerCase())}"><span class="cv"><img src="img/cat/${r}.jpg" alt="${esc(i.t)} catalogue cover" loading="lazy"><span class="pg">${READ[r]} pages</span>${STAMP}</span><b>${esc(i.t)}</b><i>${esc(i.sec)}</i></a>`; }).join('');
 document.getElementById('cguide').innerHTML = GUIDE.map(g => `<section class="gsec" id="${g.id}" data-tab="${g.id}"><div class="ghead"><h2>${esc(g.t)}</h2><p class="when">${esc(g.w)}</p></div>
  ${g.items.length ? `<div class="glist">${g.items.map(gItem).join('')}</div>` : ''}${g.ask ? askBox(g.ask) : ''}</section>`).join('');
 document.getElementById('cgrid').innerHTML = CATS.filter(b => !REQ.includes(b.k)).map(b => `<article class="ccard" id="cat-${b.k}" data-q="${esc((b.n + ' ' + b.c.join(' ') + ' ' + b.items.map(x => x[0]).join(' ')).toLowerCase())}">
@@ -1168,7 +1186,7 @@ const reader = (() => {
   const vp = p.getViewport({scale: w / v0.width * dpr});
   const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; c.style.width = w + 'px';
   await p.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
-  wrap.style.width = w + 'px'; wrap.style.aspectRatio = v0.width + '/' + v0.height; wrap.replaceChildren(c);
+  wrap.style.width = w + 'px'; wrap.style.aspectRatio = v0.width + '/' + v0.height; wrap.replaceChildren(c); wrap.insertAdjacentHTML('beforeend', STAMP);
  };
  const layout = async () => {
   const p1 = await doc.getPage(1), v = p1.getViewport({scale: 1});
@@ -1209,7 +1227,7 @@ const reader = (() => {
  const stage = document.getElementById('fstage'), book = stage.querySelector('.fbook'), leaf = book.querySelector('.leaf');
  const [imL, imR] = book.querySelectorAll('.pg img'), [imF, imB] = leaf.querySelectorAll('img');
  const N = 8, src = (n, s) => `img/flip/rz-${(n + N) % N}${s}.jpg`;
- const spots = [['8%','0%','-9deg'],['84%','2%','8deg'],['-2%','58%','6deg'],['90%','60%','-7deg'],['22%','90%','-4deg'],['70%','92%','5deg'],['46%','-6%','3deg']];
+ const spots = [['3%','8%','-9deg'],['95%','6%','8deg'],['-3%','52%','6deg'],['99%','55%','-7deg'],['13%','92%','-4deg'],['85%','94%','5deg']];
  document.getElementById('orbit').innerHTML = SHELF.filter(r => r !== 'bp-rangrez').slice(0, spots.length).map((r, k) => { const [x, y, rot] = spots[k]; return `<a href="#read/${r}" style="left:calc(${x} - 30px);top:calc(${y} - 20px);--r:${rot};--d:-${k * 1.1}s" aria-label="Open the ${esc(BYR[r].b)} ${esc(BYR[r].t)} catalogue"><img src="img/cat/${r}.jpg" alt="" loading="lazy"></a>`; }).join('');
  let i = 0, timer = 0, busy = false;
  const set = () => { imL.src = src(i, 'l'); imF.src = src(i, 'r'); imB.src = src(i + 1, 'l'); imR.src = src(i + 1, 'r'); new Image().src = src(i + 2, 'l'); new Image().src = src(i + 2, 'r'); };
