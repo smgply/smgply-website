@@ -1243,8 +1243,8 @@ const route = () => {
  }
 };
 addEventListener('hashchange', route); route();
-// ---- count taps on the big buttons: each tap goes to Google Tag Manager as a "button_tap" event ----
-document.addEventListener('click', e => { const a = e.target.closest('[data-tap], #nav a'); if (!a) return; (window.dataLayer = window.dataLayer || []).push({event: 'button_tap', tap_name: a.dataset.tap || ('menu-' + a.textContent.trim().toLowerCase().replace(/\s+/g, '-'))}); });
+// ---- count taps on the big buttons: each tap is a "button_tap" event in Google Analytics (tap_name says which) ----
+document.addEventListener('click', e => { const a = e.target.closest('[data-tap], #nav a'); if (!a) return; const name = a.dataset.tap || ('menu-' + a.textContent.trim().toLowerCase().replace(/\s+/g, '-')); (window.dataLayer = window.dataLayer || []).push({event: 'button_tap', tap_name: name}); if (typeof gtag === 'function') gtag('event', 'button_tap', {tap_name: name}); });
 
 
 // ---- Instagram gallery: /ig/feed.json is refreshed every morning by a GitHub Action ----
