@@ -20,7 +20,7 @@
 <title>SMG Ply &amp; Decor | Plywood, Sunmica &amp; Laminates Shop in Siliguri</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta name="claude:search" content="A business website for a plywood, laminate, veneer, board, door and décor showroom. Visitors browse products, brand logos that open each brand's official catalogues, a catalogues guide arranged by product, an owners' note, a reach map, a sheet calculator, a photo-to-finish matcher, an Instagram gallery and Google reviews, then enquire on WhatsApp. Staff can sign in to a staff area with a selection-presentation maker. Dark and cream sections with gold accents and serif headings, like a premium interiors showroom site.">
+<meta name="claude:search" content="A business website for a plywood, laminate, veneer, board, door and décor showroom. Visitors browse products, brand logos that open each brand's official catalogues, a catalogues guide arranged by product, an owners' note, a reach map, a photo-to-finish matcher, an Instagram gallery and Google reviews, then enquire on WhatsApp. Staff can sign in to a staff area with a selection-presentation maker. Dark and cream sections with gold accents and serif headings, like a premium interiors showroom site.">
 <meta name="description" content="SMG Ply & Decor, Siliguri: plywood, laminates, veneers, boards, doors and décor under one roof. 4000+ sq ft experience centre on Sevoke Road. Brand catalogues from CenturyPly, Greenpanel, Greenlam, Merino, AICA and many more.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://smgply.in/"><meta property="og:title" content="SMG Ply &amp; Decor | Plywood, Laminates &amp; Veneers in Siliguri"><meta property="og:description" content="Plywood, laminates, veneers, boards, doors and décor under one roof. 4000+ sq ft experience centre on Sevoke Road, Siliguri."><meta property="og:image" content="https://smgply.in/img/hero-real.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -352,7 +352,7 @@ footer .soc a.staff{color:#8f8578}
 .book .cv,.gi .cv{position:relative;display:block;overflow:hidden;background:var(--cream2);box-shadow:0 1px 0 rgba(0,0,0,.04),0 14px 30px -18px rgba(20,16,10,.55)}
 .book .cv{aspect-ratio:3/4;border-radius:6px 14px 14px 6px;margin-bottom:10px;transition:transform .45s var(--ease,ease),box-shadow .45s var(--ease,ease)}
 .book .cv::before{content:"";position:absolute;inset:0 auto 0 0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.12) 55%,transparent);z-index:1}
-.book .cv img{width:100%;height:100%;object-fit:cover;object-position:right center}
+.book .cv img{width:100%;height:100%;object-fit:cover}
 .book .pg{position:absolute;right:10px;bottom:10px;z-index:1;padding:7px 11px;border-radius:999px;background:rgba(16,15,13,.78);color:#f4efe7;font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .book:hover .cv,.book:focus-visible .cv{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 1px 0 rgba(0,0,0,.04),0 26px 40px -20px rgba(20,16,10,.6)}
 .book b{font:400 clamp(21px,1.8vw,25px)/1.15 var(--serif)}
@@ -369,8 +369,9 @@ footer .soc a.staff{color:#8f8578}
 .gi i{display:block;font-style:normal;font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:2px}
 .gi small{font:500 11.5px/1 var(--sans);letter-spacing:.1em;color:var(--gold2);text-transform:uppercase;white-space:nowrap}
 .gi.rd{grid-template-columns:64px minmax(0,1fr);background:var(--ivory,#faf7f1);border-color:rgba(197,162,94,.55)}
-.gi .cv{width:64px;aspect-ratio:3/4;border-radius:3px 7px 7px 3px}
-.gi .cv img{width:100%;height:100%;object-fit:cover;object-position:right center}
+.gi.rd{grid-template-columns:104px minmax(0,1fr)}
+.gi .cv{width:104px;aspect-ratio:3/4;border-radius:3px 7px 7px 3px}
+.gi .cv img{width:100%;height:100%;object-fit:cover}
 .gi .go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:500 11.5px/1 var(--sans);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
 .gi .go::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .gi .lgt,.ccard .lgt{font:500 17px/1 var(--serif);letter-spacing:.06em;text-transform:uppercase;color:var(--gold2)}
@@ -552,6 +553,40 @@ html.pv-on,html.pv-on body{overflow:hidden}
 .decor{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(min-width:981px){.port{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}#vens{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:900px){.steps,.vg,.dtext{grid-template-columns:1fr}.dgal{grid-template-columns:repeat(2,minmax(0,1fr))}.decor{grid-template-columns:repeat(2,minmax(0,1fr))}.sr img{height:200px}}
+
+/* ---- homepage hub: big picture buttons, each opens one part of the showroom ---- */
+#top [hidden]{display:none!important}
+.hubsec{background:var(--cream,#f4efe7)}
+.hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(26px,3vw,40px)}
+.ht{position:relative;display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;background:#1d1a17;box-shadow:0 18px 40px -26px rgba(20,16,10,.7);isolation:isolate}
+.ht.big{grid-column:span 2;aspect-ratio:auto}
+.ht img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease,ease)}
+.ht::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(12,10,8,.82));z-index:1}
+.ht-t{position:absolute;left:clamp(14px,1.6vw,22px);right:56px;bottom:clamp(14px,1.6vw,22px);z-index:2}
+.ht-t b{display:block;font:400 clamp(22px,2.2vw,32px)/1.05 var(--serif);color:#fff}
+.ht-t i{display:block;margin-top:6px;font:500 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#e6d5b0}
+.ht-go{position:absolute;right:clamp(12px,1.4vw,18px);bottom:clamp(14px,1.6vw,22px);z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#100f0d;font-size:18px;transition:transform .3s}
+.ht:hover img,.ht:focus-visible img{transform:scale(1.06)}
+.ht:hover .ht-go{transform:translateX(4px)}
+.hub.sm{grid-template-columns:repeat(6,minmax(0,1fr))}
+.hub.sm .ht{aspect-ratio:1}.hub.sm .ht-t b{font-size:clamp(17px,1.5vw,22px)}.hub.sm .ht-t i,.hub.sm .ht-go{display:none}.hub.sm .ht-t{right:14px}
+.more{padding-top:clamp(40px,5vw,70px)}
+@media(max-width:900px){.hub{grid-template-columns:repeat(2,minmax(0,1fr))}.ht{aspect-ratio:1}.ht.big{aspect-ratio:2/1.05}.hub.sm{grid-template-columns:repeat(3,minmax(0,1fr))}.ht-t i{font-size:10px;letter-spacing:.1em}.ht-go{width:32px;height:32px;font-size:15px}}
+.vbar{position:sticky;top:var(--hdr,72px);z-index:20;background:var(--black,#100f0d);border-bottom:1px solid rgba(236,228,214,.14)}
+.vbar .wrap{display:flex;align-items:center;gap:16px;min-height:58px}
+.vback{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.vback:hover{background:var(--gold);color:#100f0d}
+#vbar-t{font:400 22px/1.1 var(--serif);color:#efe7da}
+/* flipping catalogue inside a product section */
+.sflip{max-width:680px;margin:clamp(26px,3vw,40px) auto clamp(10px,2vw,20px)}
+.sflip .fbook{max-width:none}
+.sflip .fcap{color:var(--muted,#6b6257)}
+.dark .sflip .fcap{color:#cfc4b2}
+.sflip .fcap a{color:var(--gold2,#7a5c28)}
+.sflip .fcap span{color:var(--gold2,#7a5c28);border-color:currentColor}
+.dark .sflip .fcap span{color:var(--gold)}
+.dark .sflip .fcap a{color:var(--gold)}
+@media(max-width:760px){.sflip .fcap{font-size:13px}.sflip .fcap span{display:table;margin:0 auto 8px}}
 </style>
 <link rel="stylesheet" href="/premium.css">
 </head>
@@ -566,7 +601,6 @@ html.pv-on,html.pv-on body{overflow:hidden}
     <li><a href="#about">About</a></li>
     <li><a href="#products">Products</a></li>
     <li><a href="#catalogues">Catalogues</a></li>
-    <li><a href="#tools">Tools</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#reviews">Reviews</a></li>
     <li><a href="#contact">Visit &amp; contact</a></li>
@@ -579,6 +613,7 @@ html.pv-on,html.pv-on body{overflow:hidden}
 </header>
 
 <main id="top">
+<div class="vbar" id="vbar" hidden><div class="wrap"><a class="vback" href="#top" data-tap="back-home">← Home</a><span id="vbar-t"></span></div></div>
 <section class="hero">
  <div class="wrap">
   <div class="hero-grid">
@@ -605,6 +640,15 @@ html.pv-on,html.pv-on body{overflow:hidden}
 
 <div class="marq" aria-hidden="true"><div class="marq-track"><span>Plywood</span><i>✦</i><span class=g>Laminates</span><i>✦</i><span>Veneers</span><i>✦</i><span class=g>Boards</span><i>✦</i><span>Doors</span><i>✦</i><span class=g>Louvers</span><i>✦</i><span>Wall panels</span><i>✦</i><span class=g>Flooring</span><i>✦</i><span>Hardware</span><i>✦</i><span>Plywood</span><i>✦</i><span class=g>Laminates</span><i>✦</i><span>Veneers</span><i>✦</i><span class=g>Boards</span><i>✦</i><span>Doors</span><i>✦</i><span class=g>Louvers</span><i>✦</i><span>Wall panels</span><i>✦</i><span class=g>Flooring</span><i>✦</i><span>Hardware</span><i>✦</i></div></div>
 
+<section id="products" class="hubsec">
+ <div class="wrap">
+  <p class="kicker">Explore</p>
+  <h2>Where would you like <em>to go?</em></h2>
+  <p class="lead muted" style="margin-top:14px">Tap a picture to open that part of the showroom.</p>
+  <div class="hub" id="hub"></div>
+ </div>
+</section>
+
 <!-- Gallery: latest Instagram posts from /ig/feed.json, refreshed daily by .github/workflows/instagram.yml -->
 <section id="gallery" style="background:var(--cream2)">
  <div class="wrap">
@@ -617,7 +661,7 @@ html.pv-on,html.pv-on body{overflow:hidden}
  </div>
 </section>
 
-<section id="about">
+<section id="about" data-view="about">
  <div class="wrap two">
   <div>
    <p class="kicker">About us</p>
@@ -632,7 +676,7 @@ html.pv-on,html.pv-on body{overflow:hidden}
  </div>
 </section>
 
-<section id="owners" class="owners">
+<section id="owners" data-view="about" class="owners">
  <div class="wrap own">
   <div class="own-pics">
    <figure><div class="ap"><img loading="lazy" src="img/owner-onkar.jpg" alt="Onkar Agarwal"></div><figcaption>Onkar Agarwal</figcaption></figure>
@@ -649,14 +693,14 @@ html.pv-on,html.pv-on body{overflow:hidden}
  </div>
 </section>
 
-<section class="dark" id="visit-guide">
+<section class="dark" id="visit-guide" data-view="visit-guide">
  <div class="wrap">
   <p class="kicker">Visiting &amp; choosing</p>
   <h2>Choosing made simple. <em>From first look to final sheet.</em></h2>
   <div class="steps">
    <div><b>01</b><h3>Share your plan</h3><p>Send your drawing, room photos or a Pinterest idea on WhatsApp. Tell us where each material will go.</p></div>
    <div><b>02</b><h3>See it in person</h3><p>Compare laminates, veneers, louvers and panels side by side at our 4000+ sq ft experience centre, or browse every brand catalogue online.</p></div>
-   <div><b>03</b><h3>Get quantity &amp; quote</h3><p>We work out the sheets you need from your measurements (try our <a href="#tools">sheet calculator</a>) and send one clear quotation.</p></div>
+   <div><b>03</b><h3>Get quantity &amp; quote</h3><p>We work out the sheets you need from your measurements and send one clear quotation.</p></div>
   </div>
   <div class="sr"><img src="img/showroom_1.jpg" alt="Finishes on display" loading="lazy"><img src="img/showroom_2.jpg" alt="A finished kitchen" loading="lazy"></div>
   <div class="vg">
@@ -672,21 +716,13 @@ html.pv-on,html.pv-on body{overflow:hidden}
  </div>
 </section>
 
-<section id="products">
- <div class="wrap">
-  <p class="kicker">Our product portfolio</p>
-  <h2>Everything for interiors. <em>All under one roof.</em></h2>
-  <p class="lead muted" style="margin-top:18px">From foundational materials to sophisticated decorative finishes and essential interior hardware, a comprehensive sourcing destination for every stage of your interior journey.</p>
-  <div class="port" id="port"></div>
- </div>
-</section>
 
 <!-- Plywood -->
-<section id="plywood" style="background:#fff">
+<section id="plywood" data-view="plywood" style="background:#fff">
  <div class="wrap">
   <div class="prod-head"><div><p class="kicker">Plywood</p><h2>The strong core behind <em>every piece of furniture.</em></h2></div>
    <a class="btn wa" data-msg="Hello SMG Ply & Decor, I would like details and prices for plywood." href="#contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Enquire</a></div>
-  <div class="banner"><img loading="lazy" src="img/ply_banner.jpg" alt="Modern kitchen built with plywood cabinetry"></div>
+  <div class="banner"><img loading="lazy" src="img/ply_banner.jpg" alt="Stack of plywood sheets"></div>
   <p class="label">Plywood brands</p><p class="hint">Tap a logo to open that brand’s catalogues</p>
   <div class="brands" data-more="1" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))" data-b="centuryply:CenturyPly,greenpanel:Greenpanel,saburi:Saburi Plywood,atoot:Atoot Ply,eltee:Eltee,starlyn:Starlyn"></div>
   <p class="label">Grades</p>
@@ -709,11 +745,12 @@ html.pv-on,html.pv-on body{overflow:hidden}
 </section>
 
 <!-- Laminates -->
-<section id="laminates">
+<section id="laminates" data-view="laminates">
  <div class="wrap">
   <div class="prod-head"><div><p class="kicker">Decorative laminates</p><h2>A world of surfaces. <em>Endless design possibilities.</em></h2></div>
    <a class="btn wa" data-msg="Hello SMG Ply & Decor, I would like to see your laminate collection and prices." href="#contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Enquire</a></div>
   <p class="lead muted">From versatile standard laminates to contemporary PVC, Acrylic and Thermo surfaces, our collection offers solutions for a wide range of furniture, cabinetry and interior applications.</p>
+  <div class="sflip" data-r="abhiyan-eminence" data-f="em" data-t="Eminence laminates"></div>
   <p class="label">Our laminate collection</p>
   <div class="swatches" id="lams"></div>
   <p class="label">Thickness options</p>
@@ -727,11 +764,12 @@ html.pv-on,html.pv-on body{overflow:hidden}
 </section>
 
 <!-- Boards -->
-<section id="boards" style="background:#fff">
+<section id="boards" data-view="boards" style="background:#fff">
  <div class="wrap">
   <div class="prod-head"><div><p class="kicker">Boards &amp; engineered panels</p><h2>Strong foundations. <em>Smarter solutions.</em></h2></div>
    <a class="btn wa" data-msg="Hello SMG Ply & Decor, I would like details on boards (Rubberwood, WPC, MDF, HDHMR, NFC)." href="#contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Enquire</a></div>
   <p class="lead muted">Engineered boards for furniture, kitchens and wardrobes.</p>
+  <div class="sflip" data-r="century-boards-brochure" data-f="bd" data-t="Boards brochure"></div>
   <p class="label">Our product range</p>
   <div class="rows" id="boardrows"></div>
   <p class="label">Our brand associations</p><p class="hint">Tap a logo to open that brand’s catalogues</p>
@@ -747,11 +785,12 @@ html.pv-on,html.pv-on body{overflow:hidden}
 </section>
 
 <!-- Veneers -->
-<section id="veneers" class="dark">
+<section id="veneers" data-view="veneers" class="dark">
  <div class="wrap">
   <div class="prod-head"><div><p class="kicker">Decorative veneers</p><h2>The beauty of nature. <em>The art of design.</em></h2></div>
    <a class="btn wa" data-msg="Hello SMG Ply & Decor, I would like to see your veneer collection." href="#contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Enquire</a></div>
   <p class="lead muted">Natural wood aesthetics, innovative patterns and distinctive finishes that add warmth, depth and sophistication to interior spaces, for both classic and contemporary designs.</p>
+  <div class="sflip" data-r="timex-master" data-f="tx" data-t="Timex veneers"></div>
   <p class="label">Explore our veneer collection</p>
   <div class="swatches tall" id="vens"></div>
   <p class="label">Applications</p>
@@ -761,7 +800,7 @@ html.pv-on,html.pv-on body{overflow:hidden}
 </section>
 
 <!-- Doors -->
-<section id="doors">
+<section id="doors" data-view="doors">
  <div class="wrap">
   <div class="prod-head"><div><p class="kicker">Doors</p><h2>The perfect beginning <em>to every space.</em></h2></div>
    <a class="btn wa" data-msg="Hello SMG Ply & Decor, I would like details and prices for doors." href="#contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Enquire</a></div>
@@ -778,7 +817,7 @@ html.pv-on,html.pv-on body{overflow:hidden}
 </section>
 
 <!-- Decor -->
-<section id="decor" class="dark">
+<section id="decor" data-view="decor" class="dark">
  <div class="wrap">
   <div class="prod-head"><div><p class="kicker">Highlighters &amp; décor</p><h2>The finishing touch <em>people remember.</em></h2></div>
    <a class="btn wa" data-msg="Hello SMG Ply & Decor, I would like ideas and prices for décor and highlighter products." href="#contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Enquire</a></div>
@@ -791,25 +830,9 @@ html.pv-on,html.pv-on body{overflow:hidden}
  </div>
 </section>
 
-<!-- Guide -->
-<section id="guide" style="background:#fff">
- <div class="wrap">
-  <p class="kicker">Quick selection guide</p>
-  <h2>What to use, <em>where.</em></h2>
-  <p class="lead muted" style="margin-top:18px">A starting point for homeowners and site teams. Every project is different, and our team will help you fine-tune the choice for your budget and finish.</p>
-  <table class="stack" style="margin-top:30px">
-   <thead><tr><th>Space</th><th>Plywood</th><th>Board</th><th>Surface</th></tr></thead>
-   <tbody id="guiderows"></tbody>
-  </table>
-  <div class="callout" style="background:var(--black);color:#efe7da;border-color:var(--black)">
-   <div><h3>Not sure? Ask an expert.</h3><p style="color:#b3a894">Send your drawing or room photos and we’ll suggest the right combination.</p></div>
-   <a class="btn wa" data-msg="Hello SMG Ply & Decor, I am sharing my drawing / room photos. Please suggest materials." href="#contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</a>
-  </div>
- </div>
-</section>
 
 <!-- Reach -->
-<section id="reach" class="dark">
+<section id="reach" data-view="reach" class="dark">
  <div class="wrap">
   <p class="kicker">Our mission, vision &amp; reach</p>
   <h2>Building trust. Inspiring spaces. <em>Elevating possibilities.</em></h2>
@@ -824,59 +847,13 @@ html.pv-on,html.pv-on body{overflow:hidden}
 </section>
 
 
-<section id="tools">
- <div class="wrap">
-  <p class="kicker">Plan your space</p>
-  <h2>Work out what you need, <em>then ask us.</em></h2>
-  <p class="lead muted" style="margin-top:18px">Count the sheets you need for your walls and furniture, then send us the list for a quote.</p>
-  <div class="tools">
-   <form class="tool" id="calc" novalidate>
-    <h3>How many sheets do I need?</h3>
-    <p class="sub">Three easy steps. <button type="button" class="howbtn" id="c-how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch how</button></p>
-    <p class="cstep"><b>1</b>What will you use?</p>
-    <div class="chips" role="radiogroup" aria-label="Product">
-     <button type="button" class="chip on" role="radio" aria-checked="true" data-area="32" data-name="Sheet 8 × 4 ft">Sheet 8 × 4 ft<small>Laminate, plywood, MDF, veneer</small></button>
-     <button type="button" class="chip" role="radio" aria-checked="false" data-area="4.75" data-name="Louver panel 9.5 ft × 6 in">Louver panel<small>9.5 ft × 6 in</small></button>
-    </div>
-    <p class="cstep"><b>2</b>Measure each wall or surface in feet</p>
-    <div id="c-rows"></div>
-    <button type="button" class="addrow" id="c-add">+ Add another wall</button>
-    <p class="fine" style="margin-top:6px">Tip: 10 ft 6 in = 10.5</p>
-    <p class="cstep"><b>3</b>Your answer</p>
-    <div class="ans" aria-live="polite"><span>You need</span><b id="c-n">0</b><span id="c-unitlbl">sheets</span></div>
-    <p class="fine" id="c-detail" style="margin-top:4px">Includes 10% extra for cutting.</p>
-    <div class="fbtns"><a class="btn" id="c-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Send this to us</a></div>
-    <p class="fine">An estimate for planning. Our team will confirm the exact count.</p>
-   </form>
-  </div>
- </div>
+
+
+
+
+<section id="more" class="hubsec more" hidden>
+ <div class="wrap"><p class="kicker">Keep exploring</p><div class="hub sm" id="hub2"></div></div>
 </section>
-
-
-<dialog id="howto" aria-labelledby="howto-h">
- <div class="hw">
-  <div class="hw-top"><h3 id="howto-h">How to use the sheet calculator</h3><button type="button" class="hw-x" id="howto-x" aria-label="Close">✕</button></div>
-  <svg class="demo" viewBox="0 0 420 300" role="img" aria-label="Animated example: a 12 by 9 foot wall is measured, sheets fill it, and the answer shows 4 sheets.">
-   <rect x="60" y="40" width="300" height="225" fill="#ebe3d6" stroke="#a8822e" stroke-width="1.5"/>
-   <text x="210" y="160" text-anchor="middle" class="d-wall">Your wall</text>
-   <g class="d-tiles">
-    <rect class="t1" x="60" y="65" width="100" height="200"/><rect class="t2" x="160" y="65" width="100" height="200"/><rect class="t3" x="260" y="65" width="100" height="200"/>
-    <rect class="t4" x="60" y="40" width="300" height="25"/>
-   </g>
-   <g class="d-w"><line x1="60" y1="22" x2="360" y2="22"/><line x1="60" y1="16" x2="60" y2="28"/><line x1="360" y1="16" x2="360" y2="28"/></g>
-   <text class="d-wl" x="210" y="14" text-anchor="middle">Width: 12 ft</text>
-   <g class="d-h"><line x1="40" y1="40" x2="40" y2="265"/><line x1="34" y1="40" x2="46" y2="40"/><line x1="34" y1="265" x2="46" y2="265"/></g>
-   <text class="d-hl" x="30" y="156" text-anchor="middle" transform="rotate(-90 30 152)">Height: 9 ft</text>
-   <g class="d-ans"><rect x="110" y="272" width="200" height="26" rx="13"/><text x="210" y="290" text-anchor="middle">You need 4 sheets</text></g>
-  </svg>
-  <ol class="hw-steps">
-   <li><b>Pick what you are using.</b> A normal 8 × 4 ft sheet (laminate, plywood, MDF, veneer) or a louver panel.</li>
-   <li><b>Measure with a tape.</b> Type the width and height of the wall in feet. Use one line for each wall or cupboard face.</li>
-   <li><b>Read your answer.</b> 10% extra is added for cutting. Tap "Send this to us" for a quote on WhatsApp.</li>
-  </ol>
- </div>
-</dialog>
-
 
 <!-- Reviews: hand-picked 5-star Google reviews (verbatim; first name + initial). A widget pasted into GOOGLE_REVIEWS_WIDGET (bottom of page) would replace them. -->
 <section id="reviews" style="background:#fff">
@@ -1046,21 +1023,24 @@ const waLink = m => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
 document.querySelectorAll('a.wa').forEach(a => { a.href = waLink(a.dataset.msg); });
 
 
-const hw = '<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="16" width="52" height="8" rx="4"/><path d="M14 24v8M46 24v8"/><circle cx="48" cy="8" r="5"/></svg>';
-const port = [
- ['Plywood & block boards','Reliable foundation materials for furniture, cabinetry and interior applications.','pf_plywood.jpg','#plywood'],
- ['Decorative laminates','Versatile surface finishes that bring colour, texture and character to interiors.','pf_laminates.jpg','#laminates'],
- ['Decorative veneers','Natural wood aesthetics that add warmth, elegance and timeless appeal.','pf_veneers.jpg','#veneers'],
- ['Louvers & fluted panels','Contemporary surface solutions for distinctive walls and architectural detailing.','pf_louvers.jpg','#decor'],
- ['MDF & HDHMR boards','Engineered board solutions for furniture, cabinetry and creative interior applications.','pf_mdf.jpg','#boards'],
- ['Acrylic & decorative surfaces','Modern finishes designed to enhance visual appeal and contemporary spaces.','pf_acrylic.jpg','#laminates'],
- ['Doors','Flush, pine, WPC and hardwood doors for every room and entrance.','pf_doors.jpg','#doors'],
- ['Wooden flooring','Warm, natural-looking floors that tie the whole interior together.','pf_flooring.jpg','#decor'],
- ['Allied interior products','From adhesives to a diverse selection of complementary materials and accessories for complete interior solutions.','pf_allied.jpg','#contact'],
- ['Interior hardware & accessories','Functional fittings and essential components that complete furniture and interior installations.','hardware.jpg','#contact']
+const HUB = [
+ ['laminates','Laminates','10,000+ shades, catalogue inside','pf_laminates.jpg','#laminates','big'],
+ ['plywood','Plywood & block boards','Grades, brands & sizes','pf_plywood.jpg','#plywood'],
+ ['catalogues','Brand catalogues','Flip through them here','flip/rz-0r.jpg','#catalogues'],
+ ['boards','Boards & panels','MDF, HDHMR, WPC, NFC','pf_mdf.jpg','#boards'],
+ ['veneers','Veneers','Real wood, catalogue inside','pf_veneers.jpg','#veneers'],
+ ['doors','Doors','Flush, pine, WPC, hardwood','pf_doors.jpg','#doors'],
+ ['flooring','Wooden flooring','Floors for every room','pf_flooring.jpg','/wooden-flooring-siliguri/'],
+ ['decor','Décor & louvers','Highlighters & wall panels','pf_louvers.jpg','#decor','big'],
+ ['visit-guide','Visit our showroom','What to bring, how we help','showroom_1.jpg','#visit-guide'],
+ ['about','About us','Our story & owners','about-real.jpg','#about'],
+ ['reach','Where we supply','Siliguri & the North-East','reach-map.jpg','#reach','big'],
+ ['contact','Contact & directions','Call, WhatsApp or visit','showroom_2.jpg','#contact','big']
 ];
-document.getElementById('port').innerHTML = port.map(([h,p,img,href,b]) =>
- `<a href="${href}"><div class="ph${img?'':' hw'}">${img?`<img src="img/${img}" alt="" loading="lazy">`:hw}${b?`<span class="badge"><img src="img/br-${b}.png" alt="Pidilite"><b>View<br>range</b></span>`:''}</div><div class="t"><h3>${h}</h3><p>${p}</p></div></a>`).join('');
+const hubTile = ([k,h,p,img,href,big]) => `<a class="ht${big?' big':''}" href="${href}" data-tap="tile-${k}"><img src="img/${img}" alt="" loading="lazy"><span class="ht-t"><b>${h}</b><i>${p}</i></span><span class="ht-go" aria-hidden="true">→</span></a>`;
+document.getElementById('hub').innerHTML = HUB.map(hubTile).join('');
+document.getElementById('hub2').innerHTML = HUB.map(t => hubTile(t.slice(0,5))).join('');
+
 
 const lams = [['Normal','lam_normal'],['PVC','lam_pvc'],['Acrylic','lam_acrylic'],['Thermo','lam_thermo'],['ASA','lam_asa']];
 document.getElementById('lams').innerHTML = lams.map(([n,i]) => `<div><img src="img/${i}.jpg" alt="${n} laminate swatch" loading="lazy"><h3>${n}</h3><p class="muted">Laminates</p></div>`).join('');
@@ -1098,19 +1078,6 @@ const decor = [
 ];
 document.getElementById('decorg').innerHTML = decor.map(([h,p,i]) => `<div><img src="img/${i}.jpg" alt="${h}" loading="lazy"><h3>${h}</h3><p class="muted">${p}</p></div>`).join('');
 
-const guide = [
- ['Modular kitchen','BWP or Marine, calibrated','HDHMR','Acrylic, PVC or laminate'],
- ['Bathroom vanity','BWP or Marine','WPC','PVC laminate'],
- ['Wardrobes','BWR, calibrated','HDHMR','Laminate or veneer'],
- ['Beds & furniture','MR or BWR','Rubberwood','Laminate or veneer'],
- ['TV & feature wall','BWR','MDF or NFC','Veneer, louvers, 3D panels, stone veneer'],
- ['Office & commercial','BWR, calibrated','NFC','Laminate or veneer'],
- ['Doors','Flush, pine or hardwood','WPC door for wet areas','Veneer or laminate'],
- ['Partitions & ceilings','—','—','SS partitions, glass bricks, louvers, charcoal panels'],
- ['Floors','—','—','Wooden flooring']
-];
-const heads = ['Space','Plywood','Board','Surface'];
-document.getElementById('guiderows').innerHTML = guide.map(r => '<tr>' + r.map((c,k) => `<td data-l="${heads[k]}">${c.replace(/&/g,'&amp;')}</td>`).join('') + '</tr>').join('');
 
 document.querySelectorAll('.brands[data-b]').forEach(el => {
  el.innerHTML = el.dataset.b.split(',').map(s => { const [f,n] = s.split(':'); const k = (f === 'centuryply' || f === 'centurylam') ? 'century' : f; return `<a class="bc" href="#${k}" aria-label="${n} catalogues"><img src="img/br-${f}.png" alt="${n}" loading="lazy"><span>Catalogues</span></a>`; }).join('') + (el.dataset.more ? '<div class=\"bc more\"><i>&amp; many more</i><span>Ask us for any brand</span></div>' : '');
@@ -1121,12 +1088,14 @@ const CATS = [{"k": "century", "n": "CenturyPly", "logo": "centuryply", "c": ["P
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const waAsk = n => waLink('Hello SMG Ply & Decor, please share the ' + n + ' catalogue.');
 const REQ = ["saburi", "atoot", "eltee", "starlyn"];
-const GUIDE = [{"id": "g-laminates", "t": "Laminates", "w": "Choosing kitchen, wardrobe and furniture surfaces in wood, stone, fabric or plain colours.", "items": [{"k": "greenlam", "b": "Greenlam", "logo": "greenlam", "t": "Greenlam Satin", "u": "https://www.greenlam.co.in/india_kannada/media/pdf/Greenlam-Satin-Ecatalogue.pdf", "kd": "PDF", "h": "", "r": "greenlam-satin"}, {"k": "kiyalam", "b": "Kiyalam", "logo": "kiyalam", "t": "Kiyalam laminates", "u": "https://superhylam.com/wp-content/uploads/2021/08/KIYALAM_21-08-2023.pdf", "kd": "PDF", "h": "Flute, wood & marble", "r": "kiyalam"}, {"k": "abhiyan", "b": "Abhiyan Lam", "logo": "abhiyan", "t": "Eminence (new)", "u": "https://www.abhiyanlam.in/images/Eminence_new.pdf", "kd": "PDF", "h": "Premium 1mm", "r": "abhiyan-eminence"}, {"k": "abhiyan", "b": "Abhiyan Lam", "logo": "abhiyan", "t": "Seasons 3", "u": "https://www.abhiyanlam.in/images/SEASONS%203.pdf", "kd": "PDF", "h": "", "r": "abhiyan-seasons-3"}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "Syncora", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_Syncora.pdf?v=1796816569", "kd": "PDF", "h": "", "r": "amulya-syncora"}, {"k": "brownpaper", "b": "Brown Paper", "logo": "", "t": "Rangrez Vol-I", "u": "https://acemica.com/public/storage/pdf/Rangrej%20Vol-I.pdf", "kd": "PDF", "h": "Indian folk art designs", "r": "bp-rangrez"}, {"k": "brownpaper", "b": "Brown Paper", "logo": "", "t": "Anantara Vol-I", "u": "https://acemica.com/public/storage/pdf/Anantara%20Vol-I.pdf", "kd": "PDF", "h": "A boundless series", "r": "bp-anantara"}, {"k": "century", "b": "CenturyPly", "logo": "centuryply", "t": "LookBook", "u": "https://www.centuryply.com/flipbook/lookbook/index.html", "kd": "Flipbook", "h": "Premium 1mm designs"}, {"k": "merino", "b": "Merino Laminates", "logo": "merino", "t": "Merino master catalogue", "u": "https://www.merinolaminates.com/e-catalogues/master-laminate/", "kd": "Flipbook", "h": ""}, {"k": "century", "b": "CenturyPly", "logo": "centuryply", "t": "Symphony", "u": "https://www.centuryply.com/flipbook/Century-Laminates-Symphony/index.html", "kd": "Flipbook", "h": ""}, {"k": "century", "b": "CenturyPly", "logo": "centuryply", "t": "StarLine", "u": "https://www.centuryply.com/flipbook/starline/index.html", "kd": "Flipbook", "h": ""}, {"k": "aica", "b": "AICA Sunmica", "logo": "aica", "t": "AICA Sunmica e-catalogue", "u": "https://aicasunmica.com/e-catalouge", "kd": "Page", "h": "Sakura 1mm, Celsus anti-fingerprint, Sleek 0.8mm"}, {"k": "abhiyan", "b": "Abhiyan Lam", "logo": "abhiyan", "t": "Classic designer laminates", "u": "https://www.abhiyanlam.in/images/Classic-Designer-Laminates.pdf", "kd": "PDF", "h": ""}, {"k": "abhiyan", "b": "Abhiyan Lam", "logo": "abhiyan", "t": "Prime design", "u": "https://www.abhiyanlam.in/images/Prime-Design.pdf", "kd": "PDF", "h": ""}, {"k": "euro", "b": "Euro Shiv Shakti", "logo": "euro", "t": "ESS collection", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/ESS_Final.pdf", "kd": "PDF", "h": ""}, {"k": "euro", "b": "Euro Shiv Shakti", "logo": "euro", "t": "Rizz collection 24-25", "u": "https://shivshaktilaminates.com/wp-content/uploads/2025/02/rizz-collection-24-25.pdf", "kd": "PDF", "h": ""}, {"k": "delta", "b": "Delta Laminates", "logo": "delta", "t": "E-catalogue 2026", "u": "https://www.deltalaminates.in/wp-content/themes/delta/delta-flip-book-2026/index.html", "kd": "Flipbook", "h": ""}, {"k": "saket", "b": "Saket Mica", "logo": "saket", "t": "1mm laminates", "u": "https://cdn.shopify.com/s/files/1/0863/5534/5723/files/saket-1mm-2024_11zon.pdf?v=1716623226", "kd": "PDF", "h": ""}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "Premium 1.25mm Imperial", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/AMULYAMICA_1.25_mm_Imperial.pdf?v=1758697919", "kd": "PDF", "h": "Thicker, premium 1.25mm"}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "C4", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_C4_11zon.pdf?v=1737105995", "kd": "PDF", "h": ""}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "Smart", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/AMULYA_SMART_83f63045-082f-4382-a8a9-74b64cea62de.pdf?v=1762420989", "kd": "PDF", "h": ""}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "A'One", "u": "https://drive.google.com/file/d/10I4JVvoIDC-GsZJB7st2zsyDWQNICN_J/view?usp=sharing", "kd": "PDF", "h": ""}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "Scratch Ex", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Scratch-Ex_11zon.pdf?v=1737105990", "kd": "PDF", "h": "Scratch-resistant"}]}, {"id": "g-budget", "t": "Budget 0.8mm & plain colours", "w": "Inside shutters, shelves and back panels, or when you want one solid colour.", "items": [{"k": "saket", "b": "Saket Mica", "logo": "saket", "t": "0.8mm laminates", "u": "https://cdn.shopify.com/s/files/1/0863/5534/5723/files/Saket_0.8mm_Final_PDF-7_compressed_1.pdf?v=1764933315", "kd": "PDF", "h": ""}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "New Way 0.8mm", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_0.8_mm_new_Way_14d0e449-2b6a-49bf-aadc-adf29355c74d.pdf?v=1758699010", "kd": "PDF", "h": ""}, {"k": "saket", "b": "Saket Mica", "logo": "saket", "t": "1mm solid colour laminates", "u": "https://cdn.shopify.com/s/files/1/0863/5534/5723/files/saket-1-mm-solid_11zon.pdf?v=1716623224", "kd": "PDF", "h": ""}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "1mm solid colour (Cyano)", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_-_Cyano_31-03_compressed.pdf?v=1775713708", "kd": "PDF", "h": ""}, {"k": "century", "b": "CenturyPly", "logo": "centuryply", "t": "Liner laminates (inside cabinets)", "u": "https://www.centuryply.com/uploads/liner_catalogue_0fd6fb0393.pdf", "kd": "PDF", "h": ""}]}, {"id": "g-gloss", "t": "High-gloss: acrylic, PVC & thermo", "w": "Modern handle-less kitchens and wardrobes with a glossy or soft-matt seamless look.", "items": [{"k": "greenlam", "b": "Greenlam", "logo": "greenlam", "t": "Greenlam HD Gloss", "u": "https://www.greenlam.co.in/india_kannada/media/pdf/Greenlam-HD-Gloss-E-catalogue.pdf", "kd": "PDF", "h": ""}, {"k": "merino", "b": "Merino Laminates", "logo": "merino", "t": "Merino acrylic", "u": "https://www.merinolaminates.com/e-catalogues/acrylic-laminate/", "kd": "Flipbook", "h": ""}, {"k": "euro", "b": "Euro Shiv Shakti", "logo": "euro", "t": "Elespe acrylics", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Elespe-Acrylics.pdf", "kd": "PDF", "h": ""}, {"k": "euro", "b": "Euro Shiv Shakti", "logo": "euro", "t": "Elespe Thermolam", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Elespe-Thermolam.pdf", "kd": "PDF", "h": ""}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "PVC laminate 1.25mm", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_PVC_Scarlet_1.25_mm_collection.pdf?v=1758697341", "kd": "PDF", "h": ""}]}, {"id": "g-veneers", "t": "Veneers", "w": "You want real wood: feature walls, luxury furniture, doors and panelling.", "items": [{"k": "timex", "b": "Timex Veneer", "logo": "timex", "t": "Timex master catalogue", "u": "https://timexveneer.com/pdf/Timex-Veneer-master-Catalogue.pdf", "kd": "PDF", "h": "All Timex ranges", "r": "timex-master"}, {"k": "timex", "b": "Timex Veneer", "logo": "timex", "t": "Designer veneers", "u": "https://timexveneer.com/pdf/Designer-Veneers.pdf", "kd": "PDF", "h": ""}, {"k": "timex", "b": "Timex Veneer", "logo": "timex", "t": "Natural veneers", "u": "https://timexveneer.com/pdf/Natural-Veneer.pdf", "kd": "PDF", "h": ""}, {"k": "timex", "b": "Timex Veneer", "logo": "timex", "t": "Smoke veneers", "u": "https://timexveneer.com/pdf/Smoke-Veneers.pdf", "kd": "PDF", "h": ""}, {"k": "timex", "b": "Timex Veneer", "logo": "timex", "t": "Hybrid veneers", "u": "https://timexveneer.com/pdf/Hybrid-Veneer-Ecatalogue.pdf", "kd": "PDF", "h": ""}, {"k": "timex", "b": "Timex Veneer", "logo": "timex", "t": "Embossed veneers", "u": "https://www.timexveneer.com/wp-content/uploads/2026/04/Timex-Embossed-Veneers.pdf", "kd": "PDF", "h": ""}, {"k": "engineer", "b": "Engineer Ply", "logo": "engineer", "t": "Engineer Ply natural veneers", "u": "https://engineerply.com/product-category/natural-veneers/", "kd": "Page", "h": "Natural & processed veneers"}, {"k": "nocte", "b": "Nocte Veneer", "logo": "", "t": "Nocte metallic & dyed veneers", "u": "https://www.instagram.com/nocte_veneer/", "kd": "Instagram", "h": "Metallic, rose gold, crotch"}]}, {"id": "g-plywood", "t": "Plywood", "w": "Building the carcass of kitchens, wardrobes, beds and furniture.", "items": [{"k": "greenpanel", "b": "Greenpanel", "logo": "greenpanel", "t": "Plywood catalogue", "u": "https://www.greenpanel.com/pdf/Greenpanel-Plywood_Catalogue.pdf", "kd": "PDF", "h": ""}], "ask": {"id": "cat-request", "h": "More plywood brands we offer", "p": "Contact us for catalogues, grades and prices for any of these brands.", "logos": [["centuryply", "CenturyPly"], ["vanm", "VANM Ply"], ["saburi", "Saburi"], ["atoot", "Atoot Ply"], ["eltee", "Eltee"], ["starlyn", "Starlyn"]], "msg": "Hello SMG Ply & Decor, please share catalogues and prices for plywood (CenturyPly / VANM / Saburi / Atoot / Eltee / Starlyn)."}}, {"id": "g-boards", "t": "Boards & engineered panels", "w": "MDF, HDHMR, pre-laminated boards, WPC and NFC for furniture, wet areas and CNC work.", "items": [{"k": "century", "b": "CenturyPly", "logo": "centuryply", "t": "Boards brochure (MDF, HDHMR & more)", "u": "https://www.centuryply.com/uploads/Boards_Brochure_5f9eafe647.pdf", "kd": "PDF", "h": ""}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "WPC / PVC boards", "u": "https://www.amulyamica.com/pages/pvc-board", "kd": "Page", "h": "Waterproof WPC"}, {"k": "indowud", "b": "Indowud", "logo": "indowud", "t": "Indowud NFC e-brochure (request form)", "u": "https://indowud.com/downloads/", "kd": "Page", "h": ""}]}, {"id": "g-doors", "t": "Doors", "w": "Picking flush or designer doors for any room.", "items": [{"k": "abhiyan", "b": "Abhiyan", "logo": "abhiyan", "t": "Abhiyan doors (ask us for the catalogue)", "u": "https://wa.me/918509093441?text=Hello%20SMG%20Ply%20%26%20Decor%2C%20please%20share%20the%20Abhiyan%20doors%20catalogue.", "kd": "WhatsApp", "h": "Flush & designer doors"}]}, {"id": "g-walls", "t": "Cladding", "w": "Feature walls, ceilings and facades.", "items": [{"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "Cladmestro cladding", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Cladding_Final_compressed.pdf?v=1727161417", "kd": "PDF", "h": ""}]}, {"id": "g-floors", "t": "Flooring", "w": "Wooden and vinyl floors for living rooms, bedrooms and offices.", "items": [{"k": "greenpanel", "b": "Greenpanel", "logo": "greenpanel", "t": "Wooden flooring catalogue", "u": "https://www.greenpanel.com/pdf/Greenpanel-Wooden-Flooring_Catalogue.pdf", "kd": "PDF", "h": "", "r": "greenpanel-flooring"}, {"k": "heritage", "b": "Heritage Flooring", "logo": "", "t": "Heritage flooring collections", "u": "https://www.heritageflooring.in/collections", "kd": "Page", "h": "Laminate, engineered wood, SPC & vinyl"}, {"k": "tessura", "b": "Tessura", "logo": "", "t": "Tessura master catalogue", "u": "https://www.canva.com/design/DAG78fXAHpE/G0sJGh9_4PMJIM_fN3IWMw/view", "kd": "Flipbook", "h": "Laminate, SPC & vinyl flooring, carpet tiles"}]}];
+const GUIDE = [{"id": "g-laminates", "t": "Laminates", "w": "Choosing kitchen, wardrobe and furniture surfaces in wood, stone, fabric or plain colours.", "items": [{"k": "greenlam", "b": "Greenlam", "logo": "greenlam", "t": "Greenlam Satin", "u": "https://www.greenlam.co.in/india_kannada/media/pdf/Greenlam-Satin-Ecatalogue.pdf", "kd": "PDF", "h": "", "r": "greenlam-satin"}, {"k": "kiyalam", "b": "Kiyalam", "logo": "kiyalam", "t": "Kiyalam laminates", "u": "https://superhylam.com/wp-content/uploads/2021/08/KIYALAM_21-08-2023.pdf", "kd": "PDF", "h": "Flute, wood & marble", "r": "kiyalam"}, {"k": "abhiyan", "b": "Abhiyan Lam", "logo": "abhiyan", "t": "Eminence (new)", "u": "https://www.abhiyanlam.in/images/Eminence_new.pdf", "kd": "PDF", "h": "Premium 1mm", "r": "abhiyan-eminence"}, {"k": "abhiyan", "b": "Abhiyan Lam", "logo": "abhiyan", "t": "Seasons 3", "u": "https://www.abhiyanlam.in/images/SEASONS%203.pdf", "kd": "PDF", "h": "", "r": "abhiyan-seasons-3"}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "Syncora", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_Syncora.pdf?v=1796816569", "kd": "PDF", "h": "", "r": "amulya-syncora"}, {"k": "brownpaper", "b": "Brown Paper", "logo": "", "t": "Rangrez Vol-I", "u": "https://acemica.com/public/storage/pdf/Rangrej%20Vol-I.pdf", "kd": "PDF", "h": "Indian folk art designs", "r": "bp-rangrez"}, {"k": "brownpaper", "b": "Brown Paper", "logo": "", "t": "Anantara Vol-I", "u": "https://acemica.com/public/storage/pdf/Anantara%20Vol-I.pdf", "kd": "PDF", "h": "A boundless series", "r": "bp-anantara"}, {"k": "abhiyan", "b": "Abhiyan Lam", "logo": "abhiyan", "t": "Classic designer laminates", "u": "https://www.abhiyanlam.in/images/Classic-Designer-Laminates.pdf", "kd": "PDF", "h": "", "r": "abhiyan-classic-designer"}, {"k": "abhiyan", "b": "Abhiyan Lam", "logo": "abhiyan", "t": "Prime design", "u": "https://www.abhiyanlam.in/images/Prime-Design.pdf", "kd": "PDF", "h": "", "r": "abhiyan-prime-design"}, {"k": "euro", "b": "Euro Shiv Shakti", "logo": "euro", "t": "ESS collection", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/ESS_Final.pdf", "kd": "PDF", "h": "", "r": "euro-ess"}, {"k": "euro", "b": "Euro Shiv Shakti", "logo": "euro", "t": "Rizz collection 24-25", "u": "https://shivshaktilaminates.com/wp-content/uploads/2025/02/rizz-collection-24-25.pdf", "kd": "PDF", "h": "", "r": "euro-rizz"}, {"k": "saket", "b": "Saket Mica", "logo": "saket", "t": "1mm laminates", "u": "https://cdn.shopify.com/s/files/1/0863/5534/5723/files/saket-1mm-2024_11zon.pdf?v=1716623226", "kd": "PDF", "h": "", "r": "saket-1mm-laminates"}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "Premium 1.25mm Imperial", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/AMULYAMICA_1.25_mm_Imperial.pdf?v=1758697919", "kd": "PDF", "h": "Thicker, premium 1.25mm", "r": "amulya-imperial"}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "C4", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_C4_11zon.pdf?v=1737105995", "kd": "PDF", "h": "", "r": "amulya-c4"}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "Smart", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/AMULYA_SMART_83f63045-082f-4382-a8a9-74b64cea62de.pdf?v=1762420989", "kd": "PDF", "h": "", "r": "amulya-smart"}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "Scratch Ex", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Scratch-Ex_11zon.pdf?v=1737105990", "kd": "PDF", "h": "Scratch-resistant", "r": "amulya-scratch-ex"}, {"k": "greenlam", "b": "Greenlam", "logo": "greenlam", "t": "Laminate textures", "u": "https://www.greenlam.co.in/media/pdf/texture-brochure.pdf", "kd": "PDF", "h": "Every texture finish", "r": "greenlam-textures"}, {"k": "kiyalam", "b": "Kiyalam", "logo": "kiyalam", "t": "Kiyalam 8×4 sheet view", "u": "https://superhylam.com/wp-content/uploads/2021/08/KIYALAM-8x4-VIEW.pdf", "kd": "PDF", "h": "See the full sheet", "r": "kiyalam-8x4"}, {"k": "greenlam", "b": "Greenlam", "logo": "greenlam", "t": "Greenlam product portfolio", "u": "https://www.greenlam.co.in/india_kannada/media/pdf/Company-Product-Portfolio-Brochure.pdf", "kd": "PDF", "h": "", "r": "greenlam-portfolio"}, {"k": "century", "b": "CenturyPly", "logo": "centuryply", "t": "LookBook", "u": "https://www.centuryply.com/flipbook/lookbook/index.html", "kd": "Flipbook", "h": "Premium 1mm designs"}, {"k": "merino", "b": "Merino Laminates", "logo": "merino", "t": "Merino master catalogue", "u": "https://www.merinolaminates.com/e-catalogues/master-laminate/", "kd": "Flipbook", "h": ""}, {"k": "century", "b": "CenturyPly", "logo": "centuryply", "t": "Symphony", "u": "https://www.centuryply.com/flipbook/Century-Laminates-Symphony/index.html", "kd": "Flipbook", "h": ""}, {"k": "aica", "b": "AICA Sunmica", "logo": "aica", "t": "AICA Sunmica e-catalogue", "u": "https://aicasunmica.com/e-catalouge", "kd": "Page", "h": "Sakura 1mm, Celsus anti-fingerprint, Sleek 0.8mm"}, {"k": "delta", "b": "Delta Laminates", "logo": "delta", "t": "E-catalogue 2026", "u": "https://www.deltalaminates.in/wp-content/themes/delta/delta-flip-book-2026/index.html", "kd": "Flipbook", "h": ""}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "A'One", "u": "https://drive.google.com/file/d/10I4JVvoIDC-GsZJB7st2zsyDWQNICN_J/view?usp=sharing", "kd": "PDF", "h": ""}]}, {"id": "g-budget", "t": "Economical", "w": "Budget-friendly 0.8mm laminates, solid colours and liners for inside shutters, shelves and back panels.", "items": [{"k": "saket", "b": "Saket Mica", "logo": "saket", "t": "0.8mm laminates", "u": "https://cdn.shopify.com/s/files/1/0863/5534/5723/files/Saket_0.8mm_Final_PDF-7_compressed_1.pdf?v=1764933315", "kd": "PDF", "h": "", "r": "saket-0-8mm-laminates"}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "New Way 0.8mm", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_0.8_mm_new_Way_14d0e449-2b6a-49bf-aadc-adf29355c74d.pdf?v=1758699010", "kd": "PDF", "h": "", "r": "amulya-new-way-0-8mm"}, {"k": "saket", "b": "Saket Mica", "logo": "saket", "t": "1mm solid colour laminates", "u": "https://cdn.shopify.com/s/files/1/0863/5534/5723/files/saket-1-mm-solid_11zon.pdf?v=1716623224", "kd": "PDF", "h": "", "r": "saket-1mm-solid-colour"}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "1mm solid colour (Cyano)", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_-_Cyano_31-03_compressed.pdf?v=1775713708", "kd": "PDF", "h": "", "r": "amulya-cyano"}, {"k": "century", "b": "CenturyPly", "logo": "centuryply", "t": "Liner laminates (inside cabinets)", "u": "https://www.centuryply.com/uploads/liner_catalogue_0fd6fb0393.pdf", "kd": "PDF", "h": "", "r": "century-liner"}, {"k": "century", "b": "CenturyPly", "logo": "centuryply", "t": "StarLine", "u": "https://www.centuryply.com/flipbook/starline/index.html", "kd": "Flipbook", "h": ""}]}, {"id": "g-gloss", "t": "High-gloss: acrylic, PVC & thermo", "w": "Modern handle-less kitchens and wardrobes with a glossy or soft-matt seamless look.", "items": [{"k": "greenlam", "b": "Greenlam", "logo": "greenlam", "t": "Greenlam HD Gloss", "u": "https://www.greenlam.co.in/india_kannada/media/pdf/Greenlam-HD-Gloss-E-catalogue.pdf", "kd": "PDF", "h": "", "r": "greenlam-hd-gloss"}, {"k": "euro", "b": "Euro Shiv Shakti", "logo": "euro", "t": "Elespe acrylics", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Elespe-Acrylics.pdf", "kd": "PDF", "h": "", "r": "euro-elespe-acrylics"}, {"k": "euro", "b": "Euro Shiv Shakti", "logo": "euro", "t": "Elespe Thermolam", "u": "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Elespe-Thermolam.pdf", "kd": "PDF", "h": "", "r": "euro-elespe-thermolam"}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "PVC laminate 1.25mm", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_PVC_Scarlet_1.25_mm_collection.pdf?v=1758697341", "kd": "PDF", "h": "", "r": "amulya-pvc-scarlet"}, {"k": "merino", "b": "Merino Laminates", "logo": "merino", "t": "Merino acrylic", "u": "https://www.merinolaminates.com/e-catalogues/acrylic-laminate/", "kd": "Flipbook", "h": ""}]}, {"id": "g-veneers", "t": "Veneers", "w": "You want real wood: feature walls, luxury furniture, doors and panelling.", "items": [{"k": "timex", "b": "Timex Veneer", "logo": "timex", "t": "Timex master catalogue", "u": "https://timexveneer.com/pdf/Timex-Veneer-master-Catalogue.pdf", "kd": "PDF", "h": "All Timex ranges", "r": "timex-master"}, {"k": "timex", "b": "Timex Veneer", "logo": "timex", "t": "Designer veneers", "u": "https://timexveneer.com/pdf/Designer-Veneers.pdf", "kd": "PDF", "h": "", "r": "timex-designer-veneers"}, {"k": "timex", "b": "Timex Veneer", "logo": "timex", "t": "Natural veneers", "u": "https://timexveneer.com/pdf/Natural-Veneer.pdf", "kd": "PDF", "h": "", "r": "timex-natural-veneers"}, {"k": "timex", "b": "Timex Veneer", "logo": "timex", "t": "Smoke veneers", "u": "https://timexveneer.com/pdf/Smoke-Veneers.pdf", "kd": "PDF", "h": "", "r": "timex-smoke-veneers"}, {"k": "timex", "b": "Timex Veneer", "logo": "timex", "t": "Hybrid veneers", "u": "https://timexveneer.com/pdf/Hybrid-Veneer-Ecatalogue.pdf", "kd": "PDF", "h": "", "r": "timex-hybrid-veneers"}, {"k": "timex", "b": "Timex Veneer", "logo": "timex", "t": "Embossed veneers", "u": "https://www.timexveneer.com/wp-content/uploads/2026/04/Timex-Embossed-Veneers.pdf", "kd": "PDF", "h": "", "r": "timex-embossed-veneers"}, {"k": "engineer", "b": "Engineer Ply", "logo": "engineer", "t": "Engineer Ply natural veneers", "u": "https://engineerply.com/product-category/natural-veneers/", "kd": "Page", "h": "Natural & processed veneers"}, {"k": "nocte", "b": "Nocte Veneer", "logo": "", "t": "Nocte metallic & dyed veneers", "u": "https://www.instagram.com/nocte_veneer/", "kd": "Instagram", "h": "Metallic, rose gold, crotch"}]}, {"id": "g-plywood", "t": "Plywood", "w": "Building the carcass of kitchens, wardrobes, beds and furniture.", "items": [{"k": "greenpanel", "b": "Greenpanel", "logo": "greenpanel", "t": "Plywood catalogue", "u": "https://www.greenpanel.com/pdf/Greenpanel-Plywood_Catalogue.pdf", "kd": "PDF", "h": "", "r": "greenpanel-plywood"}], "ask": {"id": "cat-request", "h": "More plywood brands we offer", "p": "Contact us for catalogues, grades and prices for any of these brands.", "logos": [["centuryply", "CenturyPly"], ["vanm", "VANM Ply"], ["saburi", "Saburi"], ["atoot", "Atoot Ply"], ["eltee", "Eltee"], ["starlyn", "Starlyn"]], "msg": "Hello SMG Ply & Decor, please share catalogues and prices for plywood (CenturyPly / VANM / Saburi / Atoot / Eltee / Starlyn)."}}, {"id": "g-boards", "t": "Boards & engineered panels", "w": "MDF, HDHMR, pre-laminated boards, WPC and NFC for furniture, wet areas and CNC work.", "items": [{"k": "century", "b": "CenturyPly", "logo": "centuryply", "t": "Boards brochure (MDF, HDHMR & more)", "u": "https://www.centuryply.com/uploads/Boards_Brochure_5f9eafe647.pdf", "kd": "PDF", "h": "", "r": "century-boards-brochure"}, {"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "WPC / PVC boards", "u": "https://www.amulyamica.com/pages/pvc-board", "kd": "Page", "h": "Waterproof WPC"}, {"k": "indowud", "b": "Indowud", "logo": "indowud", "t": "Indowud NFC e-brochure (request form)", "u": "https://indowud.com/downloads/", "kd": "Page", "h": ""}]}, {"id": "g-doors", "t": "Doors", "w": "Picking flush or designer doors for any room.", "items": [{"k": "abhiyan", "b": "Abhiyan", "logo": "abhiyan", "t": "Abhiyan doors (ask us for the catalogue)", "u": "https://wa.me/918509093441?text=Hello%20SMG%20Ply%20%26%20Decor%2C%20please%20share%20the%20Abhiyan%20doors%20catalogue.", "kd": "WhatsApp", "h": "Flush & designer doors"}]}, {"id": "g-walls", "t": "Cladding", "w": "Feature walls, ceilings and facades.", "items": [{"k": "amulya", "b": "Amulya Mica", "logo": "amulya", "t": "Cladmestro cladding", "u": "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Cladding_Final_compressed.pdf?v=1727161417", "kd": "PDF", "h": "", "r": "amulya-cladmestro"}]}, {"id": "g-floors", "t": "Flooring", "w": "Wooden and vinyl floors for living rooms, bedrooms and offices.", "items": [{"k": "greenpanel", "b": "Greenpanel", "logo": "greenpanel", "t": "Wooden flooring catalogue", "u": "https://www.greenpanel.com/pdf/Greenpanel-Wooden-Flooring_Catalogue.pdf", "kd": "PDF", "h": "", "r": "greenpanel-flooring"}, {"k": "heritage", "b": "Heritage Flooring", "logo": "", "t": "Heritage flooring collections", "u": "https://www.heritageflooring.in/collections", "kd": "Page", "h": "Laminate, engineered wood, SPC & vinyl"}, {"k": "tessura", "b": "Tessura", "logo": "", "t": "Tessura master catalogue", "u": "https://www.canva.com/design/DAG78fXAHpE/G0sJGh9_4PMJIM_fN3IWMw/view", "kd": "Flipbook", "h": "Laminate, SPC & vinyl flooring, carpet tiles"}]}];
 const LOGOX = {timex: 'br-timex.jpg', kiyalam: 'br-kiyalam.jpg', engineer: 'br-engineer.png'};
 const logoSrc = f => 'img/' + (LOGOX[f] || 'br-' + f + '.png');
 const logoTile = (f, name) => f ? `<img src="${logoSrc(f)}" alt="${esc(name)}" loading="lazy">` : `<span class="lgt">${esc(name.length > 12 ? name.split(' ')[0] : name)}</span>`;
-const READ = {"abhiyan-eminence": 68, "abhiyan-seasons-3": 52, "amulya-syncora": 54, "greenlam-satin": 22, "greenpanel-flooring": 22, "kiyalam": 59, "bp-rangrez": 18, "bp-anantara": 28, "timex-master": 25};
+const READ = {"abhiyan-eminence": 68, "abhiyan-seasons-3": 52, "amulya-syncora": 54, "greenlam-satin": 22, "greenpanel-flooring": 22, "kiyalam": 59, "bp-rangrez": 18, "bp-anantara": 28, "timex-master": 25, "amulya-imperial": 43, "euro-ess": 5, "greenpanel-plywood": 36, "abhiyan-prime-design": 9, "century-boards-brochure": 21, "amulya-c4": 95, "saket-1mm-laminates": 66, "greenlam-hd-gloss": 16, "amulya-cladmestro": 20, "saket-0-8mm-laminates": 62, "timex-hybrid-veneers": 12, "timex-natural-veneers": 44, "amulya-pvc-scarlet": 58, "amulya-smart": 19, "timex-designer-veneers": 23, "timex-smoke-veneers": 63, "amulya-cyano": 44, "timex-embossed-veneers": 20, "euro-rizz": 19, "greenlam-portfolio": 36, "kiyalam-8x4": 49, "greenlam-textures": 60, "euro-elespe-acrylics": 22, "euro-elespe-thermolam": 19, "saket-1mm-solid-colour": 22, "amulya-new-way-0-8mm": 68, "century-liner": 14, "amulya-scratch-ex": 17, "abhiyan-classic-designer": 47};
 const SHELF = ["bp-rangrez", "bp-anantara", "abhiyan-eminence", "kiyalam", "greenlam-satin", "abhiyan-seasons-3", "amulya-syncora", "timex-master"];
+const RBYU = {"https://cdn.shopify.com/s/files/1/0664/7640/9050/files/AMULYAMICA_1.25_mm_Imperial.pdf?v=1758697919": "amulya-imperial", "https://www.abhiyanlam.in/images/Prime-Design.pdf": "abhiyan-prime-design", "https://www.centuryply.com/uploads/Boards_Brochure_5f9eafe647.pdf": "century-boards-brochure", "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_C4_11zon.pdf?v=1737105995": "amulya-c4", "https://www.greenpanel.com/pdf/Greenpanel-Plywood_Catalogue.pdf": "greenpanel-plywood", "https://cdn.shopify.com/s/files/1/0863/5534/5723/files/saket-1mm-2024_11zon.pdf?v=1716623226": "saket-1mm-laminates", "https://cdn.shopify.com/s/files/1/0863/5534/5723/files/Saket_0.8mm_Final_PDF-7_compressed_1.pdf?v=1764933315": "saket-0-8mm-laminates", "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_PVC_Scarlet_1.25_mm_collection.pdf?v=1758697341": "amulya-pvc-scarlet", "https://timexveneer.com/pdf/Hybrid-Veneer-Ecatalogue.pdf": "timex-hybrid-veneers", "https://timexveneer.com/pdf/Natural-Veneer.pdf": "timex-natural-veneers", "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/AMULYA_SMART_83f63045-082f-4382-a8a9-74b64cea62de.pdf?v=1762420989": "amulya-smart", "https://www.greenlam.co.in/media/pdf/texture-brochure.pdf": "greenlam-textures", "https://timexveneer.com/pdf/Designer-Veneers.pdf": "timex-designer-veneers", "https://timexveneer.com/pdf/Smoke-Veneers.pdf": "timex-smoke-veneers", "https://www.timexveneer.com/wp-content/uploads/2026/04/Timex-Embossed-Veneers.pdf": "timex-embossed-veneers", "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_-_Cyano_31-03_compressed.pdf?v=1775713708": "amulya-cyano", "https://shivshaktilaminates.com/wp-content/uploads/2024/12/ESS_Final.pdf": "euro-ess", "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Cladding_Final_compressed.pdf?v=1727161417": "amulya-cladmestro", "https://superhylam.com/wp-content/uploads/2021/08/KIYALAM-8x4-VIEW.pdf": "kiyalam-8x4", "https://www.greenlam.co.in/india_kannada/media/pdf/Greenlam-HD-Gloss-E-catalogue.pdf": "greenlam-hd-gloss", "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Elespe-Acrylics.pdf": "euro-elespe-acrylics", "https://www.centuryply.com/uploads/liner_catalogue_0fd6fb0393.pdf": "century-liner", "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Elespe-Thermolam.pdf": "euro-elespe-thermolam", "https://cdn.shopify.com/s/files/1/0863/5534/5723/files/saket-1-mm-solid_11zon.pdf?v=1716623224": "saket-1mm-solid-colour", "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Amulya_0.8_mm_new_Way_14d0e449-2b6a-49bf-aadc-adf29355c74d.pdf?v=1758699010": "amulya-new-way-0-8mm", "https://shivshaktilaminates.com/wp-content/uploads/2025/02/rizz-collection-24-25.pdf": "euro-rizz", "https://cdn.shopify.com/s/files/1/0664/7640/9050/files/Scratch-Ex_11zon.pdf?v=1737105990": "amulya-scratch-ex", "https://www.abhiyanlam.in/images/Classic-Designer-Laminates.pdf": "abhiyan-classic-designer", "https://www.greenlam.co.in/india_kannada/media/pdf/Company-Product-Portfolio-Brochure.pdf": "greenlam-portfolio"};
+const FLIPN = {em: 6, tx: 6, bd: 5};
 const BYR = {}; GUIDE.forEach(g => g.items.forEach(i => { if (i.r) BYR[i.r] = Object.assign({sec: g.t}, i); }));
 const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>';
 const askBox = a => `<div class="req"${a.id ? ` id="${a.id}"` : ''}><div><h2>${esc(a.h)}</h2><p>${esc(a.p)}</p>${a.logos.length ? `<div class="logos">${a.logos.map(([f,n]) => `<span><img loading="lazy" src="${logoSrc(f)}" alt="${esc(n)}"></span>`).join('')}</div>` : ''}</div><a class="btn wa" href="${waLink(a.msg)}" target="_blank" rel="noopener">${WA_ICON}Contact us</a></div>`;
@@ -1134,14 +1103,13 @@ const kindLabel = k => ({PDF: 'PDF', Flipbook: 'Flipbook', Page: 'Website', What
 const gItem = i => i.r
  ? `<a class="gi rd" href="#read/${i.r}" data-q="${esc((i.t + ' ' + i.b + ' ' + i.h).toLowerCase())}"><span class="cv"><img src="img/cat/${i.r}.jpg" alt="" loading="lazy"></span><span class="tx"><b>${esc(i.t)}</b><i>${esc(i.b)}${i.h ? ' · ' + esc(i.h) : ''}</i><em class="go">Read here · ${READ[i.r]} pages</em></span></a>`
  : `<a class="gi" href="${esc(i.u)}" target="_blank" rel="noopener" data-q="${esc((i.t + ' ' + i.b + ' ' + i.h).toLowerCase())}"><span class="lg">${logoTile(i.logo, i.b)}</span><span class="tx"><b>${esc(i.t)}</b><i>${esc(i.b)}${i.h ? ' · ' + esc(i.h) : ''}</i></span><small>${kindLabel(i.kd)} ↗</small></a>`;
-const STAMP = '<span class="smg-st"><img src="img/logo-lockup.png" alt="SMG Ply &amp; Decor"></span>';
-document.getElementById('cshelf').innerHTML = SHELF.map(r => { const i = BYR[r]; return `<a class="book" href="#read/${r}" data-q="${esc((i.t + ' ' + i.b + ' ' + i.sec).toLowerCase())}"><span class="cv"><img src="img/cat/${r}.jpg" alt="${esc(i.t)} catalogue cover" loading="lazy"><span class="pg">${READ[r]} pages</span>${STAMP}</span><b>${esc(i.t)}</b><i>${esc(i.sec)}</i></a>`; }).join('');
+document.getElementById('cshelf').innerHTML = SHELF.map(r => { const i = BYR[r]; return `<a class="book" href="#read/${r}" data-q="${esc((i.t + ' ' + i.b + ' ' + i.sec).toLowerCase())}"><span class="cv"><img src="img/cat/${r}.jpg" alt="${esc(i.t)} catalogue cover" loading="lazy"><span class="pg">${READ[r]} pages</span></span><b>${esc(i.t)}</b><i>${esc(i.sec)}</i></a>`; }).join('');
 document.getElementById('cguide').innerHTML = GUIDE.map(g => `<section class="gsec" id="${g.id}" data-tab="${g.id}"><div class="ghead"><h2>${esc(g.t)}</h2><p class="when">${esc(g.w)}</p></div>
  ${g.items.length ? `<div class="glist">${g.items.map(gItem).join('')}</div>` : ''}${g.ask ? askBox(g.ask) : ''}</section>`).join('');
 document.getElementById('cgrid').innerHTML = CATS.filter(b => !REQ.includes(b.k)).map(b => `<article class="ccard" id="cat-${b.k}" data-q="${esc((b.n + ' ' + b.c.join(' ') + ' ' + b.items.map(x => x[0]).join(' ')).toLowerCase())}">
  <div class="lg">${logoTile(b.logo, b.n)}</div>
  <h3>${esc(b.n)}</h3><div class="tags">${b.c.map(c => `<span>${c}</span>`).join('')}</div>
- ${b.items.length ? `<ul class="clinks">${b.items.map(([t,u,k]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(t)}</span><small>${kindLabel(k)} ↗</small></a></li>`).join('')}</ul>` : ''}
+ ${b.items.length ? `<ul class="clinks">${b.items.map(([t,u,k]) => (RBYU[u] || BYR[Object.keys(BYR).find(r => BYR[r].u === u)] ? `<li><a href="#read/${RBYU[u] || Object.keys(BYR).find(r => BYR[r].u === u)}"><span>${esc(t)}</span><small>Read here</small></a></li>` : `<li><a href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(t)}</span><small>${kindLabel(k)} ↗</small></a></li>`)).join('')}</ul>` : ''}
  ${b.note ? `<p class="cnote">${esc(b.note)}</p>` : ''}
  <div class="cfoot">${b.site ? `<a href="${esc(b.site)}" target="_blank" rel="noopener">Brand website ↗</a>` : ''}<a href="${waAsk(b.n)}" target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
 </article>`).join('');
@@ -1172,6 +1140,8 @@ document.getElementById('cgrid').innerHTML = CATS.filter(b => !REQ.includes(b.k)
  q.addEventListener('input', filter);
 }
 
+const STAMP_HTML = '<span class="smg-st"><img src="img/logo-lockup.png" alt="SMG Ply &amp; Decor"></span>';
+const mainV = document.getElementById('top'), catV = document.getElementById('cats-view');
 // ---- catalogue reader: opens our saved copies right on the page ----
 const reader = (() => {
  const box = document.getElementById('pv'), pages = document.getElementById('pv-pages'), $ = s => box.querySelector(s);
@@ -1186,7 +1156,7 @@ const reader = (() => {
   const vp = p.getViewport({scale: w / v0.width * dpr});
   const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; c.style.width = w + 'px';
   await p.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
-  wrap.style.width = w + 'px'; wrap.style.aspectRatio = v0.width + '/' + v0.height; wrap.replaceChildren(c); wrap.insertAdjacentHTML('beforeend', STAMP);
+  wrap.style.width = w + 'px'; wrap.style.aspectRatio = v0.width + '/' + v0.height; wrap.replaceChildren(c); wrap.insertAdjacentHTML('beforeend', STAMP_HTML);
  };
  const layout = async () => {
   const p1 = await doc.getPage(1), v = p1.getViewport({scale: 1});
@@ -1222,29 +1192,38 @@ const reader = (() => {
  addEventListener('resize', () => { if (doc) layout(); });
  return {open, close, isOpen: () => !box.hidden, slug: () => slug};
 })();
-// ---- hero: a catalogue that flips by itself, with other covers floating around it ----
-{
- const stage = document.getElementById('fstage'), book = stage.querySelector('.fbook'), leaf = book.querySelector('.leaf');
- const [imL, imR] = book.querySelectorAll('.pg img'), [imF, imB] = leaf.querySelectorAll('img');
- const N = 8, src = (n, s) => `img/flip/rz-${(n + N) % N}${s}.jpg`;
- const spots = [['3%','8%','-9deg'],['95%','6%','8deg'],['-3%','52%','6deg'],['99%','55%','-7deg'],['13%','92%','-4deg'],['85%','94%','5deg']];
- document.getElementById('orbit').innerHTML = SHELF.filter(r => r !== 'bp-rangrez').slice(0, spots.length).map((r, k) => { const [x, y, rot] = spots[k]; return `<a href="#read/${r}" style="left:calc(${x} - 30px);top:calc(${y} - 20px);--r:${rot};--d:-${k * 1.1}s" aria-label="Open the ${esc(BYR[r].b)} ${esc(BYR[r].t)} catalogue"><img src="img/cat/${r}.jpg" alt="" loading="lazy"></a>`; }).join('');
- let i = 0, timer = 0, busy = false;
+// ---- catalogues that flip by themselves: the hero one, and one inside Laminates, Boards and Veneers ----
+const bookHTML = (r, label) => `<a class="fbook" href="#read/${r}" aria-label="Open the ${esc(label)} catalogue" data-tap="flip-${r}"><span class="pg l"><img alt="" decoding="async"></span><span class="pg r"><img alt="" decoding="async"></span><span class="leaf"><span class="f"><img alt="" decoding="async"></span><span class="b"><img alt="" decoding="async"></span></span>${STAMP_HTML}</a>`;
+const flipBook = (book, pre, N, live) => {
+ const leaf = book.querySelector('.leaf'), [imL, imR] = book.querySelectorAll('.pg img'), [imF, imB] = leaf.querySelectorAll('img');
+ const src = (n, sd) => `img/flip/${pre}-${(n + N) % N}${sd}.jpg`;
+ let i = 0, timer = 0, busy = false, ready = false;
  const set = () => { imL.src = src(i, 'l'); imF.src = src(i, 'r'); imB.src = src(i + 1, 'l'); imR.src = src(i + 1, 'r'); new Image().src = src(i + 2, 'l'); new Image().src = src(i + 2, 'r'); };
  const flip = () => {
-  if (busy || catV.hidden || document.hidden) return; busy = true; leaf.classList.add('go');
+  if (busy || !live() || document.hidden) return; busy = true; leaf.classList.add('go');
   setTimeout(() => { i = (i + 1) % N; leaf.classList.remove('go'); imL.src = src(i, 'l'); requestAnimationFrame(() => { set(); busy = false; }); }, 1300);
  };
- const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let ready = false;
+ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
  new IntersectionObserver(es => es.forEach(e => { clearInterval(timer); if (!e.isIntersecting) return; if (!ready) { ready = true; set(); } if (!still) timer = setInterval(flip, 3200); })).observe(book);
+};
+{
+ const stage = document.getElementById('fstage');
+ const spots = [['3%','8%','-9deg'],['95%','6%','8deg'],['-3%','52%','6deg'],['99%','55%','-7deg'],['13%','92%','-4deg'],['85%','94%','5deg']];
+ document.getElementById('orbit').innerHTML = SHELF.filter(r => r !== 'bp-rangrez').slice(0, spots.length).map((r, k) => { const [x, y, rot] = spots[k]; return `<a href="#read/${r}" style="left:calc(${x} - 30px);top:calc(${y} - 20px);--r:${rot};--d:-${k * 1.1}s" aria-label="Open the ${esc(BYR[r].t)} catalogue"><img src="img/cat/${r}.jpg" alt="" loading="lazy"></a>`; }).join('');
+ flipBook(stage.querySelector('.fbook'), 'rz', 8, () => !catV.hidden);
+ document.querySelectorAll('.sflip').forEach(el => {
+  const r = el.dataset.r; if (!READ[r]) { el.remove(); return; }
+  el.innerHTML = bookHTML(r, el.dataset.t) + `<p class="fcap"><span>Now flipping</span> ${esc(el.dataset.t)} <a href="#read/${r}" data-tap="read-${r}">Read the full catalogue ↗</a></p>`;
+  flipBook(el.querySelector('.fbook'), el.dataset.f, FLIPN[el.dataset.f] || 6, () => !mainV.hidden && !el.closest('[hidden]'));
+ });
 }
 document.getElementById('cats-view').addEventListener('click', e => { const a = e.target.closest('a[href^="#read/"]'); if (a) { e.preventDefault(); history.pushState({pv: 1}, '', a.getAttribute('href')); route(); } });
 
 // ---- two views on one page: #catalogues (or a brand name) shows the catalogues page ----
 const KEYS = new Set(['catalogues', ...CATS.map(b => b.k)]);
-const mainV = document.getElementById('top'), catV = document.getElementById('cats-view');
 const setHdr = () => document.documentElement.style.setProperty('--hdr', (document.querySelector('header')?.offsetHeight || 72) + 'px');
 setHdr(); addEventListener('resize', setHdr);
+const VIEWS = {about: 'About us', 'visit-guide': 'Visit our showroom', reach: 'Where we supply', plywood: 'Plywood & block boards', laminates: 'Laminates', boards: 'Boards & panels', veneers: 'Veneers', doors: 'Doors', decor: 'Décor & louvers'};
 const route = () => {
  const h = decodeURIComponent(location.hash.slice(1)), rd = h.startsWith('read/') ? h.slice(5) : '';
  const onCats = KEYS.has(h) || !!rd, wasReading = reader.isOpen();
@@ -1254,42 +1233,19 @@ const route = () => {
  document.querySelectorAll('.flash').forEach(c => c.classList.remove('flash'));
  if (onCats) { const c = h !== 'catalogues' && document.getElementById(REQ.includes(h) ? 'cat-request' : 'cat-' + h);
   if (c) { c.classList.add('flash'); c.scrollIntoView(); } else scrollTo(0, 0); }
- else { const t = h && document.getElementById(h); if (t) t.scrollIntoView(); else if (!h) scrollTo(0, 0); }
+ else {
+  const v = VIEWS[h] ? h : '';
+  mainV.querySelectorAll(':scope > [data-view]').forEach(el => { el.hidden = el.dataset.view !== v; });
+  mainV.querySelectorAll(':scope > :not([data-view]):not(#vbar):not(#more):not(script)').forEach(el => { el.hidden = !!v; });
+  document.getElementById('vbar').hidden = document.getElementById('more').hidden = !v;
+  if (v) { document.getElementById('vbar-t').textContent = VIEWS[v]; scrollTo(0, 0); return; }
+  const t = h && h !== 'top' && document.getElementById(h); if (t) t.scrollIntoView(); else scrollTo(0, 0);
+ }
 };
 addEventListener('hashchange', route); route();
+// ---- count taps on the big buttons: each tap is a "button_tap" event in Google Analytics (tap_name says which) ----
+document.addEventListener('click', e => { const a = e.target.closest('[data-tap], #nav a'); if (!a) return; const name = a.dataset.tap || ('menu-' + a.textContent.trim().toLowerCase().replace(/\s+/g, '-')); (window.dataLayer = window.dataLayer || []).push({event: 'button_tap', tap_name: name}); if (typeof gtag === 'function') gtag('event', 'button_tap', {tap_name: name}); });
 
-// ---- sheet calculator (simple) ----
-{
- const $ = id => document.getElementById(id), rows = $('c-rows');
- const f = v => Math.max(0, parseFloat(v) || 0);
- let n = 0;
- const addRow = (w = '', h = '') => {
-  n++; const d = document.createElement('div'); d.className = 'crow';
-  d.innerHTML = `<div><label for="cw${n}">Width (ft)</label><input id="cw${n}" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 12" value="${w}"></div><span class="x">×</span><div><label for="ch${n}">Height (ft)</label><input id="ch${n}" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 9" value="${h}"></div><button type="button" class="rm" aria-label="Remove this wall">✕</button>`;
-  rows.appendChild(d); calc(); return d;
- };
- const chip = () => document.querySelector('#calc .chip.on');
- const calc = () => {
-  const c = chip(), piece = parseFloat(c.dataset.area); let area = 0; const parts = [];
-  rows.querySelectorAll('.crow').forEach((r, i) => { const [w, h] = [...r.querySelectorAll('input')].map(x => f(x.value)); if (w && h) { area += w * h; parts.push('Wall ' + (i + 1) + ': ' + w + ' × ' + h + ' ft'); } });
-  rows.querySelectorAll('.rm').forEach(b => b.hidden = rows.children.length < 2);
-  const k = area ? Math.ceil(area * 1.1 / piece) : 0;
-  $('c-n').textContent = k; const word = c.dataset.area === '32' ? 'sheet' : 'panel'; $('c-unitlbl').textContent = k === 1 ? word : word + 's';
-  $('c-detail').textContent = area ? 'Total ' + area.toFixed(1) + ' sq ft. Includes 10% extra for cutting.' : 'Includes 10% extra for cutting.';
-  $('c-wa').href = waLink(['Hello SMG Ply & Decor, I used the sheet calculator on your website.', 'Product: ' + c.dataset.name, ...parts, 'Estimate: ' + k + ' ' + $('c-unitlbl').textContent + ' (' + area.toFixed(1) + ' sq ft + 10%)', 'Please confirm the quantity and share prices.'].join('\n'));
- };
- document.querySelectorAll('#calc .chip').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('#calc .chip').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); calc(); }));
- rows.addEventListener('input', calc);
- rows.addEventListener('click', e => { const b = e.target.closest('.rm'); if (b) { b.closest('.crow').remove(); calc(); } });
- $('c-add').addEventListener('click', () => addRow().querySelector('input').focus());
- $('calc').addEventListener('submit', e => e.preventDefault());
- addRow();
- const dlg = $('howto');
- $('c-how').addEventListener('click', () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
- $('howto-x').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
- dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-}
 
 // ---- Instagram gallery: /ig/feed.json is refreshed every morning by a GitHub Action ----
 (() => {
