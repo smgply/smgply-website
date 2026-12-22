@@ -2,6 +2,16 @@
  "username": "smgply",
  "posts": [
   {
+   "type": "album",
+   "link": "https://www.instagram.com/p/DhMn4qfDd4K/",
+   "date": "2026-12-21",
+   "caption": "Why settle for ordinary walls when you can make them extraordinary? ✨",
+   "images": {
+    "700": "/ig/18448395730181439-700.jpg",
+    "1000": "/ig/18448395730181439-1000.jpg"
+   }
+  },
+  {
    "type": "reel",
    "link": "https://www.instagram.com/reel/DhHmU_rEYD7/",
    "date": "2026-12-19",
@@ -49,16 +59,6 @@
    "images": {
     "700": "/ig/17978575026173167-700.jpg",
     "1000": "/ig/17978575026173167-1000.jpg"
-   }
-  },
-  {
-   "type": "photo",
-   "link": "https://www.instagram.com/p/Dgj6Ya2lfiB/",
-   "date": "2026-12-05",
-   "caption": "It's all in the details! ✨",
-   "images": {
-    "700": "/ig/18116496620239359-700.jpg",
-    "1000": "/ig/18116496620239359-1000.jpg"
    }
   }
  ]
