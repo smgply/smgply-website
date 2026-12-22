@@ -1,6 +1,16 @@
 /* Google reviews shown on the homepage, newest first: [words, name, topic] */
 const GOOGLE_REVIEWS={read:'22 December 2026',list:[
  [
+  "good quality and collection available with genuine company. service and hospitality are very warm and welcoming.",
+  "Sonit B.",
+  "Quality and service"
+ ],
+ [
+  "Had a great visit to SMG Ply & Decor in Siliguri. As an interior designer I source here regularly and this time I came for laminates, plywood, boards, veneers and louvers and decor. Delivery was quick and on time. They have a really wide collection, far more than other shops I checked. Got honest advice on what to use where. Top quality and best price. Will come back for my next project.",
+  "Malay B.",
+  "Laminates, plywood and veneers"
+ ],
+ [
   "Good experience at SMG Ply & Decor on Sevoke Road. As an interior designer I source here regularly and this time I came for laminates, plywood and boards. They stock all the good brands. Rates were reasonable compared to the market. So much variety under one roof that choosing was actually easy. Good experience. Would recommend.",
   "Sonatan P.",
   "Laminates, plywood and boards"
