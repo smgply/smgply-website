@@ -45,7 +45,7 @@ const FILMS={
 298:{t:'Peeled from the rock',d:'A thin layer of raw stone lifted off the slab, then the finished sheet.'},
 300:{t:'Stone under the flame',d:'The torch, the raw face, and the pale sheet it becomes.'}
 };
-const ROUTES=[['home','Home'],['laminates','Laminates'],['louvers','Louvers & panels'],['highlighters','Highlighters'],['veneers','Veneers'],['stone','Stone veneer'],['cladding','Stone finish & cladding'],['decor','Cork, mosaic & trims'],['doors','Doors & grills'],['boards','Plywood & boards'],['mdf','MDF, HDHMR & WPC'],['counters','Tops & acrylic'],['flooring','Flooring'],['hardware','Hardware & adhesives'],['projects','Finished homes'],['conwoo','CONWOO 2025'],['catalogues','Catalogues'],['gallery','Gallery'],['about','About us'],['visit','Visit us']];
+const ROUTES=[['home','Home'],['laminates','Laminates'],['louvers','Louvers & panels'],['highlighters','Highlighters'],['veneers','Veneers'],['stone','Stone veneer'],['cladding','Stone finish & cladding'],['decor','Cork, mosaic & trims'],['doors','Doors & grills'],['boards','Plywood & boards'],['mdf','MDF, HDHMR & WPC'],['counters','Solid surfaces'],['flooring','Flooring'],['hardware','Hardware & adhesives'],['projects','Finished homes'],['conwoo','CONWOO 2025'],['catalogues','Catalogues'],['gallery','Gallery'],['about','About us'],['visit','Visit us']];
 const MATERIALS=['laminates','louvers','highlighters','veneers','stone','cladding','decor','doors','boards','counters'];
 /* sharp clip and reel used for each material on the homepage */
 const FACE={laminates:['t-laminates-005',284],louvers:['h-louver',212],highlighters:['h-boards',259],veneers:['t-veneers-001',297],stone:['h-stone',298],cladding:['h-cladding',80],decor:['t-cork-003',218],doors:['h-door',121],boards:['t-plywood-005',18],counters:['h-solid',225]};
@@ -194,7 +194,7 @@ const PATHS={
   "u": "/solid-surface-acrylic-siliguri/",
   "t": "Solid Surface Countertops & Fluted Acrylic Sheets in Siliguri | SMG Ply & Decor",
   "d": "Solid surface counter tops and fluted acrylic sheets in Siliguri. See colours and samples at SMG Ply & Decor, Metro Heights, 2nd Mile, Sevoke Road.",
-  "h": "Counter tops and acrylic <em>in Siliguri.</em>",
+  "h": "Solid surfaces <em>in Siliguri.</em>",
   "p": "Solid surface for counters and vanities, and fluted acrylic sheets for shutters and partitions. Pick the colour from real samples at our Sevoke Road showroom.",
   "w": "solid surface or acrylic sheets"
  },
