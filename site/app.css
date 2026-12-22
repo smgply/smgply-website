@@ -355,3 +355,4 @@ header{padding-top:14px;padding-bottom:14px}header .logo img{height:62px}
 @media(max-height:760px) and (min-width:821px){.arcade{padding-top:20px}.arcade h1{font-size:clamp(46px,10vh,76px)}.arcade .lead{margin-top:12px}.arcade .btns{margin-top:16px}.arcs{min-height:250px;padding-top:24px}}
 @media(max-width:820px){.arcade{min-height:calc(100svh - 134px)}.arc span{bottom:16px}}
 @media(max-width:640px){.arcade .btns{flex-wrap:nowrap;gap:8px}.arcade .btns .btn{padding-left:16px;padding-right:16px;white-space:nowrap}.arcade .btns .btn:nth-child(3){display:none}.arcs{min-height:250px}.arcade .lead{margin-top:14px}}
+nav.top a,nav.top button,header .btn{white-space:nowrap}@media(min-width:1021px) and (max-width:1340px){header{gap:20px}header .logo img{height:50px}nav.top{gap:18px}}@media(max-width:1100px){nav.top,header>.btn{display:none}.burger{display:inline-flex;align-items:center}}
