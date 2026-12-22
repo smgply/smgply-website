@@ -9,7 +9,6 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
-<script src="/motion.js"></script>
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -17,234 +16,181 @@
 <link rel="icon" href="/img/favicon.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="theme-color" content="#141210">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&family=Pinyon+Script&family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#141210;--bg2:#1d1a17;--line:#3a332a;--cream:#f3ede3;--muted:#bdb2a3;--gold:#c49a2e;--gold2:#e0bd62}
+:root{--bg:#141210;--bg2:#1d1a17;--line:#4a4136;--cream:#f3ede3;--muted:#c4b9aa;--gold:#c49a2e;--gold2:#e0bd62}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--cream);font:400 16px/1.5 Jost,"Noto Sans Bengali","Segoe UI",system-ui,sans-serif}
-.wrap{max-width:520px;margin:0 auto;padding:22px 18px calc(110px + env(safe-area-inset-bottom))}
-header{text-align:center;padding:10px 0 6px}
-header img{width:min(300px,78%);height:auto}
-.script{font:400 30px/1.1 "Pinyon Script",cursive;color:var(--gold);text-align:center;margin:18px 0 4px}
-h1{font:500 30px/1.15 "Cormorant Garamond",Georgia,serif;text-align:center;margin:0 0 6px}
-.lead{color:var(--muted);text-align:center;font-size:15px;margin:0 0 22px}
-.lang{display:flex;justify-content:center;gap:6px;margin:0 0 18px}
-.lang button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;min-height:36px}
-.lang button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2)}
-section{border-top:1px solid var(--line);padding:18px 0 6px}
-h2{font:500 12px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
-.stars{display:flex;justify-content:center;gap:6px}
-.stars button{background:none;border:0;padding:4px;min-width:48px;min-height:48px;cursor:pointer}
-.stars svg{width:40px;height:40px;fill:transparent;stroke:var(--gold);stroke-width:1.4;transition:fill .15s}
-.stars button.on svg{fill:var(--gold)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--bg2);border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:9px 14px;font:inherit;font-size:15px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-.chip[aria-pressed="true"]{border-color:var(--gold);background:#2a2216;color:var(--gold2)}
-.chip[aria-pressed="true"]::before{content:"✓";font-size:13px}
-label.own{display:block;font-size:14px;color:var(--muted);margin:4px 0 6px}
-textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--cream);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.5;resize:vertical}
-textarea:focus,button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
-#draft{min-height:150px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 0}
-.ghost{background:none;border:0;color:var(--gold2);font:inherit;font-size:14px;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.fine{font-size:13px;color:var(--muted);margin:6px 0 0}
-.bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 28%);padding:22px 18px calc(16px + env(safe-area-inset-bottom))}
-.bar .in{max-width:520px;margin:0 auto}
-.go{width:100%;border:0;border-radius:999px;background:var(--gold);color:#141210;font:500 17px/1 Jost,sans-serif;padding:18px;min-height:56px;cursor:pointer}
-.go:disabled{opacity:.45;cursor:default}
-.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--cream);color:#141210;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.show{opacity:1}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 4px;color:var(--muted);font-size:14px}
-.steps li{counter-increment:s;margin:4px 0}.steps li::before{content:counter(s) ". ";color:var(--gold)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--cream);font:400 16px/1.45 Jost,"Noto Sans Devanagari","Noto Sans Bengali","Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:460px;min-height:100vh;min-height:100svh;margin:0 auto;padding:clamp(14px,6vh,60px) 18px calc(20px + env(safe-area-inset-bottom))}
+.logo{display:block;width:min(240px,66%);height:auto;margin:0 auto 18px}
+h1{font:500 32px/1.1 "Cormorant Garamond",Georgia,serif;text-align:center;margin:0 0 16px}
+.go{display:block;width:100%;border:0;border-radius:22px;background:var(--gold);color:#141210;text-align:center;text-decoration:none;font:500 21px/1.25 Jost,"Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif;padding:16px 14px;min-height:60px;cursor:pointer}
+.go:active{background:var(--gold2)}
+.go svg{width:26px;height:26px;margin:0 2px 4px;fill:none;stroke:#141210;stroke-width:1.6;vertical-align:top}
+.go .sub{display:block;font-size:15px;font-weight:400;margin-top:5px}
+.note{color:var(--muted);font-size:15px;text-align:center;margin:10px 0 0}
+.say{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+h2{font:500 19px/1.3 Jost,"Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif;text-align:center;margin:0 0 12px}
+h2 span{color:var(--muted);font-weight:400}
+.mics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mic{background:var(--bg2);border:1px solid var(--gold);color:var(--cream);border-radius:16px;font:inherit;font-size:16px;padding:10px 4px;min-height:74px;cursor:pointer}
+.mic svg{display:block;width:26px;height:26px;margin:0 auto 4px;fill:none;stroke:var(--gold2);stroke-width:1.7;stroke-linecap:round}
+.mic.on{background:var(--gold);color:#141210}
+.mic.on svg{stroke:#141210;animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.status{text-align:center;color:var(--gold2);font-size:16px;margin:12px 0 0}
+.status:empty{display:none}
+.box{margin-top:12px}
+textarea{display:block;width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--cream);border-radius:14px;padding:12px 14px;font:inherit;font-size:18px;line-height:1.45;min-height:84px;resize:vertical}
+textarea::placeholder{color:#a3988a}
+.box .go{margin-top:10px;font-size:18px}
+a:focus-visible,button:focus-visible,textarea:focus{outline:2px solid var(--gold2);outline-offset:2px}
+.type{display:block;margin:6px auto 0;background:none;border:0;color:var(--gold2);font:inherit;font-size:16px;min-height:44px;padding:8px 14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.fine{font-size:13px;color:var(--muted);text-align:center;margin:8px 0 0}
+@media (max-height:700px){main{padding-top:14px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.logo{width:190px;margin-bottom:12px}h1{font-size:28px;margin-bottom:12px}.say{margin-top:16px;padding-top:14px}}
+@media (prefers-reduced-motion:reduce){.mic.on svg{animation:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><img src="/img/logo-gold.png" alt="SMG Ply &amp; Decor · Elevating interior surfaces"></header>
-<p class="script" data-t="script">Thank you for visiting</p>
-<h1 data-t="h1">Share your experience</h1>
-<p class="lead" data-t="lead">Tap a few options and we'll help you write it. You post it yourself on Google, in your own words.</p>
+<main>
+<img class="logo" src="/img/logo-gold.png" width="900" height="178" alt="SMG Ply &amp; Decor">
+<h1>How did we do?</h1>
 
-<div class="lang" role="group" aria-label="Language">
-<button type="button" data-lang="en" aria-pressed="true">English</button>
-<button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
-<button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+<!-- A plain link, so it works even if nothing else on the page does -->
+<a class="go" id="rate" href="https://g.page/r/CZ5Rixb_aPX_EBM/review">
+<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span>
+<span style="display:block">Rate us on Google</span>
+<span class="sub"><span lang="hi">Google पर रेटिंग दें</span> · <span lang="bn">Google-এ রেটিং দিন</span></span>
+</a>
+<p class="note" data-t="stars">Just stars is fine. No writing needed.</p>
+
+<section class="say" id="say" hidden>
+<h2 id="sayh"><b data-t="say" style="font-weight:500">Say one line first</b> <span data-t="opt">(optional)</span></h2>
+<div class="mics" id="mics" role="group" aria-labelledby="sayh">
+<button type="button" class="mic" data-lang="hi" lang="hi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>हिन्दी</button>
+<button type="button" class="mic" data-lang="bn" lang="bn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>বাংলা</button>
+<button type="button" class="mic" data-lang="en" lang="en" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>English</button>
 </div>
-
-<section>
-<h2 data-t="q_stars">Your rating</h2>
-<div class="stars" id="stars" role="radiogroup" aria-label="Rating out of 5"></div>
-</section>
-
-<section>
-<h2 data-t="q_who">I am a</h2>
-<div class="chips" id="who"></div>
-</section>
-
-<section>
-<h2 data-t="q_what">I came for</h2>
-<div class="chips" id="what"></div>
-</section>
-
-<section>
-<h2 id="likeh" data-t="q_like">What I liked</h2>
-<div class="chips" id="like"></div>
-</section>
-
-<section>
-<h2 data-t="q_photo">Photos</h2>
-<div class="chips"><button type="button" class="chip" id="photo" aria-pressed="false" data-t="photo">I'll add photos of my space</button></div>
-<p class="fine" id="photohint" hidden data-t="photohint">Reviews with photos get seen far more. On Google, tap the camera icon to add them.</p>
-</section>
-
-<section>
-<label class="own" for="own" data-t="own">Anything in your own words? (optional)</label>
-<textarea id="own" rows="2" placeholder=""></textarea>
-</section>
-
-<section>
-<h2 data-t="q_draft">Your review</h2>
-<textarea id="draft" aria-label="Your review, you can edit it"></textarea>
-<div class="row"><button type="button" class="ghost" id="again" data-t="again">Write it differently</button><span class="fine" data-t="edit">You can edit this</span></div>
-<ol class="steps">
-<li data-t="s1">Tap the button below. Your review is copied.</li>
-<li data-t="s2">Google opens. Choose your stars.</li>
-<li data-t="s3">Paste in the box and post.</li>
-<li data-t="s4" id="s4" hidden>Tap the camera icon to add your photos.</li>
-</ol>
-</section>
+<p class="note" id="hints" data-t="hints">What you came for · how it went · what could be better</p>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div class="box" id="box" hidden>
+<textarea id="words" rows="2" maxlength="1500"></textarea>
+<button type="button" class="go" id="copy" hidden data-t="copy">Copy my words &amp; open Google</button>
+<p class="note" id="how" hidden data-t="how">On Google: tap your stars, press and hold in the box, then Paste.</p>
 </div>
-
-<div class="bar"><div class="in"><button type="button" class="go" id="go" data-t="go">Copy &amp; open Google</button></div></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="type" id="type" data-t="type">Type instead</button>
+<p class="fine" id="priv" data-t="priv">Your browser turns your voice into text. We don't record it.</p>
+</section>
+</main>
 
 <script>
 (function(){
-var GOOGLE='https://g.page/r/CZ5Rixb_aPX_EBM/review';
-var lang='en', stars=0, sel={who:[],what:[],like:[]};
+'use strict';
+function $(id){return document.getElementById(id)}
+var rate=$('rate'),GOOGLE=rate.href,words=$('words'),box=$('box'),status=$('status'),copyBtn=$('copy'),typeBtn=$('type');
+var mics=[].slice.call(document.querySelectorAll('.mic'));
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var CODE={en:'en-IN',hi:'hi-IN',bn:'bn-IN'};
+
+/* Labels and instructions only. The page never writes review text for the customer. */
 var T={
- en:{script:'Thank you for visiting',h1:'Share your experience',lead:"Tap a few options and we'll help you write it. You post it yourself on Google, in your own words.",q_stars:'Your rating',q_who:'I am a',q_what:'I came for',q_like:'What I liked',q_better:'What could be better',own:'Anything in your own words? (optional)',q_draft:'Your review',again:'Write it differently',edit:'You can edit this',s1:'Tap the button below. Your review is copied.',s2:'Google opens. Choose your stars.',s3:'Paste in the box and post.',go:'Copy & open Google',q_photo:'Photos',photo:"I'll add photos of my space",photohint:'Reviews with photos get seen far more. On Google, tap the camera icon to add them.',s4:'Tap the camera icon to add your photos.',copied:'Copied. Paste it on Google.',pick:'Tap a star rating first',ownph:'e.g. the shade we picked for our kitchen'},
- hi:{script:'Aane ke liye shukriya',h1:'Apna experience share karein',lead:'Kuch options tick karein, review hum likhne mein madad karenge. Google par aap khud post karenge.',q_stars:'Aapki rating',q_who:'Main hoon',q_what:'Main aaya/aayi tha',q_like:'Kya accha laga',q_better:'Kya behtar ho sakta hai',own:'Apne shabdon mein kuch? (optional)',q_draft:'Aapka review',again:'Alag tarike se likho',edit:'Aap ise badal sakte hain',s1:'Neeche button dabayein. Review copy ho jayega.',s2:'Google khulega. Stars chunein.',s3:'Box mein paste karke post karein.',go:'Copy karo & Google kholo',q_photo:'Photos',photo:'Photos bhi daalenge',photohint:'Photo wale reviews zyada log dekhte hain. Google par camera icon dabakar photo daalein.',s4:'Camera icon dabakar photos daalein.',copied:'Copy ho gaya. Google par paste karein.',pick:'Pehle star rating chunein',ownph:'jaise kitchen ke liye jo shade liya'}
+en:{stars:'Just stars is fine. No writing needed.',say:'Say one line first',write:'Write one line first',opt:'(optional)',hints:'What you came for · how it went · what could be better',copy:'Copy my words & open Google',how:'On Google: tap your stars, press and hold in the box, then Paste.',type:'Type instead',priv:"Your browser turns your voice into text. We don't record it.",words:'Your words',ph:'Type here, or use the mic on your keyboard',wait:'Allow the microphone if asked…',listen:'Listening… speak now. Tap again to stop.',check:'Your words are below. You can change them.',none:"We didn't hear anything. Tap to try again, or type.",blocked:'The microphone is off for this page. Please type instead.',fail:"Voice isn't working in this browser. Please type instead.",copied:'Copied. Opening Google…',manual:'Could not copy. Press and hold your words to copy them, then tap the button again.'},
+hi:{stars:'सिर्फ़ स्टार देना भी काफ़ी है। लिखना ज़रूरी नहीं।',say:'पहले एक लाइन बोलें',write:'पहले एक लाइन लिखें',opt:'(ज़रूरी नहीं)',hints:'क्या लेने आए थे · कैसा रहा · क्या बेहतर हो सकता है',copy:'मेरे शब्द कॉपी करें और Google खोलें',how:'Google पर: स्टार चुनें, बॉक्स को दबाकर रखें, फिर Paste करें।',type:'लिखकर बताएं',priv:'आपके फ़ोन का ब्राउज़र आवाज़ को शब्दों में बदलता है। हम रिकॉर्ड नहीं करते।',words:'आपके शब्द',ph:'यहाँ लिखें, या कीबोर्ड का माइक दबाएं',wait:'पूछने पर माइक की अनुमति दें…',listen:'सुन रहे हैं… बोलिए। रोकने के लिए फिर दबाएं।',check:'आपके शब्द नीचे हैं। आप इन्हें बदल सकते हैं।',none:'कुछ सुनाई नहीं दिया। फिर से दबाएं, या लिखें।',blocked:'इस पेज के लिए माइक बंद है। कृपया लिखकर बताएं।',fail:'इस ब्राउज़र में आवाज़ काम नहीं कर रही। कृपया लिखकर बताएं।',copied:'कॉपी हो गया। Google खुल रहा है…',manual:'कॉपी नहीं हुआ। अपने शब्दों को दबाकर रखें और कॉपी करें, फिर बटन दोबारा दबाएं।'},
+bn:{stars:'শুধু স্টার দিলেই হবে। লেখার দরকার নেই।',say:'আগে এক লাইন বলুন',write:'আগে এক লাইন লিখুন',opt:'(ঐচ্ছিক)',hints:'কী নিতে এসেছিলেন · কেমন লাগল · কী আরও ভালো হতে পারত',copy:'আমার কথা কপি করে Google খুলুন',how:'Google-এ: স্টার বেছে নিন, বক্সে চেপে ধরে রাখুন, তারপর Paste করুন।',type:'লিখে জানান',priv:'আপনার ফোনের ব্রাউজার কথাকে লেখায় বদলে দেয়। আমরা রেকর্ড করি না।',words:'আপনার কথা',ph:'এখানে লিখুন, বা কিবোর্ডের মাইক চাপুন',wait:'জানতে চাইলে মাইক চালুর অনুমতি দিন…',listen:'শুনছি… বলুন। থামাতে আবার চাপুন।',check:'আপনার কথা নিচে আছে। চাইলে বদলাতে পারেন।',none:'কিছু শোনা যায়নি। আবার চাপুন, বা লিখুন।',blocked:'এই পেজে মাইক বন্ধ আছে। দয়া করে লিখে জানান।',fail:'এই ব্রাউজারে ভয়েস কাজ করছে না। দয়া করে লিখে জানান।',copied:'কপি হয়েছে। Google খুলছে…',manual:'কপি করা যায়নি। আপনার কথা চেপে ধরে কপি করুন, তারপর আবার বাটনে চাপুন।'}
 };
-var OPT={
- who:{en:[['home','Homeowner'],['designer','Interior designer'],['architect','Architect'],['carpenter','Carpenter'],['contractor','Contractor / builder'],['hotel','Hotel / resort'],['hospital','Hospital / clinic'],['office','Office / commercial'],['institution','School / institution'],['developer','Real estate developer']],
-      hi:[['home','Homeowner'],['designer','Interior designer'],['architect','Architect'],['carpenter','Carpenter / mistri'],['contractor','Contractor / builder'],['hotel','Hotel / resort'],['hospital','Hospital / clinic'],['office','Office / commercial'],['institution','School / institution'],['developer','Real estate developer']]},
- what:{en:[['lam','Laminates / sunmica'],['ply','Plywood'],['ven','Veneers'],['doors','Doors'],['decor','Louvers & decor'],['boards','MDF / HDHMR / WPC'],['floor','Flooring'],['hw','Hardware'],['bulk','Bulk / project supply']],
-       hi:[['lam','Laminate / sunmica'],['ply','Plywood'],['ven','Veneer'],['doors','Doors'],['decor','Louvers & decor'],['boards','MDF / HDHMR / WPC'],['floor','Flooring'],['hw','Hardware'],['bulk','Bulk / project supply']]},
- like:{en:[['variety','Huge variety'],['staff','Helpful staff'],['price','Fair prices'],['delivery','Quick delivery'],['brands','Good brands'],['showroom','Nice showroom'],['guidance','Right guidance'],['service','After-sale support']],
-       hi:[['variety','Bahut variety'],['staff','Staff ne madad ki'],['price','Sahi daam'],['delivery','Jaldi delivery'],['brands','Acche brands'],['showroom','Accha showroom'],['guidance','Sahi salah mili'],['service','Baad mein bhi support']]},
- better:{en:[['wait','Waiting time'],['stock','Stock availability'],['price','Prices'],['delivery','Delivery time'],['reply','Response on phone/WhatsApp'],['parking','Parking']],
-         hi:[['wait','Wait time'],['stock','Stock availability'],['price','Daam'],['delivery','Delivery time'],['reply','Phone/WhatsApp par jawab'],['parking','Parking']]}
-};
-var NOUN={en:{lam:'laminates',ply:'plywood',ven:'veneers',doors:'doors',decor:'louvers and decor',boards:'boards',floor:'flooring',hw:'hardware',bulk:'bulk supply for a project'},
-          hi:{lam:'laminate',ply:'plywood',ven:'veneer',doors:'doors',decor:'louvers aur decor',boards:'boards',floor:'flooring',hw:'hardware',bulk:'project ke bulk supply'}};
-var PROJECT=['hotel','hospital','office','institution','developer','contractor','architect'];
-var PLIKE={en:[['bulkok','Handled a big order well'],['consistent','Same shade across batches'],['schedule','Supplied on site schedule'],['pprice','Good project pricing'],['samples','Samples & approvals on time'],['docs','Proper billing & GST papers']],
-           hi:[['bulkok','Bada order acche se sambhala'],['consistent','Har batch mein same shade'],['schedule','Site schedule par supply'],['pprice','Project ke liye sahi rate'],['samples','Samples & approval time par'],['docs','Sahi billing & GST papers']]};
-var PLIKE_S={en:{bulkok:['They handled our large order without any confusion.','A big order, managed smoothly from quote to delivery.'],consistent:['Shades and finishes matched across every batch, which matters on a big site.','Consistent material across lots, so the finish looks uniform throughout.'],schedule:['Supplies came in line with our site schedule.','They planned deliveries around our work schedule.'],pprice:['Project pricing was fair and clearly quoted.','Good rates for a project of this size.'],samples:['Samples and approvals were sorted quickly.','Sample boards came on time for client approval.'],docs:['Billing and GST paperwork were proper and on time.','Clean invoicing and documentation for our accounts team.']},
-             hi:{bulkok:['Bada order bina confusion ke sambhala.','Quote se delivery tak sab smooth raha.'],consistent:['Har batch mein shade aur finish same tha, bade site par yeh zaroori hai.','Material har lot mein consistent tha.'],schedule:['Supply hamare site schedule ke hisaab se aayi.','Delivery hamare kaam ke hisaab se plan ki.'],pprice:['Project ke liye rate sahi aur clear the.','Itne bade project ke liye accha rate mila.'],samples:['Samples aur approval jaldi ho gaye.','Client approval ke liye samples time par mile.'],docs:['Billing aur GST paperwork sahi aur time par.','Accounts ke liye documentation saaf-suthra.']}};
-function isProject(){return sel.who.some(function(w){return PROJECT.indexOf(w)>=0})||sel.what.indexOf('bulk')>=0}
-var LIKE_S={
- en:{variety:['The range is huge, with so many shades and textures to choose from.','So much variety under one roof that choosing was actually easy.','They have a really wide collection, far more than other shops I checked.'],
-     staff:['The staff were patient and helpful.','The team explained the options clearly without any pressure.','Staff were polite and took time to understand what I needed.'],
-     price:['Prices were fair for the quality.','Good value for money.','Rates were reasonable compared to the market.'],
-     delivery:['Delivery was quick and on time.','Material reached the site on time.','They delivered faster than I expected.'],
-     brands:['They stock all the good brands.','Genuine products from trusted brands.','Good brands available in one place.'],
-     showroom:['The showroom is well laid out and easy to browse.','Nice, spacious showroom where you can see everything properly.','Seeing the samples side by side in the showroom really helped.'],
-     guidance:['They guided me to the right grade and thickness for my work.','Got honest advice on what to use where.','Their suggestions saved me from choosing the wrong material.'],
-     service:['They also helped after the purchase when I needed a change.','Good support even after billing.','When something came up later, they sorted it out quickly.']},
- hi:{variety:['Bahut zyada variety hai, shades aur textures ki kami nahi.','Ek hi jagah itna sab mil gaya, choose karna aasaan tha.','Collection kaafi bada hai, baaki dukaano se zyada.'],
-     staff:['Staff bahut helpful tha.','Team ne bina pressure ke sab options samjhaye.','Staff ne dhyan se meri requirement samjhi.'],
-     price:['Quality ke hisaab se daam sahi hain.','Value for money.','Market ke comparison mein rate theek hain.'],
-     delivery:['Delivery time par aur jaldi hui.','Material site par time par pahunch gaya.','Expected se jaldi delivery mili.'],
-     brands:['Saare acche brands milte hain.','Genuine products, trusted brands.','Acche brands ek hi jagah.'],
-     showroom:['Showroom accha aur saaf-suthra hai.','Showroom bada hai, sab aaram se dekh sakte hain.','Samples saath mein dekh kar decide karna aasaan hua.'],
-     guidance:['Sahi grade aur thickness ki salah mili.','Kahan kya lagana hai, imaandaari se bataya.','Unki salah se galat material lene se bach gaye.'],
-     service:['Purchase ke baad bhi madad ki.','Billing ke baad bhi accha support.','Baad mein problem aayi to jaldi solve kar di.']}
-};
-var BETTER_S={
- en:{wait:'I had to wait a while to be attended to.',stock:'A couple of items I wanted were not in stock.',price:'Prices could be a little more competitive.',delivery:'Delivery took longer than promised.',reply:'Replies on phone and WhatsApp could be faster.',parking:'Parking near the showroom is difficult.'},
- hi:{wait:'Attend hone ke liye thoda wait karna pada.',stock:'Kuch items stock mein nahi the.',price:'Daam thode aur competitive ho sakte hain.',delivery:'Delivery promise se late hui.',reply:'Phone aur WhatsApp par jawab jaldi aana chahiye.',parking:'Showroom ke paas parking mushkil hai.'}
-};
-function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-T.bn={script:'আসার জন্য ধন্যবাদ',h1:'আপনার অভিজ্ঞতা জানান',lead:'কয়েকটি অপশনে টিক দিন, রিভিউ লিখতে আমরা সাহায্য করব। Google-এ আপনি নিজেই পোস্ট করবেন।',q_stars:'আপনার রেটিং',q_who:'আমি একজন',q_what:'আমি এসেছিলাম',q_like:'যা ভালো লেগেছে',q_better:'যা আরও ভালো হতে পারত',own:'নিজের ভাষায় কিছু বলবেন? (ঐচ্ছিক)',q_draft:'আপনার রিভিউ',again:'অন্যভাবে লিখুন',edit:'আপনি এটা বদলাতে পারেন',s1:'নিচের বাটনে চাপুন। রিভিউ কপি হয়ে যাবে।',s2:'Google খুলবে। স্টার বেছে নিন।',s3:'বক্সে পেস্ট করে পোস্ট করুন।',s4:'ক্যামেরা আইকনে চাপ দিয়ে ছবি যোগ করুন।',go:'কপি করে Google খুলুন',q_photo:'ছবি',photo:'আমি জায়গার ছবিও দেব',photohint:'ছবি সহ রিভিউ অনেক বেশি মানুষ দেখে। Google-এ ক্যামেরা আইকনে চাপ দিয়ে ছবি দিন।',copied:'কপি হয়েছে। Google-এ পেস্ট করুন।',pick:'আগে স্টার রেটিং দিন',ownph:'যেমন রান্নাঘরের জন্য যে শেড নিয়েছি'};
-OPT.who.bn=[['home','বাড়ির মালিক'],['designer','ইন্টেরিয়র ডিজাইনার'],['architect','আর্কিটেক্ট'],['carpenter','কাঠমিস্ত্রি'],['contractor','কন্ট্রাক্টর / বিল্ডার'],['hotel','হোটেল / রিসর্ট'],['hospital','হাসপাতাল / ক্লিনিক'],['office','অফিস / কমার্শিয়াল'],['institution','স্কুল / প্রতিষ্ঠান'],['developer','রিয়েল এস্টেট ডেভেলপার']];
-OPT.what.bn=[['lam','ল্যামিনেট / সানমাইকা'],['ply','প্লাইউড'],['ven','ভিনিয়ার'],['doors','দরজা'],['decor','লুভার ও ডেকর'],['boards','MDF / HDHMR / WPC'],['floor','ফ্লোরিং'],['hw','হার্ডওয়্যার'],['bulk','বাল্ক / প্রজেক্ট সাপ্লাই']];
-OPT.like.bn=[['variety','প্রচুর ভ্যারাইটি'],['staff','স্টাফ খুব সাহায্য করেছে'],['price','ন্যায্য দাম'],['delivery','তাড়াতাড়ি ডেলিভারি'],['brands','ভালো ব্র্যান্ড'],['showroom','সুন্দর শোরুম'],['guidance','সঠিক পরামর্শ'],['service','বিক্রির পরেও সাপোর্ট']];
-OPT.better.bn=[['wait','অপেক্ষার সময়'],['stock','স্টক পাওয়া'],['price','দাম'],['delivery','ডেলিভারির সময়'],['reply','ফোন/WhatsApp-এ উত্তর'],['parking','পার্কিং']];
-NOUN.bn={lam:'ল্যামিনেট',ply:'প্লাইউড',ven:'ভিনিয়ার',doors:'দরজা',decor:'লুভার ও ডেকর',boards:'বোর্ড',floor:'ফ্লোরিং',hw:'হার্ডওয়্যার',bulk:'প্রজেক্টের বাল্ক সাপ্লাই'};
-LIKE_S.bn={variety:['প্রচুর ভ্যারাইটি, শেড আর টেক্সচারের কোনো অভাব নেই।','এক ছাদের নিচে এত কিছু, বেছে নেওয়া সহজ হয়েছে।','অন্য দোকানের তুলনায় কালেকশন অনেক বড়।'],staff:['স্টাফরা খুব ধৈর্য ধরে সাহায্য করেছেন।','কোনো চাপ না দিয়ে সব অপশন বুঝিয়ে দিয়েছেন।','স্টাফরা যত্ন নিয়ে আমার প্রয়োজন বুঝেছেন।'],price:['কোয়ালিটির তুলনায় দাম ন্যায্য।','টাকার পুরো মূল্য পেয়েছি।','বাজারের তুলনায় রেট ঠিকঠাক।'],delivery:['ডেলিভারি সময়মতো এবং তাড়াতাড়ি হয়েছে।','মাল সময়মতো সাইটে পৌঁছে গেছে।','আশার চেয়েও তাড়াতাড়ি ডেলিভারি পেয়েছি।'],brands:['সব ভালো ব্র্যান্ড এখানে পাওয়া যায়।','ভরসাযোগ্য ব্র্যান্ডের আসল জিনিস।','ভালো ব্র্যান্ড সব এক জায়গায়।'],showroom:['শোরুম সুন্দর আর গোছানো।','বড় শোরুম, সব কিছু ভালো করে দেখা যায়।','স্যাম্পল পাশাপাশি দেখে সিদ্ধান্ত নেওয়া সহজ হয়েছে।'],guidance:['কাজের জন্য সঠিক গ্রেড আর থিকনেসের পরামর্শ পেয়েছি।','কোথায় কী লাগাতে হবে, সৎভাবে বলেছেন।','ওনাদের পরামর্শে ভুল মেটেরিয়াল কেনা থেকে বেঁচেছি।'],service:['কেনার পরেও দরকারে সাহায্য করেছেন।','বিলের পরেও ভালো সাপোর্ট পেয়েছি।','পরে সমস্যা হলে তাড়াতাড়ি মিটিয়ে দিয়েছেন।']};
-BETTER_S.bn={wait:'আমাকে দেখার জন্য কিছুক্ষণ অপেক্ষা করতে হয়েছে।',stock:'কয়েকটা জিনিস স্টকে ছিল না।',price:'দাম আরেকটু প্রতিযোগিতামূলক হতে পারত।',delivery:'ডেলিভারি কথার চেয়ে দেরিতে হয়েছে।',reply:'ফোন আর WhatsApp-এ উত্তর আরও তাড়াতাড়ি আসা উচিত।',parking:'শোরুমের কাছে পার্কিং করা কঠিন।'};
-PLIKE.bn=[['bulkok','বড় অর্ডার ভালোভাবে সামলেছে'],['consistent','সব ব্যাচে একই শেড'],['schedule','সাইটের সময় মেনে সাপ্লাই'],['pprice','প্রজেক্টের জন্য ভালো রেট'],['samples','স্যাম্পল ও অ্যাপ্রুভাল সময়মতো'],['docs','সঠিক বিল ও GST কাগজ']];
-PLIKE_S.bn={bulkok:['আমাদের বড় অর্ডার কোনো ঝামেলা ছাড়াই সামলেছেন।','কোটেশন থেকে ডেলিভারি পর্যন্ত সব মসৃণভাবে হয়েছে।'],consistent:['প্রতিটা ব্যাচে শেড আর ফিনিশ এক ছিল, বড় সাইটে এটা খুব জরুরি।','সব লটে মেটেরিয়াল একই রকম ছিল।'],schedule:['আমাদের সাইটের সময়সূচি মেনে সাপ্লাই এসেছে।','কাজের সময় বুঝে ডেলিভারি প্ল্যান করেছেন।'],pprice:['প্রজেক্টের রেট ন্যায্য আর পরিষ্কারভাবে দেওয়া।','এত বড় প্রজেক্টের জন্য ভালো রেট পেয়েছি।'],samples:['স্যাম্পল আর অ্যাপ্রুভাল তাড়াতাড়ি হয়ে গেছে।','ক্লায়েন্টের অ্যাপ্রুভালের জন্য স্যাম্পল সময়মতো পেয়েছি।'],docs:['বিল আর GST কাগজপত্র ঠিকঠাক আর সময়মতো।','অ্যাকাউন্টসের জন্য কাগজপত্র পরিষ্কার।']};
-var WHO={
- en:{home:'We are doing up our home',designer:'As an interior designer I source here regularly',architect:'As an architect I recommend them to clients',carpenter:'I am a carpenter and buy material here',contractor:'As a contractor I buy here for site work',hotel:'We sourced material here for our hotel project',hospital:'We sourced interiors material here for our hospital project',office:'We used them for our office fit-out',institution:"We sourced material here for our institution's project",developer:'As a developer we buy here for our projects'},
- hi:{home:'Ghar ke interior ke liye aaye the',designer:'Interior designer hoon, yahan se regularly material lete hain',architect:'Architect hoon, clients ko yahan bhejte hain',carpenter:'Carpenter hoon, material yahin se leta hoon',contractor:'Contractor hoon, site ka material yahan se lete hain',hotel:'Hotel project ke liye material yahan se liya',hospital:'Hospital project ke liye interior material yahan se liya',office:'Office fit-out ke liye yahan se material liya',institution:'Institution ke project ke liye material yahan se liya',developer:'Developer hain, apne projects ke liye yahan se lete hain'},
- bn:{home:'বাড়ির ইন্টেরিয়রের জন্য এসেছিলাম',designer:'আমি ইন্টেরিয়র ডিজাইনার, নিয়মিত এখান থেকে মেটেরিয়াল নিই',architect:'আমি আর্কিটেক্ট, ক্লায়েন্টদের এখানে পাঠাই',carpenter:'আমি কাঠমিস্ত্রি, এখান থেকেই মেটেরিয়াল নিই',contractor:'আমি কন্ট্রাক্টর, সাইটের মেটেরিয়াল এখান থেকে নিই',hotel:'হোটেল প্রজেক্টের জন্য এখান থেকে মেটেরিয়াল নিয়েছি',hospital:'হাসপাতাল প্রজেক্টের জন্য এখান থেকে ইন্টেরিয়র মেটেরিয়াল নিয়েছি',office:'অফিসের কাজের জন্য এখান থেকে মেটেরিয়াল নিয়েছি',institution:'প্রতিষ্ঠানের প্রজেক্টের জন্য এখান থেকে মেটেরিয়াল নিয়েছি',developer:'আমরা ডেভেলপার, আমাদের প্রজেক্টের জন্য এখান থেকে নিই'}};
-var C={
- en:{and:' and ',hi:['Good experience at SMG Ply & Decor on Sevoke Road.','Had a great visit to SMG Ply & Decor in Siliguri.','SMG Ply & Decor is a good place for interior materials in Siliguri.'],mid:['Decent experience at SMG Ply & Decor overall.','An okay visit to SMG Ply & Decor.'],low:['My experience at SMG Ply & Decor was not great this time.','The visit to SMG Ply & Decor was disappointing.'],close:['Would recommend.','Recommended.','Will come back for my next project.',''],
-  withWho:function(w,x){return w+' and this time I came for '+x},noWho:function(x){return 'I came for '+x},proj:function(w,x){return w+', mainly '+x}},
- hi:{and:' aur ',hi:['SMG Ply & Decor, Sevoke Road ka experience accha raha.','SMG Ply & Decor mein achha experience raha.','Siliguri mein interior material ke liye SMG Ply & Decor achhi jagah hai.'],mid:['SMG Ply & Decor mein theek-thaak experience raha.','Overall experience average raha.'],low:['SMG Ply & Decor mein experience utna accha nahi raha.','Is baar experience thoda disappointing tha.'],close:['Sabko recommend karenge.','Zaroor recommend karte hain.',''],
-  withWho:function(w,x){return w+', is baar '+x+' ke liye aaye the'},noWho:function(x){return 'Is baar '+x+' ke liye aaye the'},proj:function(w,x){return w+', khaaskar '+x}},
- bn:{and:' ও ',hi:['সেবক রোডের SMG Ply & Decor-এ খুব ভালো অভিজ্ঞতা হয়েছে।','SMG Ply & Decor-এ গিয়ে দারুণ লেগেছে।','শিলিগুড়িতে ইন্টেরিয়র মেটেরিয়ালের জন্য SMG Ply & Decor খুব ভালো জায়গা।'],mid:['SMG Ply & Decor-এ মোটামুটি অভিজ্ঞতা হয়েছে।','সব মিলিয়ে অভিজ্ঞতা চলনসই।'],low:['এবার SMG Ply & Decor-এ অভিজ্ঞতা খুব একটা ভালো হয়নি।','এবারের অভিজ্ঞতা একটু হতাশাজনক।'],close:['সবাইকে রেকমেন্ড করব।','অবশ্যই রেকমেন্ড করি।','পরের প্রজেক্টেও আবার আসব।',''],
-  withWho:function(w,x){return w+'; এবার এসেছিলাম '+x+'-এর জন্য'},noWho:function(x){return 'এবার '+x+'-এর জন্য এসেছিলাম'},proj:function(w,x){return w+', বিশেষ করে '+x}}};
-function list(arr,l){if(!arr.length)return'';if(arr.length===1)return arr[0];return arr.slice(0,-1).join(', ')+C[l].and+arr[arr.length-1]}
-function whoPhrase(l){var w=sel.who[0];return w?WHO[l][w]:''}
-function compose(){
- var l=lang,c=C[l],out=[];var items=sel.what.map(function(k){return NOUN[l][k]});
- var wp=whoPhrase(l);var end=l==='bn'?'।':'.';
- out.push(pick(stars>=4?c.hi:stars===3?c.mid:c.low));
- var projWho=sel.who.length&&['hotel','hospital','office','institution','developer'].indexOf(sel.who[0])>=0;
- if(projWho){items=sel.what.filter(function(k){return k!=='bulk'}).map(function(k){return NOUN[l][k]})}
- if(wp||items.length){var s;
-  if(!items.length)s=wp;else if(projWho)s=c.proj(wp,list(items,l));else if(wp)s=c.withWho(wp,list(items,l));else s=c.noWho(list(items,l));
-  out.push(s+end)}
- if(stars>=3){shuffle(sel.like).slice(0,3).forEach(function(k){out.push(pick((LIKE_S[l][k]||PLIKE_S[l][k])))})}
- if(stars<=3){sel.better.forEach(function(k){out.push(BETTER_S[l][k])})}
- var own=document.getElementById('own').value.trim();if(own)out.push(/[.!?।]$/.test(own)?own:own+end);
- if(stars>=4)out.push(pick(c.close));
- return out.filter(Boolean).join(' ');
+var lang=(navigator.language||'en').slice(0,2).toLowerCase();if(!T[lang])lang='en';
+var voice=!!SR,msg='',session=null,typed='',copyFailed=false,leaving=false;
+
+/* Counts taps only. The customer's words are never sent anywhere by this page. */
+function ev(n,p){try{gtag('event',n,p||{});window.dataLayer.push(Object.assign({event:n},p||{}))}catch(e){}}
+
+function say(k){msg=k;status.textContent=k?T[lang][k]:''}
+function texts(){
+ [].forEach.call(document.querySelectorAll('[data-t]'),function(e){
+  var k=e.getAttribute('data-t');if(k==='say'&&!voice)k='write';
+  e.textContent=T[lang][k];e.lang=lang});
+ status.lang=lang;words.placeholder=T[lang].ph;words.setAttribute('aria-label',T[lang].words);say(msg);
 }
-sel.better=[];
-function chips(id,key){var el=document.getElementById(id);el.innerHTML='';
- OPT[key][lang].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o[1];
-  var arr=sel[key];b.setAttribute('aria-pressed',arr.indexOf(o[0])>=0?'true':'false');
-  b.onclick=function(){var i=arr.indexOf(o[0]);if(key==='who'){sel.who=i>=0?[]:[o[0]]}else{var a=sel[key];var j=a.indexOf(o[0]);if(j>=0)a.splice(j,1);else a.push(o[0])}chips(id,key);if(key==='who'||key==='what')likeBlock();update()};
-  el.appendChild(b)})}
-function likeBlock(){var low=stars>0&&stars<=3;var h=document.getElementById('likeh');
- h.textContent=T[lang][low?'q_better':'q_like'];chips('like',low?'better':'like');
- if(!low&&isProject()){var el=document.getElementById('like');PLIKE[lang].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o[1];b.setAttribute('aria-pressed',sel.like.indexOf(o[0])>=0?'true':'false');b.onclick=function(){var i=sel.like.indexOf(o[0]);if(i>=0)sel.like.splice(i,1);else sel.like.push(o[0]);likeBlock();update()};el.appendChild(b)})}
- else{sel.like=sel.like.filter(function(k){return !PLIKE_S.en[k]})}}
-function drawStars(){var el=document.getElementById('stars');el.innerHTML='';
- for(var i=1;i<=5;i++){(function(n){var b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',stars===n?'true':'false');b.setAttribute('aria-label',n+(n>1?' stars':' star'));if(n<=stars)b.className='on';
-  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
-  b.onclick=function(){var wasLow=stars>0&&stars<=3;stars=n;var low=stars<=3;if(wasLow!==low&&stars){sel.like=[];sel.better=[]}drawStars();likeBlock();update()};el.appendChild(b)})(i)}}
-var edited=false;
-function update(){if(!edited){document.getElementById('draft').value=stars?compose():''}document.getElementById('go').disabled=false}
-function texts(){document.documentElement.lang={en:'en',hi:'hi-Latn',bn:'bn'}[lang];
- document.querySelectorAll('[data-t]').forEach(function(e){var k=e.getAttribute('data-t');if(T[lang][k])e.textContent=T[lang][k]});
- document.getElementById('own').placeholder=T[lang].ownph;
- document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false')})}
-function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
-function ev(n,p){try{window.dataLayer.push(Object.assign({event:n},p||{}));gtag('event',n,p||{})}catch(e){}}
-document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;texts();chips('who','who');chips('what','what');likeBlock();edited=false;update()}});
-document.getElementById('draft').addEventListener('input',function(){edited=true});
-document.getElementById('own').addEventListener('input',function(){edited=false;update()});
-var photo=false;document.getElementById('photo').onclick=function(){photo=!photo;this.setAttribute('aria-pressed',photo?'true':'false');document.getElementById('photohint').hidden=!photo;document.getElementById('s4').hidden=!photo;ev('review_helper_photo',{on:photo})};
-document.getElementById('again').onclick=function(){edited=false;update()};
-document.getElementById('go').onclick=function(){
- if(!stars){toast(T[lang].pick);return}
- var txt=document.getElementById('draft').value.trim();
- ev('review_helper_submit',{rating:stars,lang:lang});
- var go=function(){window.location.href=GOOGLE};
- var done=function(){toast(T[lang].copied);setTimeout(go,900)};
- if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,function(){fallback(txt);done()})}else{fallback(txt);done()}
-};
-function fallback(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
-texts();drawStars();chips('who','who');chips('what','what');likeBlock();update();
-ev('review_helper_open',{});
+function sync(){var has=!!words.value.trim();copyBtn.hidden=!has;$('how').hidden=!has;
+ if(has)$('hints').hidden=true;else $('hints').hidden=false}
+function openBox(focus){box.hidden=false;typeBtn.hidden=true;if(focus)words.focus()}
+function noVoice(){voice=false;$('mics').hidden=true;$('priv').hidden=true;texts();openBox(false)}
+
+/* ---- Voice ---- */
+function paint(on){mics.forEach(function(b){var y=on&&b.dataset.lang===lang;b.classList.toggle('on',!!y);b.setAttribute('aria-pressed',y?'true':'false')})}
+function finish(s,why){
+ if(session!==s)return;session=null;clearTimeout(s.quiet);clearTimeout(s.cap);clearTimeout(s.force);
+ paint(false);
+ try{s.rec.abort()}catch(e){}
+ if(s.heard){sync();say('check');try{$('how').scrollIntoView({block:'nearest'})}catch(e){}ev('review_helper_voice',{result:'ok',lang:lang});return}
+ ev('review_helper_voice',{result:why||'none',lang:lang});
+ if(why==='blocked'||why==='fail'){noVoice();say(why)}
+ else if(why==='cancel')say(words.value.trim()?'check':'');
+ else{say('none');openBox(false)}
+}
+function stop(s){if(session!==s)return;try{s.rec.stop()}catch(e){}
+ clearTimeout(s.force);s.force=setTimeout(function(){finish(s,'cancel')},1500)}
+function start(l){
+ if(session)finish(session,'cancel');
+ lang=l;texts();
+ var rec;try{rec=new SR()}catch(e){noVoice();say('fail');return}
+ /* A second try replaces a misheard first one, but never what the customer typed */
+ var s={rec:rec,heard:false,base:typed};session=s;copyFailed=false;
+ rec.lang=CODE[l];rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+ rec.onstart=function(){if(session!==s)return;say('listen');s.cap=setTimeout(function(){stop(s)},30000)};
+ rec.onresult=function(e){
+  if(session!==s)return;
+  var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
+  t=t.replace(/\s+/g,' ').trim();if(!t)return;
+  s.heard=true;openBox(false);words.value=(s.base?s.base+' ':'')+t;sync();
+  clearTimeout(s.quiet);s.quiet=setTimeout(function(){stop(s)},3000)};
+ rec.onerror=function(e){
+  if(e.error==='no-speech')finish(s,'none');
+  else if(e.error==='aborted')finish(s,'cancel');
+  else if(e.error==='not-allowed')finish(s,'blocked');
+  else finish(s,'fail')};
+ rec.onend=function(){finish(s,'none')};
+ paint(true);say('wait');
+ try{rec.start()}catch(e){finish(s,'fail')}
+}
+mics.forEach(function(b){b.addEventListener('click',function(){
+ if(session&&b.dataset.lang===lang)stop(session);else start(b.dataset.lang)})});
+
+/* ---- Typing ---- */
+words.addEventListener('input',function(){if(session){var s=session;s.heard=false;finish(s,'cancel')}
+ typed=words.value.trim();copyFailed=false;sync();if(msg!=='blocked'&&msg!=='fail')say('')});
+typeBtn.addEventListener('click',function(){if(session)finish(session,'cancel');openBox(true)});
+
+/* ---- To Google ---- */
+function copyOld(){words.focus();words.select();try{words.setSelectionRange(0,words.value.length)}catch(e){}
+ try{return document.execCommand('copy')}catch(e){return false}}
+function copyText(t,done){
+ var over=false,end=function(ok){if(!over){over=true;done(ok)}};
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(t).then(function(){end(true)},function(){end(copyOld())});
+  setTimeout(function(){end(copyOld())},1500);
+ }else end(copyOld());
+}
+function toGoogle(e){
+ if(session)finish(session,'cancel');
+ var t=words.value.trim();
+ if(!t||copyFailed){ev('review_helper_submit',{method:t?'words':'stars',lang:lang});
+  if(e.currentTarget===copyBtn)location.href=GOOGLE;
+  return}
+ e.preventDefault();if(leaving)return;leaving=true;
+ copyText(t,function(ok){
+  if(!ok){leaving=false;copyFailed=true;say('manual');return}
+  words.blur();say('copied');ev('review_helper_submit',{method:'words',lang:lang});
+  setTimeout(function(){leaving=false;location.href=GOOGLE},900)});
+}
+rate.addEventListener('click',toGoogle);copyBtn.addEventListener('click',toGoogle);
+window.addEventListener('pageshow',function(e){if(e.persisted){leaving=false;say(words.value.trim()?'check':'')}});
+
+$('say').hidden=false;
+if(voice)texts();else noVoice();
+sync();
+ev('review_helper_open',{voice:voice});
 })();
 </script>
 </body>
