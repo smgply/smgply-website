@@ -28,7 +28,7 @@ const film=(n,o={})=>{
  return `<figure class="film ${o.cls||''}"><button class="frame" type="button" data-open="${n}"${o.solo?` data-solo="${o.clip}"`:''} aria-label="Play film: ${esc(o.name||f.t)}">
  <img src="${poster}" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="${src}"${!o.clip&&(o.b||f.i)?` data-b="${o.b||f.i}"`:''}${o.e?` data-e="${o.e}"`:''} aria-hidden="true" tabindex="-1"></video>
  <span class="go">${PLAY}${LEN[n]?`<b>${LEN[n]}</b>`:''}</span></button>${cap}</figure>`};
-const chapters=n=>FILMS[n].c?`<div class="chap"><p>In this film</p><ul>${FILMS[n].c.map(([t,l])=>`<li><button type="button" data-open="${n}" data-at="${t}">${esc(l)}</button></li>`).join('')}</ul></div>`:'';
+const chapters=n=>'';
 const facts=a=>a?`<dl class="facts">${a.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:'';
 const feature=(n,o)=>`<section class="${o.tone||''}"><div class="feat ${o.flip?'flip':''}">${film(n,{cap:false,spot:o.spot||'Feature film',clip:o.clip,b:o.b,e:o.e})}<div><h2>${o.h}</h2><p class="lead">${o.p}</p>${facts(o.facts)}${chapters(n)}<div class="btns"><a class="btn g" target="_blank" rel="noopener" href="${wa(o.ask||'please tell me more about '+FILMS[n].t+'.')}">${o.askLabel||'Ask for price and stock'}</a>${o.more||''}</div></div></div></section>`;
 const wall=(h,p,items,o={})=>`<section class="${o.tone||''} ${o.c===2?'pair':''}"><div class="head"><h2>${h}</h2>${p?`<p class="lead">${p}</p>`:''}</div><div class="wall ${o.step===false?'':'step'}" style="--c:${o.c||items.length}">${items.map(([n,x])=>film(n,{spot:'Product card',...x})).join('')}</div></section>`;
