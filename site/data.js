@@ -44,7 +44,7 @@ const FILMS={
 298:{t:'Peeled from the rock',d:'A thin layer of raw stone lifted off the slab, then the finished sheet.'},
 300:{t:'Stone under the flame',d:'The torch, the raw face, and the pale sheet it becomes.'}
 };
-const ROUTES=[['home','Home'],['laminates','Laminates'],['louvers','Louvers & panels'],['highlighters','Highlighters'],['veneers','Veneers'],['stone','Stone veneer'],['cladding','Stone finish & cladding'],['decor','Cork, mosaic & trims'],['doors','Doors & grills'],['boards','Plywood & boards'],['counters','Tops & acrylic'],['flooring','Flooring'],['hardware','Hardware & adhesives'],['projects','Finished homes'],['conwoo','CONWOO 2025'],['catalogues','Catalogues'],['about','About us'],['visit','Visit us']];
+const ROUTES=[['home','Home'],['laminates','Laminates'],['louvers','Louvers & panels'],['highlighters','Highlighters'],['veneers','Veneers'],['stone','Stone veneer'],['cladding','Stone finish & cladding'],['decor','Cork, mosaic & trims'],['doors','Doors & grills'],['boards','Plywood & boards'],['mdf','MDF, HDHMR & WPC'],['counters','Tops & acrylic'],['flooring','Flooring'],['hardware','Hardware & adhesives'],['projects','Finished homes'],['conwoo','CONWOO 2025'],['catalogues','Catalogues'],['about','About us'],['visit','Visit us']];
 const MATERIALS=['laminates','louvers','highlighters','veneers','stone','cladding','decor','doors','boards','counters'];
 /* sharp clip and reel used for each material on the homepage */
 const FACE={laminates:['t-laminates-005',284],louvers:['h-louver',212],highlighters:['h-boards',259],veneers:['t-veneers-001',297],stone:['h-stone',298],cladding:['h-cladding',80],decor:['t-cork-003',218],doors:['h-door',121],boards:['t-plywood-005',18],counters:['h-solid',225]};
@@ -105,3 +105,111 @@ const LIVE={"plywood":{"cards":[],"tables":[[["Grade","What it means","Best for"
 const MORE_CATALOGUES=[["AICA Sunmica", "AICA Sunmica e-catalogue", "Sakura 1mm, Celsus anti-fingerprint, Sleek 0.8mm", "https://aicasunmica.com/e-catalouge"], ["Amulya Mica", "A'One", "", "https://drive.google.com/file/d/10I4JVvoIDC-GsZJB7st2zsyDWQNICN_J/view?usp=sharing"], ["Amulya Mica", "WPC / PVC boards", "Waterproof WPC", "https://www.amulyamica.com/pages/pvc-board"], ["Brown Paper", "All Brown Paper catalogues", "", "https://acemica.com/index.php/catalogue/brown_paper"], ["CenturyPly", "LookBook", "Premium 1mm designs", "https://www.centuryply.com/flipbook/lookbook/index.html"], ["CenturyPly", "Symphony", "", "https://www.centuryply.com/flipbook/Century-Laminates-Symphony/index.html"], ["CenturyPly", "StarLine", "", "https://www.centuryply.com/flipbook/starline/index.html"], ["Delta Laminates", "E-catalogue 2026", "", "https://www.deltalaminates.in/wp-content/themes/delta/delta-flip-book-2026/index.html"], ["Engineer Ply", "Engineer Ply natural veneers", "Natural & processed veneers", "https://engineerply.com/product-category/natural-veneers/"], ["Engineer Ply", "All products", "", "https://engineerply.com/product-category/all-products/"], ["Euro Shiv Shakti", "Colordesk premium plain colours", "", "https://shivshaktilaminates.com/wp-content/uploads/2024/12/Colordesk-Premium-Plain-colour.pdf"], ["Euro Shiv Shakti", "All Shiv Shakti catalogues", "", "https://shivshaktilaminates.com/range-pdf/"], ["Heritage Flooring", "Heritage flooring collections", "Laminate, engineered wood, SPC & vinyl", "https://www.heritageflooring.in/collections"], ["Indowud", "Indowud NFC e-brochure (request form)", "", "https://indowud.com/downloads/"], ["Merino Laminates", "Merino master catalogue", "", "https://www.merinolaminates.com/e-catalogues/master-laminate/"], ["Merino Laminates", "Merino acrylic", "", "https://www.merinolaminates.com/e-catalogues/acrylic-laminate/"], ["Merino Laminates", "Luvih super matt", "", "https://www.merinolaminates.com/e-catalogues/luvih-super-matt-laminate/"], ["Merino Laminates", "Tuff Gloss MR+", "", "https://www.merinolaminates.com/e-catalogues/mr/"], ["Merino Laminates", "All Merino e-catalogues", "", "https://www.merinolaminates.com/en/e-catalogues/"], ["Nocte Veneer", "Nocte metallic & dyed veneers", "Metallic, rose gold, crotch", "https://www.instagram.com/nocte_veneer/"], ["Tessura", "Tessura master catalogue", "Laminate, SPC & vinyl flooring, carpet tiles", "https://www.canva.com/design/DAG78fXAHpE/G0sJGh9_4PMJIM_fN3IWMw/view"]];
 /* pages in each saved catalogue */
 const READ={"vanm-ply-brochure": 17, "abhiyan-eminence": 68, "abhiyan-seasons-3": 52, "amulya-syncora": 54, "greenlam-satin": 22, "greenpanel-flooring": 22, "kiyalam": 59, "bp-rangrez": 18, "bp-anantara": 28, "timex-master": 25, "amulya-imperial": 43, "euro-ess": 5, "greenpanel-plywood": 36, "abhiyan-prime-design": 9, "century-boards-brochure": 21, "amulya-c4": 95, "saket-1mm-laminates": 66, "greenlam-hd-gloss": 16, "amulya-cladmestro": 20, "saket-0-8mm-laminates": 62, "timex-hybrid-veneers": 12, "timex-natural-veneers": 44, "amulya-pvc-scarlet": 58, "amulya-smart": 19, "timex-designer-veneers": 23, "timex-smoke-veneers": 63, "amulya-cyano": 44, "timex-embossed-veneers": 20, "euro-rizz": 19, "greenlam-portfolio": 36, "kiyalam-8x4": 49, "greenlam-textures": 60, "euro-elespe-acrylics": 22, "euro-elespe-thermolam": 19, "saket-1mm-solid-colour": 22, "amulya-new-way-0-8mm": 68, "century-liner": 14, "amulya-scratch-ex": 17, "abhiyan-classic-designer": 47};
+
+/* every product page has its own address, title and local introduction */
+const PATHS={
+ "laminates": {
+  "u": "/sunmica-laminates-siliguri/",
+  "t": "Sunmica & Laminates in Siliguri: 10,000+ Shades | SMG Ply & Decor",
+  "d": "Buy sunmica and decorative laminates in Siliguri. 10,000+ shades from Century Laminates, Greenlam, Merino, AICA and more, with acrylic, PVC and stone-finish sheets. Sevoke Road.",
+  "h": "Sunmica and laminates <em>in Siliguri.</em>",
+  "p": "Sunmica is what most people here call laminate: the thin surface sheet pasted on plywood or boards. They are the same thing. Compare 10,000+ shades from Century Laminates, Greenlam, Merino, AICA, Saket, Abhiyan, Euro Shiv Shakti, Delta and more at our 4,000+ sq ft showroom on Sevoke Road.",
+  "w": "laminates (sunmica)"
+ },
+ "louvers": {
+  "u": "/louvers-siliguri/",
+  "t": "Louvers in Siliguri: Charcoal, Wood & Flexible Wall Panels | SMG Ply & Decor",
+  "d": "Charcoal, fabric-look, wood-look and flexible louvers for walls and ceilings in Siliguri, with matching laminates. See full panels at SMG Ply & Decor, Sevoke Road.",
+  "h": "Louvers and wall panels <em>in Siliguri.</em>",
+  "p": "Fluted louvers for TV walls, bed backs, receptions and ceilings, standing at full height in our Sevoke Road showroom. For walls that face rain or direct sun, ask us for an exterior-rated option.",
+  "w": "louvers"
+ },
+ "highlighters": {
+  "u": "/decorative-panels-siliguri/",
+  "t": "Wall Highlighters & Decorative Panels in Siliguri: Backlit, 3D, Charcoal | SMG",
+  "d": "Wall highlighters, backlit panels, 3D and charcoal wall panels, cane sheets, SS partitions, mouldings and glass bricks in Siliguri. Made to order at SMG Ply & Decor.",
+  "h": "Wall highlighters and panels <em>in Siliguri.</em>",
+  "p": "Charcoal, 3D and backlit panels, rattan and cane, metal partitions, mouldings and glass bricks. Many can be made in your size, finish or pattern. Send a photo or drawing and we will tell you what can be made.",
+  "w": "wall highlighters and decorative panels"
+ },
+ "veneers": {
+  "u": "/veneers-siliguri/",
+  "t": "Veneers in Siliguri: Natural, Recon, Dyed & Metallic | SMG Ply & Decor",
+  "d": "Natural, recon, dyed, hybrid, open-grain, metallic and stone veneers in Siliguri. Timex, Engineer Ply and Nocte. Compare full sheets at SMG Ply & Decor, Sevoke Road.",
+  "h": "Veneers <em>in Siliguri.</em>",
+  "p": "Real wood surfaces for furniture, walls and doors, from Timex, Engineer Ply, Nocte and more. Compare full sheets side by side at our Sevoke Road showroom, and choose the sheets for one room together so the grain matches.",
+  "w": "veneers"
+ },
+ "stone": {
+  "u": "/stone-veneer-siliguri/",
+  "t": "Stone Veneer in Siliguri: Thin Sheets of Real Stone | SMG Ply & Decor",
+  "d": "Real stone veneer sheets in Siliguri: thin, flexible slate, sandstone and marble faces for walls and furniture. See full sheets at SMG Ply & Decor, Sevoke Road.",
+  "h": "Stone veneer <em>in Siliguri.</em>",
+  "p": "Full sheets of real stone veneer are on display at our Sevoke Road showroom, for feature walls, receptions and furniture. Each sheet is different, so come and choose yours by eye.",
+  "w": "stone veneer"
+ },
+ "cladding": {
+  "u": "/wall-cladding-siliguri/",
+  "t": "Wall Cladding & Stone Finish Panels in Siliguri: PU Stone, Clay, Exterior | SMG",
+  "d": "PU stone panels, clay cladding, stone-finish laminates, mineral stone sheets and Amulya Cladmestro exterior cladding in Siliguri at SMG Ply & Decor, Sevoke Road.",
+  "h": "Wall cladding and stone finish <em>in Siliguri.</em>",
+  "p": "PU stone, clay cladding, stone-finish laminates and exterior cladding boards for homes, shops and building fronts. Tell us if the wall is inside or outside and we will show you only what suits it.",
+  "w": "wall cladding or stone finish panels"
+ },
+ "decor": {
+  "u": "/cork-mosaic-profiles-siliguri/",
+  "t": "Cork Sheets, Mosaic Tiles & Wall Profiles in Siliguri | SMG Ply & Decor",
+  "d": "Decorative cork sheets, mosaic, matte profiles, mouldings and HDF corners in Siliguri. See samples at SMG Ply & Decor, Metro Heights, Sevoke Road.",
+  "h": "Cork, mosaic and profiles <em>in Siliguri.</em>",
+  "p": "Decorative cork sheets, mosaic, matte profiles, HDF corners and mouldings. Small pieces that finish a wall, a niche or a joint, with samples at our Sevoke Road showroom.",
+  "w": "cork, mosaic or profiles"
+ },
+ "doors": {
+  "u": "/doors-siliguri/",
+  "t": "Doors in Siliguri: Flush, Pine, PVC, Hardwood & Carved | SMG Ply & Decor",
+  "d": "Flush doors, full pine and side pine doors, PVC and WPC bathroom doors, solid hardwood doors, carved and steel grill doors in Siliguri at SMG Ply & Decor.",
+  "h": "Doors <em>in Siliguri.</em>",
+  "p": "Room doors, bathroom doors and main entrances, finished to match your wardrobes and panelling. Flush, full pine, side pine, PVC, WPC and solid hardwood, with frames and hardware from the same showroom on Sevoke Road.",
+  "w": "doors"
+ },
+ "boards": {
+  "u": "/plywood-siliguri/",
+  "t": "Plywood in Siliguri: MR, BWR, BWP & Marine | SMG Ply & Decor",
+  "d": "Buy plywood in Siliguri: CenturyPly, Greenpanel, VANM, Saburi, Atoot, Eltee and Starlyn in MR, BWR, BWP and Marine grades, 4 to 25 mm. SMG Ply & Decor, Sevoke Road.",
+  "h": "Plywood <em>in Siliguri.</em>",
+  "p": "CenturyPly, Greenpanel, VANM, Saburi, Atoot, Eltee and Starlyn plywood in MR, BWR, BWP and Marine grades, from 4 to 25 mm. Come to our Sevoke Road showroom, or send your list on WhatsApp for one clear quotation.",
+  "w": "plywood"
+ },
+ "mdf": {
+  "u": "/mdf-hdhmr-siliguri/",
+  "t": "MDF, HDHMR, WPC & NFC Boards in Siliguri | SMG Ply & Decor",
+  "d": "Buy MDF, pre-laminated MDF, HDHMR, WPC, Indowud NFC and rubberwood boards in Siliguri. CenturyPly, Greenpanel and Amulya at SMG Ply & Decor, Sevoke Road.",
+  "h": "MDF, HDHMR and WPC <em>in Siliguri.</em>",
+  "p": "Engineered boards for kitchens, wardrobes, CNC work and wet areas, with laminates and veneers in the same showroom on Sevoke Road. Not sure between board and plywood? Send your drawing and we will suggest the right mix.",
+  "w": "MDF, HDHMR or WPC boards"
+ },
+ "counters": {
+  "u": "/solid-surface-acrylic-siliguri/",
+  "t": "Solid Surface Countertops & Fluted Acrylic Sheets in Siliguri | SMG Ply & Decor",
+  "d": "Solid surface counter tops and fluted acrylic sheets in Siliguri. See colours and samples at SMG Ply & Decor, Metro Heights, 2nd Mile, Sevoke Road.",
+  "h": "Counter tops and acrylic <em>in Siliguri.</em>",
+  "p": "Solid surface for counters and vanities, and fluted acrylic sheets for shutters and partitions. Pick the colour from real samples at our Sevoke Road showroom.",
+  "w": "solid surface or acrylic sheets"
+ },
+ "flooring": {
+  "u": "/wooden-flooring-siliguri/",
+  "t": "Wooden & Vinyl Flooring in Siliguri | SMG Ply & Decor",
+  "d": "Wooden flooring and vinyl flooring in Siliguri from Greenpanel, Heritage and Tessura. Compare samples at SMG Ply & Decor, Sevoke Road.",
+  "h": "Wooden and vinyl flooring <em>in Siliguri.</em>",
+  "p": "Warm wood-look floors for homes and offices, in light, mid and dark tones from Greenpanel, Heritage and Tessura. Compare samples beside the laminates and veneers for the rest of the room.",
+  "w": "flooring"
+ },
+ "hardware": {
+  "u": "/hardware-adhesives-siliguri/",
+  "t": "Interior Hardware & Adhesives in Siliguri: Fevicol, Dr. Fixit | SMG Ply & Decor",
+  "d": "Interior hardware, Fevicol adhesives, Dr. Fixit waterproofing and Roff tile fixing in Siliguri at SMG Ply & Decor, Sevoke Road. One quotation with your plywood order.",
+  "h": "Hardware and adhesives <em>in Siliguri.</em>",
+  "p": "Furniture fittings, Fevicol adhesives, Dr. Fixit waterproofing and Roff tile fixing, picked up with your plywood, laminate or board order at our Sevoke Road showroom.",
+  "w": "hardware and adhesives"
+ }
+};
