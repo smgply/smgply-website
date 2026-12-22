@@ -360,3 +360,9 @@ nav.top a,nav.top button,header .btn{white-space:nowrap}@media(min-width:1021px)
 .gal{columns:3 300px;column-gap:18px;max-width:1360px;margin:0 auto}.gal figure{margin:0 0 18px;break-inside:avoid}.gal img{display:block;width:100%;height:auto;border-radius:14px}.gal figcaption{font-size:15px;color:var(--muted);padding:8px 2px 0}
 .arcade{position:relative;isolation:isolate}.arcade::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 78%,rgba(197,162,94,.22),transparent 70%),linear-gradient(180deg,rgba(16,15,13,.72),rgba(16,15,13,.5) 45%,rgba(16,15,13,.82))}.collage{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3px}.collage>*{width:100%;height:100%;object-fit:cover;display:block;min-height:0}@media(max-width:640px){.collage{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){.collage video{display:none}}
 .collage>div{position:relative}.collage video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* finished sites: credit line */
+.film .by{margin-top:10px;font-size:16px;line-height:1.4}.film .by a,.side .by a{color:var(--gold);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.light .film .by a{color:#7a5c28}.film .by span,.side .by span{display:block;font-size:15px;opacity:.75}
+@media(max-width:1100px) and (min-width:561px){.wall.sites{--c:3!important}}
+.film.wide .frame{aspect-ratio:16/9}.wall.sw{margin-bottom:clamp(28px,3.4vw,56px)}.wall.sw .film:only-child{max-width:860px;margin-inline:auto;width:100%}
+@media(max-width:900px){.wall.sites.sw{grid-template-columns:1fr!important}.wall.sites.sw .film{max-width:none}.wall.sites.sw .film.wide .frame{aspect-ratio:16/9!important}}
