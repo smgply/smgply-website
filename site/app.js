@@ -24,10 +24,13 @@ const film=(n,o={})=>{
  const f=FILMS[n], src=o.clip?`media/c/${o.clip}.mp4`:`media/v/${pad(n)}.mp4`, poster=o.clip?`media/c/${o.clip}.jpg`:`media/p/${pad(n)}.jpg`;
  const part=o.solo?'cut from the reel':o.clip?'short loop here, full reel on tap':o.e?'a part here, full reel on tap':'full reel';
  placed.push({page,n,spot:o.spot||'Product film',part});
- const cap=o.cap===false?'':`<figcaption><h3>${esc(o.name||f.t)}</h3><p>${esc(o.text||f.d)}</p>${o.specs?`<ul class="specs">${o.specs.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${NOASK.includes(+n)?'':ask('please share price and stock for '+(o.name||f.t)+'.')}</figcaption>`;
+ const cap=o.cap===false?'':`<figcaption><h3>${esc(o.name||f.t)}</h3><p>${esc(o.text||f.d)}</p>${o.specs?`<ul class="specs">${o.specs.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${f.by?credit(f):NOASK.includes(+n)?'':ask('please share price and stock for '+(o.name||f.t)+'.')}</figcaption>`;
  return `<figure class="film ${o.cls||''}"><button class="frame" type="button" data-open="${n}"${o.solo?` data-solo="${o.clip}"`:''} aria-label="Play film: ${esc(o.name||f.t)}">
  <img src="${poster}" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="${src}"${!o.clip&&(o.b||f.i)?` data-b="${o.b||f.i}"`:''}${o.e?` data-e="${o.e}"`:''} aria-hidden="true" tabindex="-1"></video>
  <span class="go">${PLAY}${LEN[n]?`<b>${LEN[n]}</b>`:''}</span></button>${cap}</figure>`};
+const credit=s=>{const[f,h]=FIRMS[s.by];return `<p class="by">Interior by <a target="_blank" rel="noopener" href="https://www.instagram.com/${s.ig}/">${esc(f)}</a><span>@${h}</span></p>`};
+const site=s=>s.p?`<figure class="film"><a class="frame" target="_blank" rel="noopener" href="https://www.instagram.com/${s.ig}/"><img src="img/sites/${s.p}.jpg" alt="${esc(s.t)}, by ${esc(FIRMS[s.by][0])}" loading="lazy"></a><figcaption><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${credit(s)}</figcaption></figure>`:film(s.n,{spot:'Finished site',cls:s.w?'wide':''});
+const sites=k=>[1,0].map(w=>{const l=SITES.filter(s=>s.k===k&&!!s.w===!!w);return l.length?`<div class="wall sites${w?' sw':''}" style="--c:${w?Math.min(3,l.length):4}">${l.map(site).join('')}</div>`:''}).join('');
 const chapters=n=>'';
 const facts=a=>a?`<dl class="facts">${a.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:'';
 const feature=(n,o)=>`<section class="${o.tone||''}"><div class="feat ${o.flip?'flip':''}">${film(n,{cap:false,spot:o.spot||'Feature film',clip:o.clip,b:o.b,e:o.e})}<div><h2>${o.h}</h2><p class="lead">${o.p}</p>${facts(o.facts)}${chapters(n)}<div class="btns"><a class="btn g" target="_blank" rel="noopener" href="${wa(o.ask||'please tell me more about '+FILMS[n].t+'.')}">${o.askLabel||'Ask for price and stock'}</a>${o.more||''}</div></div></div></section>`;
@@ -189,6 +192,8 @@ counters:()=>heroArch(225,'h-solid','Tops without <em>a seam.</em>','Solid surfa
 
 projects:()=>`<section style="padding-top:clamp(40px,5vw,80px)"><div class="head"><h1 tabindex="-1">Lived in <em>now.</em></h1><p class="lead">Rooms finished with material from our floor.</p></div>${trip()}</section>`
 +feature(264,{h:'A bedroom <em>with soft corners.</em>',p:'Terracotta headboard, arched wardrobe shutters, and a study desk and dresser in the same pale finish.',facts:[['Room','Bedroom'],['Look for','Arched wardrobe panels with long black handles']],tone:'light',flip:1,ask:'I liked the bedroom in your film and want something similar.',askLabel:'Ask for a room like this'})
++`<section><div class="head"><h2>Homes by <em>interior firms.</em></h2><p class="lead">Finished sites by designers who tagged us on Instagram. Tap a film to watch it, or the firm’s name to see the original post.</p></div>${sites('home')}</section>`
++`<section class="dark2"><div class="head"><h2>Offices, shops <em>and a restaurant.</em></h2></div>${sites('work')}</section>`
 +`<section class="light"><div class="head"><h2>What customers <em>say.</em></h2></div>${quotes('a','s','l')}</section>`
 +cta('Finished a home with us? <em>We would love to film it.</em>','Send a photo on WhatsApp and we will take it from there.','I finished my home with your material. Here is a photo:'),
 
@@ -266,7 +271,7 @@ const score=v=>{if(!music.src)music.src='media/film-music.mp3';
  music.currentTime=0;play()};
 const open=(n,at,solo)=>{const f=FILMS[n];track('film_play',{film:f.t},'film_'+slugOf(f.t));opener=document.activeElement;
  dlg.classList.toggle('notime',!LEN[n]);
- dlg.innerHTML=`<button class="x" type="button" aria-label="Close film"><svg viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div class="pl"><video controls playsinline ${f.s&&!solo?'':'muted'} poster="${solo?`media/c/${solo}.jpg`:`media/p/${pad(n)}.jpg`}" src="${solo?`media/c/${solo}.mp4`:`media/v/${pad(n)}.mp4`}"></video><div class="side"><h2 tabindex="-1">${esc(f.t)}</h2><p>${esc(f.d)}</p>${solo?'':SAID[n]?`<div class="chap"><p>What is said</p><ul class="tl">${SAID[n].map(([t,x])=>`<li><button type="button" data-at="${t}"><time>${mm(t)}</time>${esc(x)}</button></li>`).join('')}</ul></div>`:chapters(n)}<div class="btns">${f.s&&!solo?'':`<button class="btn snd" type="button" aria-pressed="${!quiet}">${SPK(!quiet)}</button>`}<a class="btn g" target="_blank" rel="noopener" href="${wa('I watched your film “'+f.t+'” and would like to know more.')}">Ask about this</a></div></div></div>`;
+ dlg.innerHTML=`<button class="x" type="button" aria-label="Close film"><svg viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div class="pl"><video controls playsinline ${f.s&&!solo?'':'muted'} poster="${solo?`media/c/${solo}.jpg`:`media/p/${pad(n)}.jpg`}" src="${solo?`media/c/${solo}.mp4`:`media/v/${pad(n)}.mp4`}"></video><div class="side"><h2 tabindex="-1">${esc(f.t)}</h2><p>${esc(f.d)}</p>${f.by?credit(f):''}${solo?'':SAID[n]?`<div class="chap"><p>What is said</p><ul class="tl">${SAID[n].map(([t,x])=>`<li><button type="button" data-at="${t}"><time>${mm(t)}</time>${esc(x)}</button></li>`).join('')}</ul></div>`:chapters(n)}<div class="btns">${f.s&&!solo?'':`<button class="btn snd" type="button" aria-pressed="${!quiet}">${SPK(!quiet)}</button>`}<a class="btn g" target="_blank" rel="noopener" href="${wa('I watched your film “'+f.t+'” and would like to know more.')}">Ask about this</a></div></div></div>`;
  $$('main video').forEach(v=>v.pause());dlg.showModal();$('h2',dlg).focus();
  const v=$('video',dlg);v.addEventListener('loadedmetadata',()=>{if(at)v.currentTime=at},{once:true});if(!f.s||solo)score(v);v.play().catch(()=>{});
 };

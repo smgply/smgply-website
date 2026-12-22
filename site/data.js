@@ -96,6 +96,48 @@ const NOTE={laminates:'10,000+ shades and textures',louvers:'Charcoal, wood, fab
 /* brand logos, as on the live website */
 const BR={centuryply:['br-centuryply.png','CenturyPly'],vanm:['br-vanm.png','VANM Ply'],greenpanel:['br-greenpanel.png','Greenpanel'],saburi:['br-saburi.png','Saburi Plywood'],atoot:['br-atoot.png','Atoot Ply'],eltee:['br-eltee.png','Eltee'],starlyn:['br-starlyn.png','Starlyn'],centurylam:['br-centurylam.png','Century Laminates'],greenlam:['br-greenlam.png','Greenlam'],merino:['br-merino.png','Merino Laminates'],aica:['br-aica.png','AICA'],saket:['br-saket.png','Saket'],abhiyan:['br-abhiyan.png','Abhiyan Lam'],euro:['br-euro.png','Euro Shiv Shakti'],delta:['br-delta.png','Delta Laminates'],amulya:['br-amulya.png','Amulya Mica'],kiyalam:['br-kiyalam.jpg','Kiyalam'],timex:['br-timex.jpg','Timex Veneer'],engineer:['br-engineer.png','Engineer Ply'],nocte:['br-nocte.jpg','Nocte Veneer'],indowud:['br-indowud.png','Indowud'],pidilite:['br-pidilite.png','Pidilite'],heritage:['br-heritage.jpg','Heritage Flooring'],tessura:['br-tessura.jpg','Tessura']};
 /* lengths, shown on the CONWOO page only */
+/* Finished sites by interior firms who tagged @smgply on Instagram (owner's list, 22 Dec 2026).
+   To take one down when a firm asks: delete its line here, delete media/v/NNN.mp4 and media/p/NNN.jpg (or img/sites/NNN.jpg), then run gen.js.
+   n: film number, p: photo number, by: key in FIRMS, ig: Instagram post, k: home or work, w: 1 for a wide film */
+const FIRMS={
+dw:['Designwale Interiors','designwale_interiors'],
+bsd:['BSDVC and Alankrita Ghosh','bsd_vc'],
+tdc:['The Design Castle X Jalark Consultancy','jalark.consultancy'],
+tda:['The DesignAge','_thedesignage_'],
+sw:['Swastik Interio','swastikinterio_slg'],
+inch:['The Inches Story','the_inches_story'],
+nest:['Studio Nest','studionest.siliguri'],
+pa:['Pooja Alampuria Designs','poojaalampuriadesigns']};
+const SITES=[
+{n:501,k:'home',by:'dw',ig:'reel/C4D7KTVJJ6V',t:'Dining and living room',d:'A wood-panelled ceiling over the table, and an olive sofa behind a black arched screen.'},
+{n:502,k:'home',by:'bsd',ig:'reel/DKbCiDGTR5M',w:1,t:'A family home in carved wood',d:'Solid wood furniture, lit wallpaper panels and a sea-green kitchen under an arch.'},
+{n:503,k:'home',by:'dw',ig:'reel/C4S_AGXJHcU',t:'Bedroom in green and white',d:'Green upholstered bed with a matching window seat and white panelled walls.'},
+{n:504,k:'home',by:'bsd',ig:'reel/Cxay_2rBaUK',t:'Sage kitchen under an arch',d:'Lit arch, sage shutters, black counters and marble-look floors.'},
+{n:505,k:'home',by:'dw',ig:'reel/C4AiHqvpwaO',t:'Guest room with arches',d:'Arched wall moulding repeated on the wardrobe shutters.'},
+{n:506,k:'home',by:'tdc',ig:'reel/ClQ5qf0IFoi',t:'Living, dining and mandir',d:'A lit peacock mandir behind a wooden jaali partition.'},
+{n:507,k:'home',by:'bsd',ig:'reel/CvRYjt5rU5J',t:'Two-bedroom apartment',d:'Dark wood headboard wall, grey wardrobes and a stone-look TV wall.'},
+{n:508,k:'home',by:'tdc',ig:'reel/CvRrlOiuj4V',t:'Bedroom in cherry red',d:'Quilted red headboard on a patterned wall with a lit border.'},
+{n:509,k:'home',by:'tda',ig:'reel/ClnYhtkACNu',w:1,t:'A full flat, room by room',d:'Entrance, living room, mandir, kitchen and bedrooms.'},
+{n:510,k:'home',by:'tdc',ig:'reel/Cd_P4F5BI93',t:'Wood kitchen under a timber roof',d:'Wood-grain base units with white wall cabinets.'},
+{n:511,k:'home',by:'tda',ig:'reel/ClOvd2zoJpb',t:'Living room and wardrobe',d:'Dark green sofa, and a white sliding wardrobe framed in fluted wood.'},
+{n:512,k:'home',by:'sw',ig:'reel/Cv97ujogl5p',t:'Living room with arched mirrors',d:'Dark arched mirrors, wood panelling and a lit floral panel.'},
+{n:513,k:'home',by:'bsd',ig:'reel/DLEM91lzaQB',w:1,t:'Temple room on the stair landing',d:'A lit marble-look arch, once a storage corner.'},
+{n:514,k:'home',by:'tda',ig:'reel/CvOkRmEgsIN',t:'Bedroom in grey and wood',d:'Glossy grey wall panels with fluted wood at the sides.'},
+{p:515,k:'home',by:'inch',ig:'reel/ChMXhrngiFo',t:'Entrance door in veneer',d:'A sunburst inlay on dark veneer. Veneers from SMG.'},
+{p:601,k:'home',by:'tdc',ig:'p/ClVqm8moHQP',t:'Living and dining hall',d:'Panelled ceiling, wall mouldings and a wooden jaali partition.'},
+{p:602,k:'home',by:'tdc',ig:'p/ClVq-gOIx8R',t:'Peacock mandir',d:'Lit peacock back panel between dark wood jaali sides.'},
+{p:603,k:'home',by:'tdc',ig:'p/ClVrUNTojLD',t:'TV wall with gold inlay',d:'Stone-look panels cut on the diagonal, with an open wooden shelf unit.'},
+{p:604,k:'home',by:'bsd',ig:'p/CfW3-yZvZcP',t:'Bedroom in dark wood',d:'Tall wood headboard with thin gold lines and grey wardrobes.'},
+{p:605,k:'home',by:'nest',ig:'p/C4A8YfDPC4b',t:'Arched mirror on a wood wall',d:'Warm wood panelling with small glass shelves.'},
+{p:606,k:'home',by:'inch',ig:'p/CeiTIqtAe3P',t:'Bedroom TV wall',d:'Glossy dark strips with hidden light. Laminates from SMG.'},
+{n:516,k:'work',by:'dw',ig:'reel/CrF6ScnpDQI',t:'Executive cabin',d:'Lit shelving, a dark ceiling and a long glossy desk.'},
+{n:517,k:'work',by:'dw',ig:'reel/Cj0qtlzDidD',t:'Chartered accountant’s office',d:'Marble-look desk with lit shelves in a dark frame.'},
+{n:518,k:'work',by:'tdc',ig:'reel/C2hytYiR1B3',t:'Restaurant',d:'Wooden ceiling battens, mirror squares and lit arches.'},
+{n:519,k:'work',by:'dw',ig:'reel/CuQ-TWAp1EF',w:1,t:'Siyara fashion studio',d:'A designer’s boutique in blush and gold.'},
+{p:607,k:'work',by:'nest',ig:'p/CWitPQlM9Jg',t:'Children’s clothing store',d:'Lit shelves, low racks and a warm wood-look floor.'},
+{p:608,k:'work',by:'pa',ig:'p/CGT5R3HBtB3',t:'Office back wall',d:'Faux leather panels divided by lit cut-work strips.'}
+];
+SITES.forEach(s=>{if(s.n)FILMS[s.n]={t:s.t,d:s.d,by:s.by,ig:s.ig}});
 const LEN={401:'0:22',198:'0:34',200:'0:40',201:'0:33',202:'0:33',203:'1:17',204:'0:47',205:'0:50'};
 /* what is said, second by second: [second, words, 1 if it is our question] */
 const SAID={204:[[0,'The products are very good and there are a lot of designs, new designs. I visited their showroom and I am using their products also.'],[9,'They have displayed a lot of new things. It is a nice display and they have done very well.'],[15,'Is there any particular product that you have liked?',1],[18,'I can’t name any single product, because there are a lot of products.'],[25,'Is there anything specific you want us to include?',1],[29,'The variety is very good. Our field is very vast. Every day there are new designs coming up, so they can add in future. For now, I think it’s a good collection.']],
