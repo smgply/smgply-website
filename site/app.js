@@ -98,7 +98,7 @@ veneers:()=>heroArch(297,'t-veneers-001','No two sheets <em>grew the same.</em>'
 +feature(296,{h:'When wood <em>catches the light.</em>',p:'Metallic veneers keep the grain and add a soft sheen that moves as you walk past.',facts:[['Good for','Wall panels, cabinets and furniture'],['Choice','Several textures and finishes']]})
 +`<section class="light"><div class="guide"><div class="gh"><h2>Finishing <em>and care.</em></h2></div><div><p class="lead">Veneer is a thin layer of real wood pressed onto plywood or MDF, so it is finished like wood: it needs polishing (PU, melamine or similar) after it is fixed. Keep veneered surfaces away from standing water and harsh direct sunlight.</p>${chips('Where veneers work best',['Luxury furniture','Wall panelling','Wardrobes','Doors','Feature walls','Bed backs and TV units'])}</div></div></section>`
 +guide('Natural <em>or recon?</em>','',['','Natural','Recon'],[['Look','Each sheet is unique. Grain and colour vary','Even, repeatable pattern and colour'],['Matching','Choose the sheets for one room together','Easier across large areas'],['Best for','Feature walls, statement furniture, premium doors','Large panelling, wardrobes, offices']],{tone:'dark2'})
-+brands('Timex <em>veneers.</em>','Natural, designer, hybrid, embossed and smoke collections. Read the catalogues here, then see full sheets in the showroom.',['timex'],{n:1})
++brands('Veneer <em>brands.</em>','Read the Timex catalogues here. For Engineer Ply natural veneers and Nocte metallic and dyed veneers, ask us or see them in the showroom.',['timex','engineer','nocte'],{n:3})
 +cats('V','Veneer <em>catalogues.</em>','')+faq([...LIVE.veneers.faq,...[['What is it fixed on?','Plywood or MDF. You can pick the board at the same counter.'],['Where should I avoid it?','Keep it away from standing water and harsh direct sunlight.']]],{tone:'light'})+cta('Bring your drawing. <em>We will pull the sheets.</em>','Stand them side by side at full height before you decide.','I would like to see veneers for:'),
 
 stone:()=>heroArch(298,'h-stone','Real stone, <em>peeled thin.</em>','A thin skin of natural stone, lifted off the slab on a flexible backing. See how it starts and how it ends.',`<div class="btns"><button class="btn g" type="button" data-open="298">Watch it being peeled</button></div>`)
@@ -203,13 +203,22 @@ const sync=()=>seen.forEach(v=>paused?v.pause():go(v));
 
 /* player */
 const dlg=$('dialog.player');let opener;
+/* films without talking get one soft instrumental (written for this site), started by the visitor's tap */
+const music=new Audio();music.loop=true;music.preload='none';music.volume=.55;
+let quiet=false;try{quiet=localStorage.getItem('smg-quiet')==='1'}catch(e){}
+const SPK=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>${on?'<path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/>':'<path class="w" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>'}</svg>${on?'Music on':'Music off'}`;
+const score=v=>{if(!music.src)music.src='media/film-music.mp3';
+ const play=()=>{if(!quiet&&dlg.open&&!v.paused)music.play().catch(()=>{})},stop=()=>music.pause();
+ v.addEventListener('play',play);v.addEventListener('pause',()=>{if(!v.ended)stop()});v.addEventListener('ended',stop);
+ $('.snd',dlg).addEventListener('click',e=>{quiet=!quiet;try{localStorage.setItem('smg-quiet',quiet?'1':'0')}catch(x){}e.currentTarget.innerHTML=SPK(!quiet);e.currentTarget.setAttribute('aria-pressed',!quiet);quiet?stop():play()});
+ music.currentTime=0;play()};
 const open=(n,at,solo)=>{const f=FILMS[n];track('film_play',{film:f.t});opener=document.activeElement;
  dlg.classList.toggle('notime',!LEN[n]);
- dlg.innerHTML=`<button class="x" type="button" aria-label="Close film"><svg viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div class="pl"><video controls playsinline ${f.s&&!solo?'':'muted'} poster="${solo?`media/c/${solo}.jpg`:`media/p/${pad(n)}.jpg`}" src="${solo?`media/c/${solo}.mp4`:`media/v/${pad(n)}.mp4`}"></video><div class="side"><h2 tabindex="-1">${esc(f.t)}</h2><p>${esc(f.d)}</p>${solo?'':SAID[n]?`<div class="chap"><p>What is said</p><ul class="tl">${SAID[n].map(([t,x])=>`<li><button type="button" data-at="${t}"><time>${mm(t)}</time>${esc(x)}</button></li>`).join('')}</ul></div>`:chapters(n)}<div class="btns"><a class="btn g" target="_blank" rel="noopener" href="${wa('I watched your film “'+f.t+'” and would like to know more.')}">Ask about this</a></div></div></div>`;
+ dlg.innerHTML=`<button class="x" type="button" aria-label="Close film"><svg viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div class="pl"><video controls playsinline ${f.s&&!solo?'':'muted'} poster="${solo?`media/c/${solo}.jpg`:`media/p/${pad(n)}.jpg`}" src="${solo?`media/c/${solo}.mp4`:`media/v/${pad(n)}.mp4`}"></video><div class="side"><h2 tabindex="-1">${esc(f.t)}</h2><p>${esc(f.d)}</p>${solo?'':SAID[n]?`<div class="chap"><p>What is said</p><ul class="tl">${SAID[n].map(([t,x])=>`<li><button type="button" data-at="${t}"><time>${mm(t)}</time>${esc(x)}</button></li>`).join('')}</ul></div>`:chapters(n)}<div class="btns">${f.s&&!solo?'':`<button class="btn snd" type="button" aria-pressed="${!quiet}">${SPK(!quiet)}</button>`}<a class="btn g" target="_blank" rel="noopener" href="${wa('I watched your film “'+f.t+'” and would like to know more.')}">Ask about this</a></div></div></div>`;
  $$('main video').forEach(v=>v.pause());dlg.showModal();$('h2',dlg).focus();
- const v=$('video',dlg);v.addEventListener('loadedmetadata',()=>{if(at)v.currentTime=at},{once:true});v.play().catch(()=>{});
+ const v=$('video',dlg);v.addEventListener('loadedmetadata',()=>{if(at)v.currentTime=at},{once:true});if(!f.s||solo)score(v);v.play().catch(()=>{});
 };
-dlg.addEventListener('close',()=>{dlg.innerHTML='';sync();opener&&opener.isConnected&&opener.focus({preventScroll:true})});
+dlg.addEventListener('close',()=>{music.pause();dlg.innerHTML='';sync();opener&&opener.isConnected&&opener.focus({preventScroll:true})});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close();const c=e.target.closest('[data-at]');if(c){e.stopPropagation();const v=$('video',dlg);v.currentTime=+c.dataset.at;v.play().catch(()=>{})}});
 
 const OLD={plywood:'boards',contact:'visit','visit-guide':'visit',reach:'about',owners:'about',guide:'boards'};
