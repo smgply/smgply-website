@@ -191,6 +191,10 @@ $('say').hidden=false;
 if(voice)texts();else noVoice();
 sync();
 ev('review_helper_open',{voice:voice});
+/* Same tap counting as the rest of the site: button labels only */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a,button');if(!b)return;
+ var t=(b.getAttribute('aria-label')||b.textContent).replace(/\s+/g,' ').trim().slice(0,60),o={link_label:t,section:'review'};
+ try{gtag('event','any_tap',o);if(b!==rate&&b!==copyBtn)gtag('event','review_tap',o)}catch(x){}},true);
 })();
 </script>
 </body>
