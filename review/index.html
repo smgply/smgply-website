@@ -245,6 +245,8 @@ document.getElementById('go').onclick=function(){
 function fallback(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
 texts();drawStars();chips('who','who');chips('what','what');likeBlock();update();
 ev('review_helper_open',{});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a,button');if(!b)return;
+ var t=(b.getAttribute('aria-label')||b.textContent).trim().slice(0,60),o={link_label:t,section:'review'};gtag('event','any_tap',o);if(b.id!=='go'&&b.id!=='photo')gtag('event','review_tap',o)},true);
 })();
 </script>
 </body>

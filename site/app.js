@@ -309,7 +309,7 @@ document.addEventListener('click',e=>{
  else if((t=q('a[href^="#read/"]'))){e.preventDefault();const sl=t.getAttribute('href').slice(6);track('catalogue_open',{catalogue:sl},'catalogue_'+slugOf(sl));history.pushState({pv:1},'',location.pathname+t.getAttribute('href'));route()}
  else if((t=q('a[href]'))&&!t.target&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&t.origin===location.origin){const u=new URL(t.href),r=u.hash?u.hash.slice(1):u.pathname==='/'?'home':BY[u.pathname];if(!r||!PAGES[r])return;e.preventDefault();if(r===page){closeMenu();scrollTo({top:0,behavior:still?'auto':'smooth'})}else{history.pushState(null,'',hrefOf(r));route()}}
 });
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a,button,summary');if(!a)return;const h=a.getAttribute('href')||'',t=(a.getAttribute('aria-label')||a.textContent).trim().slice(0,60),o={link_label:t};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a,button,summary');if(!a)return;const h=a.getAttribute('href')||'',t=(a.getAttribute('aria-label')||a.innerText||a.textContent).trim().replace(/\s+/g,' ').slice(0,60),o={link_label:t};
  if(h.startsWith('tel:'))track('call_click',o,'call_'+page);
  else if(/wa\.me/.test(h))track('whatsapp_click',o,'whatsapp_'+page);
  else if(/google\.com\/maps/.test(h))track('directions_click',o,'directions_'+page);
@@ -317,7 +317,11 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  else if(/\/review\/$/.test(h))track('review_link_click',o);
  else if(/instagram\.com/.test(h))track('instagram_click',o);
  else if(/facebook\.com/.test(h))track('facebook_click',o);
- else if(!h&&!a.dataset.open&&!a.closest('.enq'))track('button_tap',o,'tap_'+slugOf(t));
+ else if(h.startsWith('#read/')||a.dataset.open||(!h&&a.closest('.enq')&&a.type==='submit')){} /* counted where they open: catalogue_open, film_play, quotation_form */
+ else if(!h)track('button_tap',o,'tap_'+slugOf(t));
+ else if(a.origin!==location.origin)track('outbound_click',o,'out_'+slugOf(a.hostname.replace(/^www\./,'')));
+ else track('link_tap',o,'go_'+slugOf(t||a.pathname));
+ track('any_tap',o);
 },true);
 const filter=()=>{const k=$('[data-k][aria-pressed=true]').dataset.k,s=$('.filter input').value.trim().toLowerCase();const l=CATALOGUES.filter(c=>(!k||c.k===k)&&(!s||(c.t+' '+c.b).toLowerCase().includes(s)));$('#covers').innerHTML=l.map(cover).join('');$('#none').hidden=l.length>0};
 document.addEventListener('input',e=>{if(e.target.matches('.filter input'))filter()});
