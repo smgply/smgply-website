@@ -329,3 +329,6 @@ html.pv-on,html.pv-on body{overflow:hidden}
 footer a[href^=tel]{display:inline-flex;align-items:center;min-height:34px}
 .enq .alt{font-size:17px}
 @media(max-width:560px){.chat{right:14px;bottom:14px;width:54px;height:54px}}
+
+@media(max-width:900px){.tile:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:4/3}}
+.film .still{display:block;width:100%;height:auto;border-radius:18px}.lead a,.table a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
