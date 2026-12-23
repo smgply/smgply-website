@@ -1,0 +1,4 @@
+dist/
+files.json
+.wrangler/
+node_modules/
