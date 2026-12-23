@@ -1,7 +1,7 @@
 {
   // Serves the big website files (catalogues) from Cloudflare's free plan at the same
   // addresses as before, so they no longer count towards GitHub Pages' 1 GB.
-  // DO NOT DEPLOY while the website is offline: this puts /catalogues/ back online.
+  // Every deploy replaces the whole set of files: see README.md first.
   "name": "smg-files",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
