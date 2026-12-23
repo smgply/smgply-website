@@ -1,19 +1,21 @@
 # Free space for the website's big files
 
-GitHub Pages allows 1 GB for the published site. The catalogue PDFs take about 485 MB of it.
-This small Cloudflare Worker (free plan, no payment card) serves them from Cloudflare instead,
-at the same smgply.in/catalogues/... addresses, so no page, QR code or link changes.
+GitHub Pages allows 1 GB for the published site, and the catalogue PDFs alone take about 485 MB.
+This small Cloudflare Worker (`smg-files`, free plan, no payment card) serves them instead, at
+smgply.in/catalogues/... It has been live since 23 Dec 2026, and the PDFs are no longer in this repo.
 
-**Not deployed. Deploying puts the catalogues back online, so wait until the owner reopens the website.**
+The PDFs are kept in the project files, in `website/catalogue-files/catalogues/`.
 
-## Switch it on
-1. `node build.mjs <folder that holds catalogues/>` (the repo root while the PDFs are still here)
-2. `npx wrangler dev`, then `node test.mjs <same folder> http://localhost:8787`
-3. `npx wrangler deploy` (needs a Cloudflare token for the smgply.in zone)
-4. Check a few catalogues on smgply.in. Copy the PDFs to a safe place, because the next
-   deploy needs all of them, and only then remove `catalogues/` from the repo.
+## Add or change a catalogue
+Every deploy replaces the whole set, so the folder must always hold **all** the PDFs.
+1. Put the PDF in that `catalogues/` folder.
+2. `node build.mjs <the catalogue-files folder>` and check the number of files it prints.
+3. `npx wrangler dev`, then `node test.mjs <same folder> http://localhost:8787`
+4. `npx wrangler deploy` (needs a Cloudflare token for the smgply.in zone)
+5. `node test.mjs <same folder> https://smgply.in`
 
-Undo: remove the Worker's route in Cloudflare. While the PDFs are in the repo, GitHub serves them again.
+Undo: restore `catalogues/` from git history, wait for GitHub to publish it, then remove the
+Worker's route in Cloudflare.
 
 ## Good to know
 - Files are cut into 2 MiB pieces, because the free plan allows 25 MiB a file and 20,000 files.
