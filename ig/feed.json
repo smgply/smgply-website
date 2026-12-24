@@ -2,6 +2,16 @@
  "username": "smgply",
  "posts": [
   {
+   "type": "photo",
+   "link": "https://www.instagram.com/p/DhRxeJoDzyv/",
+   "date": "2026-12-23",
+   "caption": "Give your walls the attention they deserve! ✨",
+   "images": {
+    "700": "/ig/18403688293165667-700.jpg",
+    "1000": "/ig/18403688293165667-1000.jpg"
+   }
+  },
+  {
    "type": "album",
    "link": "https://www.instagram.com/p/DhMn4qfDd4K/",
    "date": "2026-12-21",
@@ -49,16 +59,6 @@
    "images": {
     "700": "/ig/18134983997483008-700.jpg",
     "1000": "/ig/18134983997483008-1000.jpg"
-   }
-  },
-  {
-   "type": "photo",
-   "link": "https://www.instagram.com/p/DgrOVDZlbU8/",
-   "date": "2026-12-08",
-   "caption": "Transform your spaces with surfaces that speak of style, elegance, and quality! From stunning laminates to beautiful…",
-   "images": {
-    "700": "/ig/17978575026173167-700.jpg",
-    "1000": "/ig/17978575026173167-1000.jpg"
    }
   }
  ]
